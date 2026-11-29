@@ -18,8 +18,8 @@ affiliation: >
 # The thesis of the page (rewritten 2026-11-25, the owner's choice): one judgment he has shown himself, and where
 # he stands. It says nothing about what the field has or has not done (environments are being built, generated and
 # learned in many ways now, so any "models are trained, environments are not" contrast no longer holds), and it
-# names no method. The same sentence, in a shorter form, opens the CV (tools/cv/cv.html), the GitHub profile README
-# and the meta description in _config.yml: change all four together. Each `thesis-line` starts its own line on a
+# names no method. The same sentence, in a shorter form, opens the GitHub profile README and is the meta description
+# in _config.yml: change all three together (the one-page CV no longer carries it). Each `thesis-line` starts its own line on a
 # wide screen, and the landing ("the environment.") stands alone on the last line in all three languages; on a phone
 # English and Japanese run on, Chinese keeps its three lines.
 thesis: >
