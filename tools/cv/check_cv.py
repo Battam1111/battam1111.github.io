@@ -38,10 +38,8 @@ _CFG = json.loads(PRIVATE_CFG.read_text(encoding="utf-8")) if PRIVATE_CFG.exists
 PHONE_MARK = _CFG.get("phone_tel", "")[-8:-4] if _CFG.get("phone_tel") else None
 WECHAT_MARK = _CFG.get("wechat") or None
 ZH_SUBSETS = [
-    "NotoSansSC-Regular-zh.woff2",
-    "NotoSansSC-Medium-zh.woff2",
-    "NotoSansSC-SemiBold-zh.woff2",
-    "NotoSerifSC-SemiBold-zh.woff2",
+    "NotoSerifSC-Regular-zh.woff2",
+    "NotoSerifSC-Bold-zh.woff2",
 ]
 # Text-ish extensions worth scanning for leaked contact strings. Binaries and
 # sourcemaps are skipped: their digit runs are noise, not contact details.
@@ -65,15 +63,33 @@ def common_checks(doc, text, text_pypdf, known_font_keys, pages) -> dict:
     }
 
 
-# The English CV is one page, set to written guidance (sources at the top of cv.css).
-# The measurable parts of that guidance are checked here, so a later edit cannot drift back:
-# no text under 10pt, half an inch clear on every side, dates as "Mon YYYY – Mon YYYY".
-EN_MIN_PT = 10.0
-EN_MIN_MARGIN_PT = 36.0  # 0.5in
+# The CV is one page, set to written guidance (sources at the top of cv.css); the Chinese CV
+# is the English one translated line for line on the same stylesheet, so both are held to the
+# same format. The measurable parts of the guidance are checked here, so a later edit cannot
+# drift back: no text under 10pt, half an inch clear on every side, one way of writing dates.
+MIN_PT = 10.0
+MIN_MARGIN_PT = 36.0  # 0.5in
 EN_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+# What differs between the two languages: the section heads, how a date range is written
+# ("Sep 2024 – Present" / "2024.09 – 至今"; never "to", "至" or a hyphen), the internship line.
+L10N = {
+    "en": {
+        "heads": ("EDUCATION", "EXPERIENCE", "SELECTED PUBLICATIONS", "OPEN SOURCE", "SKILLS"),
+        "date_ok": rf"{EN_MONTH} \d{{4}} – (?:Present|{EN_MONTH} \d{{4}})",
+        "date_bad": rf"\d{{4}} (?:to|-) (?:present|Present|{EN_MONTH})",
+        "msra": ("Microsoft Research Asia", "Research Intern"),
+    },
+    "zh": {
+        "heads": ("教育背景", "实习经历", "代表论文", "开源项目", "专业技能"),
+        "date_ok": r"\d{4}\.\d{2} – (?:至今|\d{4}\.\d{2})",
+        "date_bad": r"\d{4}\.\d{2}\s*(?:至|-|—|~)\s*(?:今|\d{4})",
+        "msra": ("微软亚洲研究院", "研究实习生"),
+    },
+}
 
 
-def audit_en(path: pathlib.Path, expect_phone: bool) -> dict:
+def audit(path: pathlib.Path, lang: str, expect_phone: bool) -> dict:
+    loc = L10N[lang]
     text = extract_text(str(path))
     text_pypdf = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
     doc = fitz.open(str(path))
@@ -89,21 +105,20 @@ def audit_en(path: pathlib.Path, expect_phone: bool) -> dict:
         if s["text"].strip()
     ]
     page = doc[0].rect
-    heads = ("EDUCATION", "EXPERIENCE", "SELECTED PUBLICATIONS", "OPEN SOURCE", "SKILLS")
-    at = [one_line.find(h) for h in heads]
+    at = [one_line.find(h) for h in loc["heads"]]
     checks = common_checks(doc, text, text_pypdf, ("TimesNewRoman", "NotoSerifSC"), 1)
     checks.update({
-        "min_font_10pt": all(s["size"] >= EN_MIN_PT - 0.05 for s in spans),
+        "min_font_10pt": all(s["size"] >= MIN_PT - 0.05 for s in spans),
         "margins_half_inch": all(
-            s["bbox"][0] >= EN_MIN_MARGIN_PT - 0.5
-            and s["bbox"][1] >= EN_MIN_MARGIN_PT - 0.5
-            and s["bbox"][2] <= page.width - EN_MIN_MARGIN_PT + 0.5
-            and s["bbox"][3] <= page.height - EN_MIN_MARGIN_PT + 0.5
+            s["bbox"][0] >= MIN_MARGIN_PT - 0.5
+            and s["bbox"][1] >= MIN_MARGIN_PT - 0.5
+            and s["bbox"][2] <= page.width - MIN_MARGIN_PT + 0.5
+            and s["bbox"][3] <= page.height - MIN_MARGIN_PT + 0.5
             for s in spans
         ),
-        # Date ranges: "Sep 2024 – Present", "Sep 2020 – Jun 2024". Never "to", never a hyphen.
-        "date_ranges": len(re.findall(rf"{EN_MONTH} \d{{4}} – (?:Present|{EN_MONTH} \d{{4}})", one_line)) >= 3
-        and re.search(rf"\d{{4}} (?:to|-) (?:present|Present|{EN_MONTH})", one_line) is None,
+        # Date ranges: three of them, all written the one way.
+        "date_ranges": len(re.findall(loc["date_ok"], one_line)) >= 3
+        and re.search(loc["date_bad"], one_line) is None,
         # The sections, in this order.
         "sections_in_order": all(i >= 0 for i in at) and at == sorted(at),
         # Papers: two "[arXiv]" tags that are live links to arxiv.org (the two under review),
@@ -123,50 +138,11 @@ def audit_en(path: pathlib.Path, expect_phone: bool) -> dict:
         "zh_name": "陈彦筠" in text,
         "orcid_absent": "0009-0001" not in text,
         # The internship: the lab and the role, nothing about the work.
-        "experience_msra": "Microsoft Research Asia" in one_line and "Research Intern" in one_line,
+        "experience_msra": all(k in one_line for k in loc["msra"]),
     })
     if PHONE_MARK and WECHAT_MARK:
         checks["phone_matches_variant"] = (PHONE_MARK in text) == expect_phone
         checks["wechat_matches_variant"] = (WECHAT_MARK in text) == expect_phone
-    doc.close()
-    return checks
-
-
-def audit_zh(path: pathlib.Path) -> dict:
-    text = extract_text(str(path))
-    text_pypdf = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
-    doc = fitz.open(str(path))
-    page1, page2 = doc[0].get_text(), doc[1].get_text() if doc.page_count > 1 else ""
-    checks = common_checks(doc, text, text_pypdf, ("Inter", "Newsreader", "NotoSansSC", "NotoSerifSC"), 2)
-    joined = text.replace("\n", "")
-    # The internship section runs from its heading to the next one (项目经历).
-    intern = joined.split("实习经历", 1)[1].split("项目经历", 1)[0] if "实习经历" in joined else ""
-    checks.update({
-        # The CJK text layer must be extractable, or ATS parsers and copy/paste
-        # get nothing out of a document that looks fine on screen.
-        "cjk_extractable": all(k in text for k in ("陈彦筠", "求职意向", "教育背景", "项目经历", "专业技能")),
-        "internship_section": "东方理工" in intern,
-        "internship_msra": "微软亚洲研究院" in intern,
-        "engineering_detail": "OpenRLHF" in text and "A100" in text,
-        "award": "强国杯" in text,
-        "first_author_stub_gone": "另有一篇第一作者论文投稿中" not in joined,
-        # Same seven accepted co-authored anchors as the English audit.
-        "coauth_accepted": all(k in re.sub(r"\s+", " ", text) for k in (
-            "NeurIPS 2026", "Findings of EMNLP 2026", "Vehicular Technology", "Measurement",
-            "PricingLogic", "Findings of ACL 2025", "NAACL 2025 SRW",
-        )),
-        "action_shaping": "Action Shaping" in re.sub(r"\s+", " ", text),
-        "no_placeholder": "{{" not in text,
-        # Layout (verified 2026-09-29): 实习经历 opens page 2, so page 1 carries
-        # the paper record whole and 项目经历 follows on page 2.
-        "internship_on_p2": "实习经历" in page2 and "实习经历" not in page1,
-        "projects_on_p2": "项目经历" in page2,
-        "papers_on_p1": "科研成果" in page1,
-    })
-    if PHONE_MARK and WECHAT_MARK:
-        # Apply-only artifact: contact details are always present.
-        checks["phone_present"] = PHONE_MARK in text
-        checks["wechat_present"] = WECHAT_MARK in text
     doc.close()
     return checks
 
@@ -329,17 +305,18 @@ def check_repo_no_contact() -> tuple:
 def main() -> int:
     cfg = json.loads(PRIVATE_CFG.read_text(encoding="utf-8")) if PRIVATE_CFG.exists() else {}
     if len(sys.argv) == 3 and sys.argv[1] == "--draft":
-        # Drafts of the English CV from `build_cv.py --draft <dir>`, checked the same way.
+        # Drafts from `build_cv.py --draft <dir>`, checked the same way.
         draft = pathlib.Path(sys.argv[2]).resolve()
-        jobs = [("DRAFT-en", draft / "cv_draft.pdf", lambda p: audit_en(p, False))]
+        jobs = [("DRAFT-en", draft / "cv_draft.pdf", lambda p: audit(p, "en", False))]
         if cfg.get("apply_out"):
-            jobs.append(("DRAFT-apply-en", draft / "cv_draft_apply.pdf", lambda p: audit_en(p, True)))
+            jobs.append(("DRAFT-apply-en", draft / "cv_draft_apply.pdf", lambda p: audit(p, "en", True)))
+            jobs.append(("DRAFT-apply-zh", draft / "cv_draft_apply_zh.pdf", lambda p: audit(p, "zh", True)))
     else:
-        jobs = [("PUBLIC-en", PUBLIC, lambda p: audit_en(p, False))]
+        jobs = [("PUBLIC-en", PUBLIC, lambda p: audit(p, "en", False))]
         if cfg.get("apply_out"):
-            jobs.append(("APPLY-en", pathlib.Path(cfg["apply_out"]), lambda p: audit_en(p, True)))
+            jobs.append(("APPLY-en", pathlib.Path(cfg["apply_out"]), lambda p: audit(p, "en", True)))
         if cfg.get("apply_out_zh"):
-            jobs.append(("APPLY-zh", pathlib.Path(cfg["apply_out_zh"]), audit_zh))
+            jobs.append(("APPLY-zh", pathlib.Path(cfg["apply_out_zh"]), lambda p: audit(p, "zh", True)))
 
     ok = True
     for label, path, fn in jobs:

@@ -1,8 +1,8 @@
 """Build the CJK font subsets the Chinese CV needs.
 
 Reads every non-ASCII character out of cv_zh.html (plus the few that only exist
-in the build-time injected contact snippet), instances the Noto SC variable
-fonts at the weights the stylesheet asks for, and writes one small woff2 per
+in the build-time injected contact snippet), instances the Noto Serif SC variable
+font at the weights the stylesheet asks for, and writes one small woff2 per
 weight into tools/fonts/.
 
 Why instance-then-subset rather than shipping a stock face:
@@ -38,10 +38,6 @@ FONT_DIR = ROOT.parent / "fonts"
 CACHE = ROOT / "_fontsrc"  # gitignored: the 17-25 MB variable sources
 
 SOURCES = {
-    "sans": (
-        "NotoSansSC-var.ttf",
-        "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
-    ),
     "serif": (
         "NotoSerifSC-var.ttf",
         "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
@@ -49,11 +45,11 @@ SOURCES = {
 }
 
 # (source key, weight, output name, family, subfamily)
+# The Chinese CV shares cv.css with the English one (Times New Roman, weights 400 and 700),
+# so Chinese needs exactly the two matching serif weights.
 TARGETS = [
-    ("sans", 400, "NotoSansSC-Regular-zh.woff2", "Noto Sans SC", "Regular"),
-    ("sans", 500, "NotoSansSC-Medium-zh.woff2", "Noto Sans SC", "Medium"),
-    ("sans", 600, "NotoSansSC-SemiBold-zh.woff2", "Noto Sans SC", "SemiBold"),
-    ("serif", 600, "NotoSerifSC-SemiBold-zh.woff2", "Noto Serif SC", "SemiBold"),
+    ("serif", 400, "NotoSerifSC-Regular-zh.woff2", "Noto Serif SC", "Regular"),
+    ("serif", 700, "NotoSerifSC-Bold-zh.woff2", "Noto Serif SC", "Bold"),
 ]
 
 # Characters that never appear in the HTML because the build injects them.

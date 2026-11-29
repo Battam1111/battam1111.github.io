@@ -173,3 +173,22 @@ dl.kv {
 }
 dl.kv dt { font-weight: 700; }
 dl.kv dd { margin: 0; }
+
+/* ----------------------------------------------------------
+   CHINESE CV (cv_zh.html): the English CV translated line for line, on this same sheet.
+   Only what Chinese text itself needs differs. Latin stays in Times New Roman and Chinese
+   falls through to the self-hosted Noto Serif SC subsets (Regular and a real Bold). Nothing
+   is slanted or emboldened by synthesis: Chinese has no italic, so the degree or role line
+   is upright, and an English title inside a Chinese sentence keeps Times's own italic.
+   ---------------------------------------------------------- */
+
+html:lang(zh),
+html:lang(zh) body {
+  font-family: "Times New Roman", "Noto Serif SC", serif;
+  font-synthesis: none;
+}
+html:lang(zh) .role { font-style: normal; }
+html:lang(zh) .cv-header .name .name-latin {
+  font-size: 19pt;
+  margin-left: 0.18em;
+}
