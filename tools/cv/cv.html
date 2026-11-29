@@ -4,46 +4,33 @@
 <meta charset="utf-8">
 <title>Yanjun Chen Curriculum Vitae</title>
 <style>
-  /* Self-hosted STATIC Inter weights (tools/fonts/) so the headless PDF build is
-     deterministic AND embeds properly named TrueType subsets. History: the old
-     Google-Fonts link never actually delivered Inter in headless Chromium (every
-     CV before 2026-07-03 silently embedded Segoe UI), and the variable
-     InterVariable.woff2 embeds as anonymous Type3 glyph programs, which is worse
-     for ATS/PDF parsers. Static weights are the correct choice for a document. */
-  @font-face { font-family: "Inter"; src: url("../fonts/Inter-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
-  @font-face { font-family: "Inter"; src: url("../fonts/Inter-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
-  @font-face { font-family: "Inter"; src: url("../fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
-  @font-face { font-family: "Inter"; src: url("../fonts/Inter-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
-  @font-face { font-family: "Inter"; src: url("../fonts/Inter-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: block; }
-  /* Newsreader (static SemiBold) for the name + section heads, mirroring the
-     homepage identity (Newsreader serif display + Inter sans body). Self-hosted
-     for the same reason as Inter: headless Chromium cannot reliably fetch Google
-     Fonts at build time. Static weight avoids the anonymous-Type3 export problem. */
-  @font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
-  /* Three-glyph Noto Serif SC subset (SemiBold) carrying exactly the Chinese name
-     in the header. Same self-hosting rationale as above: a bare CJK string would
-     otherwise fall back to whatever system font the build machine has (SimSun /
-     YaHei), breaking both the font assertion and cross-machine determinism. */
+  /* The text is Times New Roman, a system font (why, and what that asks of the build
+     machine: the top of cv.css). The one self-hosted face is the Chinese name in the
+     header: a three-glyph Noto Serif SC subset (SemiBold). A bare CJK string would
+     otherwise fall back to whatever system font the build machine has (SimSun / YaHei),
+     breaking both the font assertion and cross-machine determinism. */
   @font-face { font-family: "Noto Serif SC"; src: url("../fonts/NotoSerifSC-SemiBold-name.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
 </style>
 <link rel="stylesheet" href="cv.css">
 </head>
 <body>
 
+<!-- One page (v4, 2026-11-29). What the format follows is written at the top of cv.css.
+     What is on the page: the first-author papers of the main line and the three co-authored papers
+     the home page also shows, each in full, newest first; every other paper as one line that names
+     its venue and points to Google Scholar. Bold marks two things in the list and nothing else: my
+     name, and the venue of a paper that has been accepted (a preprint under review stays plain).
+     A preprint's arXiv page and a paper's code are bracketed links at the end of its entry, so
+     Open Source lists only what is not a paper's code. The internship carries no topic, mentor or end date. -->
+
 <header class="cv-header">
   <h1 class="name">Yanjun Chen <span class="name-zh" lang="zh">陈彦筠</span></h1>
-  <p class="role">PhD Candidate · Department of Computing · The Hong Kong Polytechnic University</p>
-  <!-- Two deliberate contact lines: line 1 is how to reach me (the apply build
-       prepends phone + WeChat at the marker), line 2 is where to find me. A
-       single wrapped strip breaks at an arbitrary point and strands separators
-       at line ends; the semantic split keeps both lines self-contained. -->
+  <!-- One contact line in the public CV. The apply build prepends phone and WeChat at the
+       marker; the `brk` separator then becomes a line break (see cv.css), so the apply CV
+       reads "phone, WeChat, email" over "home page, Scholar, GitHub" and neither line wraps
+       at an arbitrary point. -->
   <p class="contact">
-    <!--APPLY_CONTACT--><a href="mailto:yan-jun.chen@connect.polyu.hk">yan-jun.chen@connect.polyu.hk</a>
-  </p>
-  <!-- ORCID stays on the homepage only: its sixteen-digit string is the noisiest
-       token a header can carry and recruiters never resolve it. -->
-  <p class="contact">
-    <a href="https://battam1111.github.io">battam1111.github.io</a>
+    <!--APPLY_CONTACT--><a href="mailto:yan-jun.chen@connect.polyu.hk">yan-jun.chen@connect.polyu.hk</a><span class="brk"></span><a href="https://battam1111.github.io">battam1111.github.io</a>
     <span class="sep">·</span>
     <a href="https://scholar.google.com/citations?user=Zg8cX0sAAAAJ">Google&nbsp;Scholar</a>
     <span class="sep">·</span>
@@ -53,33 +40,22 @@
 
 <section>
   <h2>Research Interests</h2>
-  <p class="lede">
-    <strong>Reinforcement Learning for Large Language Models and Agents</strong>, from the environment's side: an agent becomes what its environment teaches it.
-  </p>
+  <p>Reinforcement learning for large language models and agents, from the environment&rsquo;s side: training environments, reward modeling, and credit assignment for long&#8209;horizon agents.</p>
 </section>
 
 <section>
   <h2>Education</h2>
 
   <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>The Hong Kong Polytechnic University</strong>, Hong Kong</span>
-      <span class="entry-when">Sept&nbsp;2024 to present</span>
-    </div>
-    <div class="entry-body">
-      PhD, Department of Computing. Candidature confirmed June&nbsp;2026.<br>
-      Advisors: Prof. Wenjie Li (Maggie), Prof. Wei Zhang. Joint doctoral training with the Eastern Institute of Technology (EIT), Ningbo.
-    </div>
+    <div class="row"><span class="org">The Hong Kong Polytechnic University</span><span class="r">Hong Kong</span></div>
+    <div class="row"><span class="role">PhD, Department of Computing (candidature confirmed Jun&nbsp;2026)</span><span class="r">Sep&nbsp;2024 &ndash; Present</span></div>
+    <p>Advised by Prof. Wenjie Li (Maggie) and Prof. Wei Zhang; joint doctoral training with EIT, Ningbo.</p>
   </div>
 
   <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>Jinan University</strong>, Guangzhou, China</span>
-      <span class="entry-when">Sept&nbsp;2020 to Jun&nbsp;2024</span>
-    </div>
-    <div class="entry-body">
-      B.Eng. in Cyberspace Security. GPA 88.6 / 100 · Rank 6 of 62 · Outstanding Graduate.
-    </div>
+    <div class="row"><span class="org">Jinan University</span><span class="r">Guangzhou, China</span></div>
+    <div class="row"><span class="role">B.Eng. in Cyberspace Security</span><span class="r">Sep&nbsp;2020 &ndash; Jun&nbsp;2024</span></div>
+    <p>GPA 88.6/100, rank 6 of 62. Outstanding Graduate.</p>
   </div>
 </section>
 
@@ -87,147 +63,80 @@
   <h2>Experience</h2>
 
   <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>Microsoft Research Asia</strong>, Singapore</span>
-      <span class="entry-when">Sept&nbsp;2026 to present</span>
-    </div>
-    <div class="entry-body">
-      Research Intern.
-    </div>
+    <div class="row"><span class="org">Microsoft Research Asia</span><span class="r">Singapore</span></div>
+    <div class="row"><span class="role">Research Intern</span><span class="r">Sep&nbsp;2026 &ndash; Present</span></div>
   </div>
 </section>
 
 <section>
-  <h2>Publications</h2>
+  <h2>Selected Publications <span class="aside">(full list on <a href="https://scholar.google.com/citations?user=Zg8cX0sAAAAJ">Google&nbsp;Scholar</a>)</span></h2>
 
-  <h3 class="pub-cat">First&#8209;Author</h3>
   <ol class="pubs">
     <li>
       <span class="self">Yanjun&nbsp;Chen</span>, Jinghan&nbsp;Wang, Xiaoyu&nbsp;Shen, Wenjie&nbsp;Li, Wei&nbsp;Zhang.
       <span class="title">Action Shaping: Policies Absorb What They Can Express.</span>
-      <em>arXiv:2609.32752</em>, 2026 (in&nbsp;submission).
+      Under review, 2026. <a href="https://arxiv.org/abs/2609.32752">[arXiv]</a>
     </li>
     <li>
       <span class="self">Yanjun&nbsp;Chen</span>, Yirong&nbsp;Sun, Hanlin&nbsp;Wang, Jinghan&nbsp;Wang, Xinming&nbsp;Zhang, Xiaoyu&nbsp;Shen, Wenjie&nbsp;Li, Wei&nbsp;Zhang.
       <span class="title">The Trace Is the State: Exact Credit Assignment for LLM Agent Teams.</span>
-      <em>arXiv:2603.06859</em>, 2026 (in&nbsp;submission).
+      Under review, 2026. <a href="https://arxiv.org/abs/2603.06859">[arXiv]</a> <a href="https://github.com/EIT-EAST-Lab/C3">[code]</a>
     </li>
     <li>
-      <span class="self">Yanjun&nbsp;Chen</span>, Yirong&nbsp;Sun, Xinghao&nbsp;Chen, Jian&nbsp;Wang, Xiaoyu&nbsp;Shen, Wenjie&nbsp;Li, Wei&nbsp;Zhang.
-      <span class="title">Integrating Chain&#8209;of&#8209;Thought for Multimodal Alignment: A Study on 3D Vision&#8209;Language Learning.</span>
-      <em>arXiv:2503.06232</em>, 2025. <a href="https://huggingface.co/datasets/Battam/3D-CoT">[dataset]</a>
+      Jun&nbsp;Xue, Junze&nbsp;Wang, Shanze&nbsp;Wang, Xinming&nbsp;Zhang, <span class="self">Yanjun&nbsp;Chen</span>, Wei&nbsp;Zhang.
+      <span class="title">FastDSAC: Unlocking the Potential of Maximum Entropy RL in High&#8209;Dimensional Humanoid Control.</span>
+      <span class="venue">NeurIPS 2026</span>.
     </li>
     <li>
-      <span class="self">Yanjun&nbsp;Chen</span>, Xinming&nbsp;Zhang, Xianghui&nbsp;Wang, Zhiqiang&nbsp;Xu, Xiaoyu&nbsp;Shen, Wei&nbsp;Zhang.
-      <span class="title">Rethinking Soft Actor&#8209;Critic in High&#8209;Dimensional Action Spaces: The Cost of Ignoring Distribution Shift.</span>
-      <em>arXiv:2410.16739</em>, 2024.
+      Xinghao&nbsp;Chen, Anhao&nbsp;Zhao, Heming&nbsp;Xia, Xuan&nbsp;Lu, Hanlin&nbsp;Wang, <span class="self">Yanjun&nbsp;Chen</span>, et&nbsp;al.
+      <span class="title">Reasoning Beyond Language: A Comprehensive Survey on Latent Chain&#8209;of&#8209;Thought Reasoning.</span>
+      <span class="venue">Findings of EMNLP 2026</span>.
+    </li>
+    <li>
+      Xinghao&nbsp;Chen, Zhijing&nbsp;Sun, Wenjin&nbsp;Guo, Miaoran&nbsp;Zhang, <span class="self">Yanjun&nbsp;Chen</span>, et&nbsp;al.
+      <span class="title">Unveiling the Key Factors for Distilling Chain&#8209;of&#8209;Thought Reasoning.</span>
+      <span class="venue">Findings of ACL 2025</span>.
     </li>
     <li>
       <span class="self">Yanjun&nbsp;Chen</span>, Dawei&nbsp;Zhu, Yirong&nbsp;Sun, Xinghao&nbsp;Chen, Wei&nbsp;Zhang, Xiaoyu&nbsp;Shen.
       <span class="title">The Accuracy Paradox in RLHF: When Better Reward Models Don&rsquo;t Yield Better Language Models.</span>
-      <em>EMNLP 2024</em>.
+      <span class="venue">EMNLP 2024</span>. <a href="https://github.com/EIT-NLP/AccuracyParadox-RLHF">[code]</a>
+      <span class="note">Its finding opens Princeton&rsquo;s <em>What Makes a Reward Model a Good Teacher?</em> (NeurIPS 2025) and is given a full slide in the ACL 2025 tutorial <em>Synthetic Data in the Era of LLMs</em>.</span>
     </li>
-  </ol>
-
-  <h3 class="pub-cat">Co&#8209;Authored</h3>
-  <ol class="pubs">
-    <li>
-      Jun&nbsp;Xue, Junze&nbsp;Wang, Shanze&nbsp;Wang, Xinming&nbsp;Zhang, <span class="self">Yanjun&nbsp;Chen</span>, Wei&nbsp;Zhang.
-      <span class="title">FastDSAC: Unlocking the Potential of Maximum Entropy RL in High&#8209;Dimensional Humanoid Control.</span>
-      <em>NeurIPS 2026</em>.
-    </li>
-    <li>
-      Xinghao&nbsp;Chen, Anhao&nbsp;Zhao, Heming&nbsp;Xia, Xuan&nbsp;Lu, Hanlin&nbsp;Wang, <span class="self">Yanjun&nbsp;Chen</span>, Wei&nbsp;Zhang, Jian&nbsp;Wang, et&nbsp;al.
-      <span class="title">Reasoning Beyond Language: A Comprehensive Survey on Latent Chain&#8209;of&#8209;Thought Reasoning.</span>
-      <em>Findings of EMNLP 2026</em>.
-    </li>
-    <li>
-      Yuhan&nbsp;Hu, Yirong&nbsp;Sun, <span class="self">Yanjun&nbsp;Chen</span>, Xinghao&nbsp;Chen, Xiaoyu&nbsp;Shen, Wei&nbsp;Zhang.
-      <span class="title">Breaking the Pre&#8209;Planning Barrier: Adaptive Real&#8209;Time Coordination of Heterogeneous UAVs.</span>
-      <em>IEEE Transactions on Vehicular Technology</em>, 2026.
-    </li>
-    <li>
-      Jinghan&nbsp;Wang, Gaoliang&nbsp;Peng, <span class="self">Yanjun&nbsp;Chen</span>, Wei&nbsp;Zhang, Wentao&nbsp;Wu, Tianchen&nbsp;Liu.
-      <span class="title">Auditable progressive multimodal bearing fault diagnosis with Large language model Screening.</span>
-      <em>Measurement</em>, 2026.
-    </li>
-    <li>
-      Yunuo&nbsp;Liu, Dawei&nbsp;Zhu, Zena&nbsp;Al&#8209;Khalili, Dai&nbsp;Cheng, <span class="self">Yanjun&nbsp;Chen</span>, Dietrich&nbsp;Klakow, Wei&nbsp;Zhang, Xiaoyu&nbsp;Shen.
-      <span class="title">PricingLogic: Evaluating LLMs Reasoning on Complex Tourism Pricing Tasks.</span>
-      <em>EMNLP 2025</em>.
-    </li>
-    <li>
-      Xinghao&nbsp;Chen, Zhijing&nbsp;Sun, Wenjin&nbsp;Guo, Miaoran&nbsp;Zhang, <span class="self">Yanjun&nbsp;Chen</span>, Yirong&nbsp;Sun, Hui&nbsp;Su, Yijie&nbsp;Pan, et&nbsp;al.
-      <span class="title">Unveiling the Key Factors for Distilling Chain&#8209;of&#8209;Thought Reasoning.</span>
-      <em>Findings of ACL 2025</em>.
-    </li>
-    <li>
-      Yirong&nbsp;Sun, Dawei&nbsp;Zhu, <span class="self">Yanjun&nbsp;Chen</span>, Erjia&nbsp;Xiao, Xinghao&nbsp;Chen, Xiaoyu&nbsp;Shen.
-      <span class="title">Fine&#8209;Grained and Multi&#8209;Dimensional Metrics for Document&#8209;Level Machine Translation.</span>
-      <em>NAACL 2025 SRW</em>.
-    </li>
-    <li class="plain">Additional co&#8209;authored preprints, 2024 to 2026; full list on <a href="https://scholar.google.com/citations?user=Zg8cX0sAAAAJ">Google&nbsp;Scholar</a>.</li>
+    <li class="plain">Also co&#8209;authored: papers at EMNLP 2025 and the NAACL 2025 Student Research Workshop, and in <em>IEEE Transactions on Vehicular Technology</em> and <em>Measurement</em> (2026).</li>
   </ol>
 </section>
 
 <section>
   <h2>Open Source</h2>
-  <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>C3</strong></span>
-      <a href="https://github.com/EIT-EAST-Lab/C3">github.com/EIT&#8209;EAST&#8209;Lab/C3</a>
-    </div>
-    <div class="entry-body">
-      Official implementation of <em>The Trace Is the State</em> (arXiv:2603.06859): exact per&#8209;decision credit by counterfactual continuation, and evaluation of any credit signal by its bias, variance, and agreement with an independent reference.
-    </div>
-  </div>
-  <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>AccuracyParadox&#8209;RLHF</strong></span>
-      <a href="https://github.com/EIT-NLP/AccuracyParadox-RLHF">github.com/EIT&#8209;NLP/AccuracyParadox&#8209;RLHF</a>
-    </div>
-    <div class="entry-body">
-      Official implementation of <em>The Accuracy Paradox in RLHF</em> (EMNLP&nbsp;2024): reproducible training pipelines, evaluation harnesses, and reference reward models.
-    </div>
-  </div>
-  <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>3D&#8209;CoT</strong> dataset</span>
-      <a href="https://huggingface.co/datasets/Battam/3D-CoT">huggingface.co/datasets/Battam/3D&#8209;CoT</a>
-    </div>
-    <div class="entry-body">
-      Chain&#8209;of&#8209;thought annotations for 3D vision&#8209;language alignment (arXiv:2503.06232).
-    </div>
-  </div>
-  <div class="entry">
-    <div class="entry-head">
-      <span class="entry-where"><strong>Myco</strong>, independent project</span>
-      <a href="https://github.com/Battam1111/Myco">github.com/Battam1111/Myco</a>
-    </div>
-    <div class="entry-body">
-      Agent infrastructure in Rust: persistent memory and knowledge management for AI agents in the Model Context Protocol (MCP) ecosystem.
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Technical Skills</h2>
-  <dl class="skills">
-    <dt>Post&#8209;Training</dt><dd>SFT and RLHF; PPO, DPO, GRPO; reward modeling and evaluation; RLVR; SAC and off&#8209;policy RL for continuous control.</dd>
-    <dt>Training Infra</dt><dd>DeepSpeed (ZeRO), Megatron&#8209;LM; verl, OpenRLHF, Hugging&nbsp;Face TRL; LoRA / PEFT; multi&#8209;GPU distributed training; vLLM inference.</dd>
-    <dt>Frameworks</dt><dd>PyTorch, Hugging&nbsp;Face Transformers / Datasets / Accelerate; Weights&nbsp;&amp;&nbsp;Biases.</dd>
-    <dt>Programming</dt><dd>Python, C/C++, Bash; Git, Linux.</dd>
-    <dt>Languages</dt><dd>Mandarin (native), English (professional), Japanese (elementary).</dd>
+  <dl class="kv">
+    <dt><a href="https://github.com/Battam1111/shortcut-scan">shortcut&#8209;scan</a></dt>
+    <dd>Scans agent RL transcripts for the two shortcuts in <a href="https://battam1111.github.io/blog/2026/shortcut-never-touches-grader/"><em>Crooked Environments, Crooked Agents</em></a>.</dd>
+    <dt><a href="https://github.com/Battam1111/omniseek">OmniSeek</a></dt>
+    <dd>A self&#8209;hosted deep&#8209;retrieval engine for AI agents.</dd>
+    <dt><a href="https://github.com/Battam1111/Myco">Myco</a></dt>
+    <dd>Persistent memory infrastructure for AI agents, over the Model Context Protocol (MCP).</dd>
   </dl>
 </section>
 
 <section>
-  <h2>Teaching &amp; Service</h2>
-  <dl class="skills">
-    <dt>Teaching (TA)</dt>
-    <dd>COMP5221 Software Project Management · COMP1002 Computational Thinking and Problem Solving · COMP1411 Introduction to Computer Systems · COMP5567 Distributed Algorithms and Protocols for Blockchains (2024 to 2026).</dd>
+  <h2>Skills</h2>
+  <dl class="kv">
+    <dt>RL post&#8209;training</dt><dd>PPO, GRPO, DPO; RLHF and RLVR pipelines; reward modeling; off&#8209;policy RL (SAC).</dd>
+    <dt>Training stack</dt><dd>PyTorch, verl, OpenRLHF, TRL, DeepSpeed, Megatron&#8209;LM, vLLM; multi&#8209;GPU training.</dd>
+    <dt>Programming</dt><dd>Python, C/C++, Bash; Git, Linux.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Honors, Teaching &amp; Service</h2>
+  <dl class="kv">
+    <dt>Honors</dt>
+    <dd>PolyU Micro Fund 2025/26, shortlisted (HK$20,000 cash prize), 2026.</dd>
     <dt>Reviewing</dt>
-    <dd>ACL Rolling Review (ARR) 2026 · IEEE Transactions on Neural Networks and Learning Systems (TNNLS).</dd>
+    <dd>ACL Rolling Review (2026); IEEE Transactions on Neural Networks and Learning Systems.</dd>
+    <dt>Teaching</dt>
+    <dd>Teaching Assistant for four courses, PolyU Department of Computing, 2024&ndash;2026.</dd>
   </dl>
 </section>
 

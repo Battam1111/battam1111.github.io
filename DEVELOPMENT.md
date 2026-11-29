@@ -182,9 +182,11 @@ three times from the same source, English at `/`, Chinese under `/zh/`, Japanese
 The CV is **not** the al-folio in-page CV (that machinery was removed in v24). It is a standalone
 pipeline under `tools/cv/`:
 
-- `tools/cv/cv.html` + `tools/cv/cv.css` are the source (pure grayscale, A4, classical academic register).
-- `tools/cv/build_cv.py` renders `cv.html` via headless Playwright Chromium to `assets/pdf/cv.pdf`.
-- Rebuild after editing: `python tools/cv/build_cv.py`. Commit the regenerated `assets/pdf/cv.pdf`.
+- `tools/cv/cv.html` + `tools/cv/cv.css` are the source of the English CV: **one page**, A4, one typeface (Times New Roman at 11pt, a system font, so build on a machine that has it; the Chinese name in the header is a self-hosted three-glyph Noto Serif SC subset), black on white. The format follows written guidance (the CMU graduate resume guide, Harvard's resume handbook for PhD students, the one-page template most CS students use); the sources and what each one fixes are listed at the top of `cv.css`. What goes on the page is said in the comment at the top of `cv.html`'s body.
+- `tools/cv/build_cv.py` renders `cv.html` via headless Playwright Chromium to `assets/pdf/cv.pdf` (and the two apply files, from the private config).
+- Trying a change: `python tools/cv/build_cv.py --draft <dir outside the repo>` writes drafts there and replaces nothing; `python tools/cv/check_cv.py --draft <dir>` checks them.
+- Rebuild after editing: `python tools/cv/build_cv.py`, then `python tools/cv/check_cv.py`. Commit the regenerated `assets/pdf/cv.pdf`.
+- `check_cv.py` holds the English CV to its format: one page, no text under 10pt, half an inch clear on every side, only the known fonts embedded, date ranges as `Sep 2024 – Present`, the sections in order, the two `[arXiv]` tags live links. A line that does not fit is cut or shortened; the type and the margins do not shrink to make room.
 - `tools/` is excluded from the published site; only the built `assets/pdf/cv.pdf` ships.
 
 ## 8. Analytics — GoatCounter

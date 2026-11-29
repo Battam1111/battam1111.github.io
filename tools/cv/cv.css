@@ -1,34 +1,32 @@
 /* ============================================================
-   Yanjun Chen — CV stylesheet
-   Print-targeted. Single-column, A4, pure grayscale (no color).
-   v2 (2026-07): three-tier grayscale + leader-line section heads +
-   wider type scale + breathing rhythm. Elegance via hierarchy and
-   whitespace, not ornament.
-   v3 (2026-08): Chinese name beside the Latin name (self-hosted three-glyph
-   Noto Serif SC subset); co-authored papers compressed to one summary line
-   (first-author itemized, 4 + 1 under review); Technical Skills moved before
-   Teaching & Service. Runs 2 pages: page 1 ends at Open Source, page 2 holds
-   Skills + Teaching whole. An apply variant (built by build_cv.py from a
-   private sibling-dir config) adds phone + WeChat to the contact strip.
+   Yanjun Chen: CV stylesheet (v4, 2026-11-29). One page, A4, single column.
+
+   The format follows written guidance, not taste. Each number below has a source:
+   - one typeface for the whole document, body 10 to 12pt, the name may be larger
+     (CMU Career & Professional Development Center, Graduate Student Resume Guide 2026;
+     Harvard OCS, Resumes and Cover Letters for PhD Students: 10 to 12pt, one common font);
+   - the typeface is Times New Roman at 11pt: the font the Harvard, CMU, Stanford and Berkeley guides
+     name, set at the size Stanford asks of it ("for smaller fonts such as Times New Roman, use 11-12"),
+     and a serif like 14 of the 18 one-page CVs of ML PhD students sampled on 2026-11-29 (the owner
+     chose it over Inter that day). It is a SYSTEM font, the one face here that is not self-hosted:
+     build on a machine that has it, or check_cv.py fails on the font name instead of shipping a fallback;
+   - margins uniform, no smaller than 0.5in (same two guides);
+   - dates as "Month Year", right-aligned, ranges with an en dash (CMU guide: "Sept. 2023 – May 2024";
+     the same in the one-page template most CS students use, github.com/jakegut/resume);
+   - institution in bold with its place at the right, the degree or role under it with the dates at the right
+     (the CMU PhD template and Jake's Resume agree on this block);
+   - section heads in capitals over a full-width rule (both templates);
+   - black text, no shading, no text boxes (Harvard guide).
+   check_cv.py enforces the measurable ones: one page, no text under 10pt, 0.5in clear on every side.
+
+   Where the guides and the sample came from, with the counts: the brain note
+   craft-academic-homepage-cv-2026-07-14 (fifth round, 2026-11-29).
+   History: v2 and v3 (2026-07, 2026-08) ran two pages in two typefaces with a 9.6pt body and three greys.
    ============================================================ */
 
 @page {
   size: A4;
-  margin: 0.5in 0.7in 0.45in 0.7in;
-}
-
-:root {
-  --ink: #111111;        /* tier 1: name, headers, titles, self-name, institutions */
-  --ink-mid: #404040;    /* tier 2: body prose, author lists, venues, role */
-  --ink-light: #6B6B6B;  /* tier 3: dates, contact strip, dt labels, counters */
-  --rule: rgba(0, 0, 0, 0.22);
-  --accent: #000000;
-  --sep: #AAAAAA;
-  --bg: #FFFFFF;
-  /* Type identity mirrors the homepage: Newsreader serif for display (name +
-     section heads), Inter sans for everything read in running text. */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0.6in;
 }
 
 * { box-sizing: border-box; }
@@ -36,11 +34,11 @@
 html, body {
   margin: 0;
   padding: 0;
-  color: var(--ink-mid);
-  background: var(--bg);
-  font-family: var(--font-body);
-  font-size: 9.7pt;
-  line-height: 1.4;
+  color: #000;
+  background: #fff;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.2;
   /* CRITICAL for the PDF text layer / ATS: any OpenType feature that SUBSTITUTES
      a glyph (liga, calt, ss01, cv11, ...) makes Chromium emit a Private-Use-Area
      codepoint in the PDF ToUnicode map (the substituted glyph has no cmap entry),
@@ -51,226 +49,127 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-/* Serif is reserved for display only (name + section heads), mirroring the
-   homepage where the body is 100% Inter. Italic runs stay Inter italic so the
-   body never switches font family mid-line. */
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
 
 /* ----------------------------------------------------------
-   HEADER — name + role + contact strip
+   HEADER: the name, then two contact lines (how to reach me; where to find me).
+   The apply build prepends phone and WeChat to the first line, so the split keeps
+   each line whole instead of wrapping one long strip at an arbitrary point.
    ---------------------------------------------------------- */
 
 .cv-header {
-  margin-bottom: 0.62rem;
+  text-align: center;
 }
 .cv-header .name {
-  margin: 0 0 0.24rem 0;
-  font-family: var(--font-display);
-  font-size: 26pt;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  line-height: 1.02;
-  color: var(--ink);
+  margin: 0 0 0.18rem 0;
+  font-size: 23pt;
+  font-weight: 700;
+  line-height: 1.1;
 }
-/* Chinese name beside the Latin name. Must name the CJK subset family explicitly:
-   Newsreader carries no CJK glyphs, and an implicit fallback would grab a system
-   font (SimSun / YaHei), breaking the font assertion. CJK squares run visually
-   larger than Latin caps at equal pt, hence the slight downsize. */
+/* Times New Roman has no CJK glyphs: the Chinese name names its own self-hosted three-glyph
+   subset, or the build machine's system font would step in and break the font assertion. */
 .cv-header .name .name-zh {
-  font-family: "Noto Serif SC", var(--font-display);
-  font-size: 21.5pt;
+  font-family: "Noto Serif SC", serif;
+  font-size: 19pt;
   font-weight: 600;
   letter-spacing: 0.04em;
-  margin-left: 0.12em;
-}
-.cv-header .role {
-  margin: 0 0 0.42rem 0;
-  font-size: 10pt;
-  color: var(--ink-mid);
-  font-weight: 400;
+  margin-left: 0.18em;
 }
 .cv-header .contact {
-  margin: 0;
-  font-size: 8.5pt;
-  color: var(--ink-light);
-  letter-spacing: 0.003em;
-}
-.cv-header .contact + .contact {
-  margin-top: 0.16rem;
-}
-.cv-header .contact .sep {
-  color: var(--sep);
-  margin: 0 0.45em;
-}
-.cv-header .contact a { color: var(--ink-mid); white-space: nowrap; }
-.cv-header .contact a:hover { color: var(--accent); }
-/* The WeChat id is plain text (nothing to link) but must sit at the same tone
-   as its neighbours; a lighter token mid-line reads as a typesetting slip. */
-.cv-header .contact .wechat { color: var(--ink-mid); white-space: nowrap; }
-
-/* ----------------------------------------------------------
-   SECTIONS — leader-line headers (word left, hairline rule to right margin)
-   ---------------------------------------------------------- */
-
-section {
-  margin-top: 0.55rem;
-  margin-bottom: 0.08rem;
-}
-section:first-of-type { margin-top: 0.34rem; }
-
-h2 {
-  margin: 0 0 0.24rem 0;
-  padding-bottom: 0.12rem;
-  border-bottom: 0.75pt solid var(--rule);
-  font-family: var(--font-display);
-  font-size: 13pt;
-  font-weight: 600;
-  letter-spacing: -0.004em;
-  color: var(--ink);
-  break-after: avoid;
-}
-
-h3.pub-cat {
-  font-size: 9.2pt;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  padding-left: 0.4rem;
-  border-left: 2.5pt solid rgba(0, 0, 0, 0.28);
-  margin: 0.34rem 0 0.16rem 0;
-  break-after: avoid;
-}
-h3.pub-cat:first-of-type { margin-top: 0.12rem; }
-
-p { margin: 0 0 0.35rem 0; }
-
-p.lede {
-  margin-top: 0.05rem;
-  margin-bottom: 0.35rem;
-  font-size: 10pt;
-  line-height: 1.42;
-  color: var(--ink-mid);
-  max-width: 100%;
-}
-p.lede strong { font-weight: 600; color: var(--ink); }
-p.lede em { color: var(--ink); font-style: italic; }
-
-/* ----------------------------------------------------------
-   ENTRY — two-line block (head row + body). Education + Open Source.
-   ---------------------------------------------------------- */
-
-.entry {
-  margin-bottom: 0.3rem;
-  break-inside: avoid;
-}
-.entry:last-child { margin-bottom: 0.12rem; }
-.entry-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 9.6pt;
+  font-size: 11pt;
   line-height: 1.3;
 }
-.entry-head .entry-where { color: var(--ink); }
-.entry-head .entry-when {
-  color: var(--ink-light);
-  font-variant-numeric: normal;
-  white-space: nowrap;
-  font-size: 9pt;
-}
-.entry-head a { font-size: 9pt; color: var(--ink-light); }
-.entry-head a:hover { color: var(--accent); text-decoration: underline; }
-.entry-body {
-  font-size: 9.6pt;
-  color: var(--ink-mid);
-  margin-top: 0.1rem;
-  line-height: 1.4;
-}
-.entry-body em { color: var(--ink); font-style: italic; }
+.cv-header .contact .sep { margin: 0 0.5em; }
+.cv-header .contact a,
+.cv-header .contact .wechat { white-space: nowrap; }
+/* Between the email and the links: a separator in the public CV, a line break in the apply
+   CV (which has phone and WeChat before the email, too much for one line). */
+.cv-header .contact .brk::before { content: "·"; margin: 0 0.75em; }
+.cv-header .contact .wechat ~ .brk { display: block; }
+.cv-header .contact .wechat ~ .brk::before { content: none; }
 
 /* ----------------------------------------------------------
-   PUBLICATIONS
+   SECTIONS
+   ---------------------------------------------------------- */
+
+section { margin-top: 0.8rem; }
+
+h2 {
+  margin: 0 0 0.3rem 0;
+  padding-bottom: 0.1rem;
+  border-bottom: 0.6pt solid #000;
+  font-size: 11.5pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  break-after: avoid;
+}
+h2 .aside {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ----------------------------------------------------------
+   ENTRY: two rows. Institution and place; degree or role and dates.
+   ---------------------------------------------------------- */
+
+.entry { break-inside: avoid; }
+.entry + .entry { margin-top: 0.34rem; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.row .r { white-space: nowrap; }
+.org { font-weight: 700; }
+.role { font-style: italic; }
+
+/* ----------------------------------------------------------
+   PUBLICATIONS: authors, title, venue, newest first (MIT CAPD, CVs: "List publications in
+   reverse chronological order", "Put your name in bold"). Bold marks the two things a reader
+   looks for, the place in the author list and where the paper appeared (UC Berkeley Career
+   Engagement, The CV: "bold your name in the author list" and set the venue apart); the title
+   stays plain (MIT CAPD, Resumes: "Use bold text sparingly").
    ---------------------------------------------------------- */
 
 ol.pubs {
   list-style: none;
-  margin: 0 0 0.25rem 0;
+  margin: 0;
   padding: 0;
   counter-reset: pub;
 }
-ol.pubs li a {
-  color: var(--ink-light);
-  font-size: 8.8pt;
-  white-space: nowrap;
-}
-ol.pubs li a:hover { color: var(--accent); text-decoration: underline; }
 ol.pubs li {
   position: relative;
-  padding-left: 1.1rem;
-  margin-bottom: 0.32rem;
-  font-size: 9.6pt;
-  line-height: 1.4;
-  color: var(--ink-mid);
+  padding-left: 1.25rem;
   break-inside: avoid;
 }
+ol.pubs li + li { margin-top: 0.26rem; }
 ol.pubs li::before {
   counter-increment: pub;
   content: counter(pub) ".";
   position: absolute;
   left: 0;
   top: 0;
-  font-variant-numeric: normal;
-  color: var(--ink-light);
-  font-size: 9.2pt;
-}
-ol.pubs li.plain {
-  padding-left: 1.1rem;
-  color: var(--ink-light);
-  font-style: italic;
 }
 ol.pubs li.plain::before { content: ""; counter-increment: none; }
-ol.pubs li .self {
-  color: var(--ink);
-  font-weight: 700;
-}
-ol.pubs li .title {
-  color: var(--ink);
-  font-weight: 600;
-}
-ol.pubs li em {
-  color: var(--ink-mid);
-  font-style: italic;
-}
-
-/* No Honors section: both awards are pre-PhD, so they live as an "Awards:"
-   sub-line inside the Jinan entry (the early-career fold, 5/11 of the
-   reference sample's early-career tier). When PhD-era awards land, restore a
-   dedicated section after Publications (11/11 of the later-stage tier has one). */
+ol.pubs .self { font-weight: 700; }
+ol.pubs .venue { font-weight: 700; }
+ol.pubs .note { display: block; }
 
 /* ----------------------------------------------------------
-   SKILLS dl
+   LABELLED LINES: open source, skills, teaching and service.
    ---------------------------------------------------------- */
 
-dl.skills {
+dl.kv {
   margin: 0;
   display: grid;
-  grid-template-columns: 6.75rem 1fr;
-  row-gap: 0.14rem;
-  column-gap: 0.85rem;
-  /* Never split a skills table across the page break: a beheaded grid (two rows
-     on one page, three on the next) reads as a layout accident. Combined with
-     h2's break-after: avoid, the whole section moves to the next page as one. */
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.8rem;
+  row-gap: 0.16rem;
   break-inside: avoid;
 }
-dl.skills dt {
-  font-size: 9.2pt;
-  color: var(--ink-light);
-  letter-spacing: 0.015em;
-}
-dl.skills dd {
-  margin: 0;
-  font-size: 9.6pt;
-  color: var(--ink-mid);
-}
+dl.kv dt { font-weight: 700; }
+dl.kv dd { margin: 0; }

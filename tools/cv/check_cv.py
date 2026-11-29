@@ -48,7 +48,7 @@ ZH_SUBSETS = [
 SCAN_EXTS = {".py", ".html", ".css", ".md", ".yml", ".yaml", ".json", ".txt", ".js", ".ts"}
 
 
-def common_checks(doc, text, text_pypdf, known_font_keys) -> dict:
+def common_checks(doc, text, text_pypdf, known_font_keys, pages) -> dict:
     fonts = [f for pg in doc for f in pg.get_fonts(full=True)]
     return {
         "pua_zero": sum(1 for c in text + text_pypdf if 0xE000 <= ord(c) <= 0xF8FF) == 0,
@@ -61,40 +61,69 @@ def common_checks(doc, text, text_pypdf, known_font_keys) -> dict:
             for l in b.get("lines", [])
             for s in l["spans"]
         ),
-        "pages_2": doc.page_count == 2,
+        f"pages_{pages}": doc.page_count == pages,
     }
+
+
+# The English CV is one page, set to written guidance (sources at the top of cv.css).
+# The measurable parts of that guidance are checked here, so a later edit cannot drift back:
+# no text under 10pt, half an inch clear on every side, dates as "Mon YYYY – Mon YYYY".
+EN_MIN_PT = 10.0
+EN_MIN_MARGIN_PT = 36.0  # 0.5in
+EN_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
 
 
 def audit_en(path: pathlib.Path, expect_phone: bool) -> dict:
     text = extract_text(str(path))
     text_pypdf = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
     doc = fitz.open(str(path))
-    page1, page2 = doc[0].get_text(), doc[1].get_text() if doc.page_count > 1 else ""
     flat = text.replace("‑", "-").replace("‐", "-")
     # Whitespace-collapsed copy: multi-word anchors survive a rendered line break.
     one_line = re.sub(r"\s+", " ", flat)
-    checks = common_checks(doc, text, text_pypdf, ("Inter", "Newsreader", "NotoSerifSC"))
+    spans = [
+        s
+        for pg in doc
+        for b in pg.get_text("dict")["blocks"]
+        for l in b.get("lines", [])
+        for s in l["spans"]
+        if s["text"].strip()
+    ]
+    page = doc[0].rect
+    heads = ("EDUCATION", "EXPERIENCE", "SELECTED PUBLICATIONS", "OPEN SOURCE", "SKILLS")
+    at = [one_line.find(h) for h in heads]
+    checks = common_checks(doc, text, text_pypdf, ("TimesNewRoman", "NotoSerifSC"), 1)
     checks.update({
-        # Paper integrity: 4 first-author arXiv ids + 2 Open Source mentions.
-        "arxiv_6": text.count("arXiv:") == 6,
-        "zh_name": "陈彦筠" in text,
-        "first_author_stub_gone": "One further first-author" not in one_line,
-        "action_shaping": "Action Shaping" in one_line,
-        # One anchor per accepted co-authored paper (seven).
-        "coauth_accepted": all(k in one_line for k in (
-            "NeurIPS 2026", "Findings of EMNLP 2026", "Vehicular Technology", "Measurement",
-            "PricingLogic", "Findings of ACL 2025", "NAACL 2025 SRW",
+        "min_font_10pt": all(s["size"] >= EN_MIN_PT - 0.05 for s in spans),
+        "margins_half_inch": all(
+            s["bbox"][0] >= EN_MIN_MARGIN_PT - 0.5
+            and s["bbox"][1] >= EN_MIN_MARGIN_PT - 0.5
+            and s["bbox"][2] <= page.width - EN_MIN_MARGIN_PT + 0.5
+            and s["bbox"][3] <= page.height - EN_MIN_MARGIN_PT + 0.5
+            for s in spans
+        ),
+        # Date ranges: "Sep 2024 – Present", "Sep 2020 – Jun 2024". Never "to", never a hyphen.
+        "date_ranges": len(re.findall(rf"{EN_MONTH} \d{{4}} – (?:Present|{EN_MONTH} \d{{4}})", one_line)) >= 3
+        and re.search(rf"\d{{4}} (?:to|-) (?:present|Present|{EN_MONTH})", one_line) is None,
+        # The sections, in this order.
+        "sections_in_order": all(i >= 0 for i in at) and at == sorted(at),
+        # Papers: two "[arXiv]" tags that are live links to arxiv.org (the two under review),
+        # the three first-author papers, the three co-authored papers given in full, and the
+        # one line that names the rest.
+        "arxiv_2": text.count("[arXiv]") == 2
+        and sum("arxiv.org/abs/" in (ln.get("uri") or "") for pg in doc for ln in pg.get_links()) == 2,
+        "first_author": all(k in one_line for k in (
+            "Action Shaping", "The Trace Is the State", "The Accuracy Paradox in RLHF", "EMNLP 2024",
         )),
-        "coauth_stub_countfree": "Additional co" in flat and "Six further" not in flat,
-        # Layout (verified 2026-09-29): page 1 runs Header to Publications, whose
-        # last co-authored entry and summary line carry onto page 2; Open Source
-        # is the first heading on page 2, followed by Technical Skills.
-        "publications_on_p1": "Publications" in page1,
-        "open_source_on_p2": "Open Source" in page2 and "Open Source" not in page1,
-        "skills_on_p2": "Post-Training" in page2.replace("‑", "-") or "Post‑Training" in page2,
+        "coauth_full": all(k in one_line for k in (
+            "NeurIPS 2026", "Findings of EMNLP 2026", "Findings of ACL 2025",
+        )),
+        "coauth_line": all(k in one_line for k in (
+            "EMNLP 2025", "NAACL 2025", "Vehicular Technology", "Measurement", "Google Scholar",
+        )),
+        "zh_name": "陈彦筠" in text,
         "orcid_absent": "0009-0001" not in text,
-        "experience_msra": re.search(r"\bExperience\b", text) is not None
-        and "Microsoft Research Asia" in one_line,
+        # The internship: the lab and the role, nothing about the work.
+        "experience_msra": "Microsoft Research Asia" in one_line and "Research Intern" in one_line,
     })
     if PHONE_MARK and WECHAT_MARK:
         checks["phone_matches_variant"] = (PHONE_MARK in text) == expect_phone
@@ -108,7 +137,7 @@ def audit_zh(path: pathlib.Path) -> dict:
     text_pypdf = "\n".join((pg.extract_text() or "") for pg in PdfReader(str(path)).pages)
     doc = fitz.open(str(path))
     page1, page2 = doc[0].get_text(), doc[1].get_text() if doc.page_count > 1 else ""
-    checks = common_checks(doc, text, text_pypdf, ("Inter", "Newsreader", "NotoSansSC", "NotoSerifSC"))
+    checks = common_checks(doc, text, text_pypdf, ("Inter", "Newsreader", "NotoSansSC", "NotoSerifSC"), 2)
     joined = text.replace("\n", "")
     # The internship section runs from its heading to the next one (项目经历).
     intern = joined.split("实习经历", 1)[1].split("项目经历", 1)[0] if "实习经历" in joined else ""
@@ -230,7 +259,7 @@ def check_cv_authors(cv_html: str, bib_text: str) -> tuple:
                 problems.append(f"no title span: {_plain(li)[:60]!r}")
                 continue
             title = _plain(rest.split("</span>", 1)[0]).rstrip(".")
-            arxiv = re.search(r"arXiv:(\d{4}\.\d{4,5})", li)
+            arxiv = re.search(r"(?:arXiv:|arxiv\.org/abs/)(\d{4}\.\d{4,5})", li)
             entry = by_arxiv.get(arxiv.group(1)) if arxiv else None
             entry = entry or by_title.get(_title_key(title))
             if entry is None:
@@ -299,11 +328,18 @@ def check_repo_no_contact() -> tuple:
 
 def main() -> int:
     cfg = json.loads(PRIVATE_CFG.read_text(encoding="utf-8")) if PRIVATE_CFG.exists() else {}
-    jobs = [("PUBLIC-en", PUBLIC, lambda p: audit_en(p, False))]
-    if cfg.get("apply_out"):
-        jobs.append(("APPLY-en", pathlib.Path(cfg["apply_out"]), lambda p: audit_en(p, True)))
-    if cfg.get("apply_out_zh"):
-        jobs.append(("APPLY-zh", pathlib.Path(cfg["apply_out_zh"]), audit_zh))
+    if len(sys.argv) == 3 and sys.argv[1] == "--draft":
+        # Drafts of the English CV from `build_cv.py --draft <dir>`, checked the same way.
+        draft = pathlib.Path(sys.argv[2]).resolve()
+        jobs = [("DRAFT-en", draft / "cv_draft.pdf", lambda p: audit_en(p, False))]
+        if cfg.get("apply_out"):
+            jobs.append(("DRAFT-apply-en", draft / "cv_draft_apply.pdf", lambda p: audit_en(p, True)))
+    else:
+        jobs = [("PUBLIC-en", PUBLIC, lambda p: audit_en(p, False))]
+        if cfg.get("apply_out"):
+            jobs.append(("APPLY-en", pathlib.Path(cfg["apply_out"]), lambda p: audit_en(p, True)))
+        if cfg.get("apply_out_zh"):
+            jobs.append(("APPLY-zh", pathlib.Path(cfg["apply_out_zh"]), audit_zh))
 
     ok = True
     for label, path, fn in jobs:
