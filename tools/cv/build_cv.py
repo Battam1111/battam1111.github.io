@@ -42,7 +42,7 @@ APPLY_MARKER = "<!--APPLY_CONTACT-->"
 # request has started, which is how every CV built before 2026-07-03 silently
 # shipped Segoe UI instead of Inter.
 FONT_PROBES = {
-    "en": ['400 16px "Inter"', '600 24px "Newsreader"', '600 24px "Noto Serif SC"'],
+    "en": ['600 24px "Noto Serif SC"'],  # the text is Times New Roman, a system font: nothing to load
     "zh": [
         '400 16px "Inter"',
         '600 24px "Newsreader"',
@@ -105,7 +105,14 @@ def build_apply(page, src: pathlib.Path, out: pathlib.Path, cfg: dict, lang: str
         tmp.unlink(missing_ok=True)
 
 
-def build():
+def build(draft_dir: pathlib.Path | None = None):
+    """Build the three artifacts, or with draft_dir only drafts of the English CV.
+
+    A draft run (`python build_cv.py --draft <dir>`) writes cv_draft.pdf, cv_draft.png and,
+    when the private config is there, cv_draft_apply.pdf into <dir>. It touches neither the
+    published PDF nor the apply files, so a layout can be tried without replacing either.
+    Keep <dir> outside this repository: the apply draft carries the phone number.
+    """
     if not SRC_EN.exists():
         print(f"Source missing: {SRC_EN}", file=sys.stderr)
         return 1
@@ -119,6 +126,14 @@ def build():
             # same engine on Windows, so render with it instead of downloading a browser.
             browser = p.chromium.launch(channel="msedge")
         page = browser.new_context().new_page()
+
+        if draft_dir is not None:
+            render(page, SRC_EN, draft_dir / "cv_draft.pdf", draft_dir / "cv_draft.png", "en")
+            print(f"Wrote {draft_dir / 'cv_draft.pdf'}")
+            if cfg is not None:
+                build_apply(page, SRC_EN, draft_dir / "cv_draft_apply.pdf", cfg, "en")
+            browser.close()
+            return 0
 
         render(page, SRC_EN, OUT_PUBLIC, PNG, "en")
         print(f"Wrote {OUT_PUBLIC} ({OUT_PUBLIC.stat().st_size:,} bytes)")
@@ -135,6 +150,8 @@ def build():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--draft":
+        sys.exit(build(pathlib.Path(sys.argv[2]).resolve()))
     code = build()
     print(f"Preview: {PNG}")
     sys.exit(code)
