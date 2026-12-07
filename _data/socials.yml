@@ -3,6 +3,7 @@ email: yan-jun.chen@connect.polyu.hk
 orcid_id: 0009-0001-9065-9137
 scholar_userid: Zg8cX0sAAAAJ
 github_username: Battam1111
-huggingface_username: Battam
+# Hugging Face is not here: jekyll-socials only takes the keys it knows (an unknown key must be a map
+# with its own logo, else the build fails). It lives in _config.yml as huggingface_url.
 x_username: YanjunChen1111
 rss_icon: false
