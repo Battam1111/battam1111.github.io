@@ -311,7 +311,7 @@
           "Large Language Models",
           "Multi-Agent Reinforcement Learning",
           "Embodied AI"
-        ]{% if site.huggingface_url %}{% assign sameaslinks = sameaslinks | push: site.huggingface_url %}{% endif %}{% if site.same_as_extra %}{% for link in site.same_as_extra %}{% assign sameaslinks = sameaslinks | push: link %}{% endfor %}{% endif %}{% if sameaslinks != blank %},
+        ]{% if site.huggingface_url %}{% assign sameaslinks = sameaslinks | push: site.huggingface_url %}{% endif %}{% if site.linkedin_url %}{% assign sameaslinks = sameaslinks | push: site.linkedin_url %}{% endif %}{% if site.same_as_extra %}{% for link in site.same_as_extra %}{% assign sameaslinks = sameaslinks | push: link %}{% endfor %}{% endif %}{% if sameaslinks != blank %},
         "sameAs": {{ sameaslinks | jsonify }}{% endif %}
       }
     </script>
