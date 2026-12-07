@@ -58,10 +58,13 @@ layout: default
       </div>
       <p class="home-links">
           <span class="home-links__group">
-          <a href="mailto:{{ site.email }}"><span lang="en">Email</span><span lang="zh">邮箱</span><span lang="ja">メール</span></a>
-          <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" rel="external nofollow noopener" target="_blank">Google Scholar</a>
-          <a href="https://github.com/{{ site.github_username }}" rel="external nofollow noopener" target="_blank">GitHub</a>
-          <a href="https://x.com/{{ site.x_username }}" rel="external nofollow noopener" target="_blank">X</a>
+          {%- comment -%} The handles live in _data/socials.yml (also the source of the sameAs list), not in _config.yml: read them from there. {%- endcomment -%}
+          {%- assign socials = site.data.socials %}
+          <a href="mailto:{{ socials.email }}"><span lang="en">Email</span><span lang="zh">邮箱</span><span lang="ja">メール</span></a>
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" rel="external nofollow noopener" target="_blank">Google Scholar</a>
+          <a href="https://github.com/{{ socials.github_username }}" rel="external nofollow noopener" target="_blank">GitHub</a>
+          <a href="https://huggingface.co/{{ socials.huggingface_username }}" rel="external nofollow noopener" target="_blank">Hugging Face</a>
+          <a href="https://x.com/{{ socials.x_username }}" rel="external nofollow noopener" target="_blank">X</a>
           <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" target="_blank"><span lang="en">CV</span><span lang="zh">简历</span><span lang="ja">履歴書</span></a>
           </span>
           {% if page.platforms %}
