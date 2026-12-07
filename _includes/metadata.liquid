@@ -114,9 +114,9 @@
   {% if og_image_url %}
     <meta name="twitter:image" content="{{ og_image_url }}">
   {% endif %}
-  {% if site.x_username %}
-    <meta name="twitter:site" content="@{{ site.x_username }}">
-    <meta name="twitter:creator" content="@{{ site.x_username }}">
+  {% if site.data.socials.x_username %}
+    <meta name="twitter:site" content="@{{ site.data.socials.x_username }}">
+    <meta name="twitter:creator" content="@{{ site.data.socials.x_username }}">
   {% endif %}
 {% endif %}
 
@@ -252,6 +252,9 @@
         {% assign sameaslinks = sameaslinks | push: link %}
       {% when 'wikipedia_id' %}
         {% capture link %}https://wikipedia.org/wiki/User:{{ social[1] }}{% endcapture %}
+        {% assign sameaslinks = sameaslinks | push: link %}
+      {% when 'huggingface_username' %}
+        {% capture link %}https://huggingface.co/{{ social[1] }}{% endcapture %}
         {% assign sameaslinks = sameaslinks | push: link %}
       {% when 'work_url' %}
         {% capture link %}{{ social[1] }}{% endcapture %}
