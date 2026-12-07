@@ -18,9 +18,11 @@ same_as_extra:
   - https://www.xiaohongshu.com/user/profile/640ae5a5000000000f011e55
   - https://space.bilibili.com/8378592
   - https://www.zhihu.com/people/xing-zhe-qian-mian
-# Hugging Face profile: the first-screen link row and the JSON-LD "sameAs" both read this one key
-# (it cannot sit in _data/socials.yml, see the note there).
+# Hugging Face and LinkedIn profiles: the first-screen link row and the JSON-LD "sameAs" both read these
+# keys. They cannot sit in _data/socials.yml (see the note there), and LinkedIn there would also draw a
+# footer icon that _plugins/icons.rb has no SVG for.
 huggingface_url: https://huggingface.co/Battam
+linkedin_url: https://www.linkedin.com/in/yanjun-chen-0b788a326/
 # Appended to the HOMEPAGE <title> only (other pages already carry their own
 # page title). "Yanjun Chen" on its own competes with every other researcher of
 # that name; the field plus the institution is what makes a name query resolve
