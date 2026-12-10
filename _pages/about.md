@@ -30,12 +30,15 @@ thesis: >
 now: >
   <span lang="en">Agentic RL on long-horizon tasks, and how an environment can improve with training.</span><span lang="zh">长程任务上的 agentic RL，以及怎样让环境在训练中自己变好。</span><span lang="ja">長期タスクでの agentic RL、そして訓練の中で環境そのものを良くしていく方法。</span>
 photo: prof_pic.jpg
-# The Chinese platforms, after the academic links of the first screen. WeChat has no address, so it is text only.
+# The content platforms (the Chinese ones and YouTube), after the academic links of the first screen. WeChat has no
+# address, so it is text only. A label that reads the same in all three languages carries no lang spans.
 platforms:
   - href: https://www.xiaohongshu.com/user/profile/640ae5a5000000000f011e55
     label: <span lang="en">Xiaohongshu</span><span lang="zh">小红书</span><span lang="ja">小紅書</span>
   - href: https://space.bilibili.com/8378592
     label: <span lang="en">Bilibili</span><span lang="zh">B站</span><span lang="ja">bilibili</span>
+  - href: https://www.youtube.com/@battam
+    label: YouTube
   - href: https://www.zhihu.com/people/yanjunchen1111
     label: <span lang="en">Zhihu</span><span lang="zh">知乎</span><span lang="ja">Zhihu</span>
   - label: '<span lang="en">WeChat: 升云迹</span><span lang="zh">公众号：升云迹</span><span lang="ja">WeChat：升云迹</span>'
