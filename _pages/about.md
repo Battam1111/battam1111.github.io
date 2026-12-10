@@ -36,7 +36,7 @@ platforms:
     label: <span lang="en">Xiaohongshu</span><span lang="zh">小红书</span><span lang="ja">小紅書</span>
   - href: https://space.bilibili.com/8378592
     label: <span lang="en">Bilibili</span><span lang="zh">B站</span><span lang="ja">bilibili</span>
-  - href: https://www.zhihu.com/people/xing-zhe-qian-mian
+  - href: https://www.zhihu.com/people/yanjunchen1111
     label: <span lang="en">Zhihu</span><span lang="zh">知乎</span><span lang="ja">Zhihu</span>
   - label: '<span lang="en">WeChat: 升云迹</span><span lang="zh">公众号：升云迹</span><span lang="ja">WeChat：升云迹</span>'
 
