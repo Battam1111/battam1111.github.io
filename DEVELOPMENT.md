@@ -39,6 +39,7 @@ push to main
   -> .github/workflows/deploy.yml
   -> ubuntu runner: bundle install + ImageMagick + `bundle exec jekyll build` (JEKYLL_ENV=production)
   -> tools/fonts/subset_cjk.py cuts the CJK heading fonts into _site (section 13)
+  -> tools/check_site.py fails the build on an empty link or a wrong-way opening quote (both have been live before)
   -> JamesIves/github-pages-deploy-action publishes _site/ to the gh-pages branch
   -> GitHub Pages serves gh-pages at https://battam1111.github.io
 ```
@@ -49,8 +50,17 @@ GitHub Pages auth hiccup; re-run with `gh run rerun <id> --failed`. Push over HT
 
 The live `/` URL is **Fastly-cached**; to confirm a fresh deploy, fetch `/index.html` (bypasses
 the `/` edge cache) or append a cache-buster query. The site is live once its stylesheet link reads
-`main.css?v=<first 8 characters of the commit>` (about 80 s after the push); the run itself goes on for two more
-minutes, because the IndexNow step waits 120 s on purpose, so do not wait for the run to finish.
+`main.css?v=<first 8 characters of the commit>` (about 80 s after the push); the run's last step, IndexNow, waits
+for that same link and then tells the search engines, so do not wait for the run to finish.
+
+The empty-link check is there because of what happened: from 2026-11-25 to 2026-12-07 the four first-screen links
+(email, Scholar, GitHub, X) were live as `mailto:`, `https://github.com/` and so on, because the template read keys
+that `_config.yml` did not have. The preview build runs the same check, so it shows there first.
+
+The same step looks for an opening quote turned the wrong way. kramdown makes a straight `"` curly by what stands
+before it, and after Chinese or Japanese text it chooses the closing mark: `，"When` came out as `，”When` in the
+Chinese and Japanese versions of one note, live from 2026-11-04 to 2026-12-10. In a Chinese or Japanese note, type
+the curly marks (“ ”) yourself around a quotation in Latin letters.
 
 ## 3. Cache-bust (automatic)
 
@@ -290,6 +300,36 @@ characters the headings, navigation, name and badges use:
 ## 14. Private material
 
 The design-history corpus (peer analysis, rebuild manual, adversarial design critiques) lives
-**outside this repo** at `../03_private/homepage-rebuild/` (a local sibling dir, not
+**outside this repo** at `../03_private/90_archive/2026-05-23_homepage_rebuild/` (a local sibling dir, not
 git-tracked here). It was previously published by accident; it must never return to this public
-repo. The current working state lives beside it in `../CONTINUATION.md` (also outside this repo).
+repo. The current working state lives in `../CONTINUATION.md`, and what each sibling folder holds in `../README.md`
+(both outside this repo).
+
+## 15. Names and where things go
+
+Most names in this repo are not ours to choose. What fixes each of them:
+
+- **Jekyll**: `_config.yml`, `_pages/`, `_posts/`, `_news/`, `_projects/`, `_includes/`, `_layouts/`, `_plugins/`,
+  `_sass/`, `_data/`, `Gemfile`, `Gemfile.lock`. A note is `_posts/<YYYY-MM-DD>-<slug>.md`, with hyphens: Jekyll reads
+  the date and the slug from the file name, and the slug is the note's address. Its Chinese and Japanese versions
+  carry the same name under `_posts/zh/` and `_posts/ja/` (jekyll-polyglot).
+- **jekyll-scholar**: `_bibliography/papers.bib`.
+- **GitHub**: the repo's own name (`<user>.github.io` is what makes it the user site), `.github/workflows/`,
+  `README.md`, `LICENSE`, `.gitattributes`, `.gitignore`.
+- **Crawlers**: `robots.txt`, `sitemap.xml`, and `b7d3bf4ebb505c273f1876f024b317a2.txt` (the IndexNow key: the file
+  has to carry the key as its name).
+- **Readers' links**: everything under `assets/` is served at that path, and other sites link to some of it
+  (`assets/pdf/cv.pdf`, `assets/img/og-card.png`, the films under `assets/video/`). A file there keeps its name once
+  it has been live. The figures of a note live in `_includes/figs/<the note's slug>/`, named after the note.
+
+What is ours to name is `tools/`, which is not published: lower-case words joined by underscores, one folder per
+job, no version numbers in a name (the history is in git).
+
+- `tools/cv/`: the CV sources, its build and its check (section 7).
+- `tools/fonts/`: the fonts the tools themselves load, and `subset_cjk.py`, which cuts the heading fonts (section 13).
+- `tools/fontsrc/`: the font sources `subset_cjk.py` reads.
+- `tools/og_card/`: the share card (its output keeps the public name `assets/img/og-card.png`).
+- `tools/check_site.py`: at the top of `tools/`, because the deploy runs it on the whole built site.
+
+A new program goes into the folder of the job it does, or into a new folder named for a new job. Dated working
+material, drafts, screenshots and anything with contact details do not come into this repo at all (section 14).

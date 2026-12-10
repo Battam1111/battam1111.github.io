@@ -30,7 +30,6 @@ tools/cv/cv_apply.html
 _homepage-rebuild-private/
 03_private/
 docs/homepage-rebuild/
-# Apply-variant PDF staging dir (contact details inside; never publish).
-tools/cv/out/
+# The variable font sources make_zh_fonts.py downloads (17 to 25 MB each; fetched again when missing).
 tools/cv/_fontsrc/
 tools/cv/cv_zh_apply.html
