@@ -1,11 +1,12 @@
-# Renders tools/og-card/og-card.html to assets/img/og-card.png (1200x630)
+# Renders tools/og_card/og_card.html to assets/img/og-card.png (1200x630)
 # via headless Playwright Chromium. Same pattern as tools/cv/build_cv.py.
-# Run from the repo root: python tools/og-card/build_og.py
+# The picture keeps its hyphen: it is a public address other sites have already fetched.
+# Run from the repo root: python tools/og_card/build_og.py
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = Path(__file__).resolve().parent / "og-card.html"
+SRC = Path(__file__).resolve().parent / "og_card.html"
 OUT = ROOT / "assets" / "img" / "og-card.png"
 
 with sync_playwright() as p:

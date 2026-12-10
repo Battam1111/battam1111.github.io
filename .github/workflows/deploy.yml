@@ -53,6 +53,13 @@ jobs:
           pip install --quiet fonttools==4.56.0 brotli==1.1.0
           python tools/fonts/subset_cjk.py _site
 
+      # Two faults that have been live before fail the build here, in the preview and in the deploy alike, so they
+      # cannot go live again: a link whose handle or address came out empty ("mailto:", "https://github.com/"), and
+      # an opening quote that kramdown turned into a closing one after Chinese or Japanese text
+      # (tools/check_site.py says what it looks for and why).
+      - name: Check the built pages 🔗
+        run: python tools/check_site.py _site
+
       # In the private preview repo the built site is only uploaded (the preview script downloads it); the two steps
       # after this one run in the public repo alone.
       - name: Upload the preview 📦
@@ -72,12 +79,17 @@ jobs:
 
       # IndexNow: tells Bing (and the engines that share its index) every URL of the sitemap after each deploy.
       # The key is public by design: it is the file b7d3bf4ebb505c273f1876f024b317a2.txt at the site root.
-      # Waits first, so GitHub Pages has published the new gh-pages commit before a crawler comes.
+      # Waits first until the live home page serves this commit (its stylesheet link carries the commit id), so
+      # GitHub Pages has published the new gh-pages commit before a crawler comes. It follows the real publish
+      # time (about 80 s) instead of a fixed pause; after ten minutes without it the engines are told anyway.
       - name: Submit the sitemap URLs to IndexNow 🔎
         if: github.repository == 'Battam1111/battam1111.github.io'
         continue-on-error: true
         run: |
-          sleep 120
+          for i in $(seq 1 60); do
+            if curl -s "https://battam1111.github.io/?v=$RANDOM$RANDOM" | grep -q "main.css?v=${GITHUB_SHA::8}"; then break; fi
+            sleep 10
+          done
           python3 - <<'EOF'
           import json, re, urllib.request
           key = "b7d3bf4ebb505c273f1876f024b317a2"

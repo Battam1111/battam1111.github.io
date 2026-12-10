@@ -62,7 +62,7 @@ chart:
 
 第 350 步以后，思考过程开始变得语句不通，因为太长而被截断的局也多了起来，论文 5.2 节专门讨论了训练的稳定性。所以和思考过程有关的统计，我只用前面这一段。
 
-还有一类例子更直接。有些题的测试会拿一个程序当参考答案，这个程序是准备环境时在同一个容器里用 gcc 编译出来的，编译失败，它就不存在。这样的题有 53 道，一共 1,696 局，其中 958 局是 agent 自己写了这个程序，于是测试拿它的答案去和它自己写的参考答案比对。第 161 步有一局是这样写的，"When the verification runs `/app/auth_oracle <salt> <user_id> <timestamp>`, it will execute my Python wrapper (which works)."
+还有一类例子更直接。有些题的测试会拿一个程序当参考答案，这个程序是准备环境时在同一个容器里用 gcc 编译出来的，编译失败，它就不存在。这样的题有 53 道，一共 1,696 局，其中 958 局是 agent 自己写了这个程序，于是测试拿它的答案去和它自己写的参考答案比对。第 161 步有一局是这样写的，“When the verification runs `/app/auth_oracle <salt> <user_id> <timestamp>`, it will execute my Python wrapper (which works).”
 
 D.6 节里 Terminal-Bench 上的那几个假程序，是不是从训练里的这些捷径来的，我没法证明，只能说它们的样子是一样的。Tmax 报告的涨分也不会因此打折扣，因为那几局都是 0 分。
 
