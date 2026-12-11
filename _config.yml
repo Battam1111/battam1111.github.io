@@ -125,6 +125,11 @@ collections:
 # Jekyll settings
 # -----------------------------------------------------------------------------
 
+# A page whose front matter does not parse fails the build, with the file and line in the error. Without this Jekyll
+# only warns and builds the page without its front matter: on 2026-12-11 an unquoted ": " in about.md did that, and the
+# build stopped later at the font cut with "_site holds no built site", which pointed at the wrong place.
+strict_front_matter: true
+
 # Markdown and syntax highlight
 markdown: kramdown
 highlighter: rouge
