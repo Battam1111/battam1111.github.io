@@ -89,6 +89,9 @@ open_source:
   - name: AccuracyParadox-RLHF
     href: https://github.com/EIT-NLP/AccuracyParadox-RLHF
     text: <span lang="en">The experiments of <em>The Accuracy Paradox in RLHF</em>.</span><span lang="zh"><em>The Accuracy Paradox in RLHF</em> 的实验代码。</span><span lang="ja"><em>The Accuracy Paradox in RLHF</em> の実験コード。</span>
+  - name: VmaxRL
+    href: https://github.com/Battam1111/VmaxRL
+    text: <span lang="en">A high-throughput JAX engine for RL: many seeds and hyperparameters run as one compiled GPU program, each isolated bit for bit.</span><span lang="zh">高吞吐的 JAX RL 引擎：多组种子与超参数编进同一个 GPU 程序一起跑，彼此逐位隔离。</span><span lang="ja">高スループットな JAX 製の RL エンジン。複数のシードとハイパーパラメータを一つの GPU プログラムとして実行し、互いをビット単位で隔離する。</span>
   - name: OmniSeek
     href: https://github.com/Battam1111/omniseek
     text: <span lang="en">A self-hosted deep-retrieval engine for AI agents.</span><span lang="zh">给 AI agent 用的自托管深度检索引擎。</span><span lang="ja">AI agent のためのセルフホスト型の深い検索エンジン。</span>
