@@ -230,3 +230,67 @@
   .ef-codebox pre { max-height: 220px; min-height: 0; flex: none; }
 }
 @media print { .ef button, .ef-ctl input { display: none; } }
+
+/* The three figures of the big-bench essay (2026-12-11, _includes/figs/big-bench-world-compression/). They keep the
+   two colours of the drawing the owner approved: the accent is the world and its forward sampling, a warm second
+   colour is the model and the reverse compression (and, in the last figure, the biased slice). The warm colour lives
+   only in these figures. The shapes are text-free SVG (<name>.svg.html, shared by the three languages); every word is
+   HTML, so it wraps and stays readable on a phone. */
+.ef-bb { --ef-warm: oklch(55% 0.15 40); --ef-warm-tint: oklch(95.5% 0.025 40); }
+:root[data-theme="dark"] .ef-bb { --ef-warm: oklch(74% 0.13 45); --ef-warm-tint: oklch(30% 0.05 40); }
+.ef-bb-svg { display: block; width: 100%; height: auto; }
+.ef-bb-canvas { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px 10px; }
+.ef-bb .bb-af { fill: var(--accent); }
+.ef-bb .bb-wf { fill: var(--ef-warm); }
+.ef-bb .bb-gf { fill: var(--ink-3); }
+.ef-bb .bb-bgf { fill: var(--bg); }
+.ef-bb .bb-sff { fill: var(--surface); }
+.ef-bb .bb-as { stroke: var(--accent); }
+.ef-bb .bb-ws { stroke: var(--ef-warm); }
+.ef-bb .bb-gs { stroke: var(--ink-3); }
+.ef-bb .bb-rs { stroke: var(--rule-strong); }
+.ef-bb .bb-grid { stroke: var(--rule); }
+.ef-bb .bb-astop { stop-color: var(--accent); }
+.ef-bb .bb-wstop { stop-color: var(--ef-warm); }
+.ef-bb .bb-mid { opacity: 0.55; }
+.ef-bb .bb-dot { opacity: 0.8; }
+.ef-bb .bb-tint { fill-opacity: 0.12; }
+.ef-bb .bb-ring { stroke: var(--bg); }
+.ef-f-world circle.bb-af, .ef-f-world circle.bb-wf { opacity: 0.85; }
+.ef-f-world g > circle.bb-af, .ef-f-world g > circle.bb-wf { opacity: 1; }
+.ef-bb-dir { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-size: var(--step--1); font-weight: 600; line-height: 1.4; }
+.ef-bb-dir .a { color: var(--accent); }
+.ef-bb-dir .w { color: var(--ef-warm); }
+.ef-bb-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; font-size: var(--step--2); line-height: 1.5; color: var(--ink-3); margin-top: 4px; }
+.ef-bb-three b { display: block; font-size: var(--step--1); font-weight: 600; color: var(--ink); }
+.ef-bb-y, .ef-bb-x { font-size: var(--step--2); color: var(--ink-3); line-height: 1.4; }
+.ef-bb-x { text-align: right; margin-top: 2px; }
+.ef-bb-plot { position: relative; padding-bottom: 20px; }
+.ef-bb-ticks { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; font-size: var(--step--2); color: var(--ink-3); }
+.ef-bb-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.ef-bb-ticks .w { color: var(--ef-warm); font-weight: 600; }
+.ef-f-zeno .ef-legend { flex-direction: column; gap: 7px; }
+.ef-f-zeno .ef-legend span { align-items: baseline; }
+.ef-bb-sw { display: inline-block; flex: none; width: 22px; height: 0; border-top: 3px solid var(--ink-3); transform: translateY(-3px); }
+.ef-bb-sw.a { border-top-color: var(--accent); }
+.ef-bb-sw.d { border-top-style: dashed; }
+.ef-bb-sw.t { width: 16px; height: 11px; border: 0; background: var(--ink-3); opacity: 0.4; clip-path: polygon(0 100%, 100% 0, 100% 100%); transform: none; }
+.ef-bb-sw.o { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--ef-warm); transform: none; }
+.ef-bb-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.ef-bb-pane { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 14px 12px; min-width: 0; }
+.ef-bb-ph { margin: 0; font-weight: 600; font-size: 0.95rem; line-height: 1.45; color: var(--ink); }
+.ef-bb-pill { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: var(--step--2); font-weight: 600; vertical-align: 1px; }
+.ef-bb-pill.a { background: var(--accent-tint); color: var(--accent); }
+.ef-bb-pill.w { background: var(--ef-warm-tint); color: var(--ef-warm); }
+.ef-bb-ps { margin: 4px 0 8px; font-size: var(--step--2); line-height: 1.55; color: var(--ink-3); }
+.ef-bb-fig { position: relative; }
+.ef-bb-lab { position: absolute; transform: translate(-50%, -50%); width: 8.5em; font-size: var(--step--2); line-height: 1.45; color: var(--ink-3); text-align: center; }
+.ef-bb-three span { white-space: nowrap; }
+.ef-bb-lab.box { width: max-content; max-width: 10em; padding: 2px 8px; border-radius: 6px; background: var(--ef-warm-tint); border: 1px solid var(--ef-warm); color: var(--ef-warm); font-weight: 600; }
+.ef-bb-pf { margin: 6px 0 0; font-size: var(--step--2); line-height: 1.5; color: var(--ink-2); text-align: center; }
+@media (max-width: 640px) {
+  .ef-bb-two { grid-template-columns: minmax(0, 1fr); }
+  .ef-bb-three { gap: 6px; }
+  .ef-bb-canvas { padding: 10px 8px 8px; }
+  .ef-bb-ticks .n2 { display: none; }
+}
