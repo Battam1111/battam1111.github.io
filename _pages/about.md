@@ -79,10 +79,6 @@ coauthored:
     arxiv: "2502.18001"
 
 open_source:
-  - name: shortcut-scan
-    href: https://github.com/Battam1111/shortcut-scan
-    text: >
-      <span lang="en">Scans agent RL transcripts for two behaviors: touching the files that grade the agent, and leaving a script where a compiled program was asked for.</span><span lang="zh">在 agent 的 RL 训练记录里扫两种行为：碰给它打分的文件，以及在该交编译产物的地方留一个脚本。</span><span lang="ja">agent の RL 訓練記録から二つの振る舞いを探す。採点用のファイルに触れること、そしてコンパイル済みのプログラムの代わりにスクリプトを置くこと。</span>
   - name: C3
     href: https://github.com/EIT-EAST-Lab/C3
     text: <span lang="en">Exact credit assignment for LLM agent teams, the code of <em>The Trace Is the State</em>.</span><span lang="zh">LLM agent 团队的精确 credit assignment（信用分配），<em>The Trace Is the State</em> 的代码。</span><span lang="ja">LLM agent チームの厳密な credit assignment（貢献度の割り当て）。<em>The Trace Is the State</em> のコード。</span>
@@ -91,7 +87,8 @@ open_source:
     text: <span lang="en">The experiments of <em>The Accuracy Paradox in RLHF</em>.</span><span lang="zh"><em>The Accuracy Paradox in RLHF</em> 的实验代码。</span><span lang="ja"><em>The Accuracy Paradox in RLHF</em> の実験コード。</span>
   - name: VmaxRL
     href: https://github.com/Battam1111/VmaxRL
-    text: <span lang="en">A high-throughput JAX engine for RL: many seeds and hyperparameters run as one compiled GPU program, each isolated bit for bit.</span><span lang="zh">高吞吐的 JAX RL 引擎：多组种子与超参数编进同一个 GPU 程序一起跑，彼此逐位隔离。</span><span lang="ja">高スループットな JAX 製の RL エンジン。複数のシードとハイパーパラメータを一つの GPU プログラムとして実行し、互いをビット単位で隔離する。</span>
+    text: >
+      <span lang="en">A high-throughput JAX engine for RL: many seeds and hyperparameters run as one compiled GPU program, each isolated bit for bit.</span><span lang="zh">高吞吐的 JAX RL 引擎：多组种子与超参数编进同一个 GPU 程序一起跑，彼此逐位隔离。</span><span lang="ja">高スループットな JAX 製の RL エンジン。複数のシードとハイパーパラメータを一つの GPU プログラムとして実行し、互いをビット単位で隔離する。</span>
   - name: OmniSeek
     href: https://github.com/Battam1111/omniseek
     text: <span lang="en">A self-hosted deep-retrieval engine for AI agents.</span><span lang="zh">给 AI agent 用的自托管深度检索引擎。</span><span lang="ja">AI agent のためのセルフホスト型の深い検索エンジン。</span>
