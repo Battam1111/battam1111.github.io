@@ -42,7 +42,7 @@ platforms:
     label: YouTube
   - href: https://www.zhihu.com/people/yanjunchen1111
     label: <span lang="en">Zhihu</span><span lang="zh">知乎</span><span lang="ja">Zhihu</span>
-  - label: '<span lang="en">WeChat: 升云迹</span><span lang="zh">公众号：升云迹</span><span lang="ja">WeChat：升云迹</span>'
+  - label: '<span lang="en">WeChat: BattamLab</span><span lang="zh">公众号：BattamLab</span><span lang="ja">WeChat：BattamLab</span>'
 
 # First-author papers only (notes go under Writing). The figure is the paper's own Figure 1, never a redrawn one.
 # No abstract under a card: the title already says what the paper found. `note` is for what others said of it.
