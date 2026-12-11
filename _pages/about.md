@@ -20,10 +20,11 @@ affiliation: >
 # learned in many ways now, so any "models are trained, environments are not" contrast no longer holds), and it
 # names no method. The same sentence, in a shorter form, opens the GitHub profile README and is the meta description
 # in _config.yml: change all three together (the one-page CV no longer carries it). Each `thesis-line` starts its own line on a
-# wide screen, and the landing ("the environment.") stands alone on the last line in all three languages; on a phone
-# English and Japanese run on, Chinese keeps its three lines.
+# wide screen; in English and Japanese the landing ("the environment.") stands alone on the last line; on a phone
+# English and Japanese run on, Chinese keeps its three lines. The Chinese line was rewritten on 2026-12-11 (the
+# owner's pick, in his own words rather than a translation of the English); English and Japanese stayed as they were.
 thesis: >
-  <span lang="en"><span class="thesis-line">An agent becomes what its environment <strong>teaches</strong> it.</span> <span class="thesis-line">I work on that side of reinforcement learning:</span> <span class="thesis-line"><strong>the environment</strong>.</span></span><span lang="zh"><span class="thesis-line">agent 会成为环境<strong>教</strong>它成为的样子。</span><span class="thesis-line">我做的是强化学习里的这一侧：</span><span class="thesis-line"><strong>环境</strong>。</span></span><span lang="ja"><span class="thesis-line">agent は、環境が<strong>教えた</strong>とおりのものになる。</span><span class="thesis-line">私が取り組んでいるのは、強化学習のその側、</span><span class="thesis-line">すなわち<strong>環境</strong>です。</span></span>
+  <span lang="en"><span class="thesis-line">An agent becomes what its environment <strong>teaches</strong> it.</span> <span class="thesis-line">I work on that side of reinforcement learning:</span> <span class="thesis-line"><strong>the environment</strong>.</span></span><span lang="zh"><span class="thesis-line">有什么样的环境，</span><span class="thesis-line">就<strong>训</strong>得出什么样的 Agent。</span><span class="thesis-line">我专做强化学习里<strong>环境</strong>这一侧。</span></span><span lang="ja"><span class="thesis-line">agent は、環境が<strong>教えた</strong>とおりのものになる。</span><span class="thesis-line">私が取り組んでいるのは、強化学習のその側、</span><span class="thesis-line">すなわち<strong>環境</strong>です。</span></span>
 # What I am working on now, as my own direction (never the topic of the internship). It lands on the environment
 # getting better with training and names no particular method; it draws no contrast with what others do. The layout
 # adds a pointer to the featured note right after it ("Latest long read: ...").
@@ -88,7 +89,7 @@ open_source:
   - name: VmaxRL
     href: https://github.com/Battam1111/VmaxRL
     text: >
-      <span lang="en">A high-throughput JAX engine for RL: many seeds and hyperparameters run as one compiled GPU program, each isolated bit for bit.</span><span lang="zh">高吞吐的 JAX RL 引擎：多组种子与超参数编进同一个 GPU 程序一起跑，彼此逐位隔离。</span><span lang="ja">高スループットな JAX 製の RL エンジン。複数のシードとハイパーパラメータを一つの GPU プログラムとして実行し、互いをビット単位で隔離する。</span>
+      <span lang="en">A high-throughput JAX engine for RL: many seeds and hyperparameters run as one compiled GPU program, each isolated bit for bit.</span><span lang="zh">单卡多通道 JAX 强化学习引擎，把多组种子和超参编进同一个 GPU 程序并发跑，通道之间逐比特不串扰。</span><span lang="ja">高スループットな JAX 製の RL エンジン。複数のシードとハイパーパラメータを一つの GPU プログラムとして実行し、互いをビット単位で隔離する。</span>
   - name: OmniSeek
     href: https://github.com/Battam1111/omniseek
     text: <span lang="en">A self-hosted deep-retrieval engine for AI agents.</span><span lang="zh">给 AI agent 用的自托管深度检索引擎。</span><span lang="ja">AI agent のためのセルフホスト型の深い検索エンジン。</span>
