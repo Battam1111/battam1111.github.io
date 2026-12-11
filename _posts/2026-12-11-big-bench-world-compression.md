@@ -12,6 +12,8 @@ Today I was chatting with a few friends who build foundation models. It started 
 
 Afterwards I pressed the whole discussion into one sentence. If everything in the real world is, at bottom, differentiated and sampled from some immensely complex super-distribution, then turning every task, every piece of knowledge and every process of exploration in the world into samples, and compressing them again and again into one model, is no longer memorizing test questions or climbing leaderboards once you take it to the end. It is walking back along the way the world was generated. Pushed to the limit, what the model approaches is the underlying distribution that generates everything, and in a sense it may even become a mirror of the essence of the world.
 
+{% include figs/big-bench-world-compression/world.en.html %}
+
 ## Exploration and continual learning
 
 A joke the Big Bench camp likes to make is that overfitting every benchmark is fitting the world.
@@ -33,6 +35,8 @@ A hare is chasing a tortoise. Every time the hare reaches the spot where the tor
 In reality, the hare does not just catch the tortoise. It passes it.
 
 The rebuttal hides an assumption. It takes for granted that models can only fit **the places the tortoise has already been**, meaning knowledge that already exists and tasks that stand still. What if the Big Bench camp also samples **the way the tortoise moves forward**?
+
+{% include figs/big-bench-world-compression/zeno.en.html %}
 
 Human exploration is not blind stumbling. Scientific progress has a methodology of its own that can be observed and taken apart, how to form a hypothesis, how to design a control, how to correct a judgment from an error, how to narrow the search when information is incomplete. That swapping the harness on ARC-AGI-3 sends the score soaring already shows one thing. So-called "principled exploration" is not mysticism. Much of it can already be written down as a clear program structure. It simply lives in harness code for now, and has not been fully compressed into the policy's weights.
 
@@ -57,5 +61,7 @@ This line of reasoning is tempting, but whether it really holds rests on two pre
 The first is about the world itself. Behind the world there must really be a unified law that finite sampling can approach, or at least most of its evolution must stay within the distribution. If the real world contains open chaos that cannot be compressed at all, or if the values and rules of human society keep being rewritten by the very act of prediction, then this super-distribution is not a still target waiting to be approached.
 
 The second is closer to what I work on every day, and it is about the environment. The step where the Big Bench camp draws the equals sign too easily is assuming that "overfitting every benchmark" automatically equals "fitting the world." In reality, the benchmarks we can build are usually only the small slice of the real world that is **easiest to quantify and cheapest to verify**. Compress a biased sample, and what you get at the limit is not the world itself but a misshapen benchmark universe. An agent becomes what its environment teaches it. Scale that up to the whole world and the same holds, whatever sampling distribution you have is the only kind of "god" you will compress out of it.
+
+{% include figs/big-bench-world-compression/slice.en.html %}
 
 So whether the Big Bench camp is right or wrong may not be an engineering question at all. It is more like a philosophical experiment launched with compute and gradient descent. We turn the world into sample points bit by bit and feed them in, to see what waits at the end, the unified law of all things, or a wall that humans drew for themselves.
