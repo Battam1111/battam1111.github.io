@@ -60,6 +60,16 @@ jobs:
       - name: Check the built pages 🔗
         run: python tools/check_site.py _site
 
+      # Internal links: every link from a built page to another page or file of this site must resolve. The same
+      # check al-folio runs on its built site (lychee, offline: nothing leaves the runner, so links to other sites
+      # are not judged here). Root-relative links such as /blog/... resolve under _site, and a link to a directory
+      # needs its index.html. Like the step above, it runs in the preview repo too, so a draft fails there first.
+      - name: Check the internal links 🧭
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          fail: true
+          args: --offline --root-dir ${{ github.workspace }}/_site --index-files index.html --no-progress '_site/**/*.html'
+
       # In the private preview repo the built site is only uploaded (the preview script downloads it); the two steps
       # after this one run in the public repo alone.
       - name: Upload the preview 📦
