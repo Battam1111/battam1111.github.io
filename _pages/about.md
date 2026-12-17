@@ -53,7 +53,7 @@ papers:
     width: 1600
     height: 915
     alt: "Figure 1 of the paper: credit from predicted counterfactuals, beside credit from executed counterfactuals when the trace is the state"
-    venue: <span lang="en">arXiv 2026 · in submission</span><span lang="zh">arXiv 2026 · 在投</span><span lang="ja">arXiv 2026 · 投稿中</span>
+    venue: ICLR 2027
     arxiv: "2603.06859"
     code: https://github.com/EIT-EAST-Lab/C3
   - title: "The Accuracy Paradox in RLHF: When Better Reward Models Don't Yield Better Language Models"
