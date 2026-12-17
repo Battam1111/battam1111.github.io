@@ -121,13 +121,14 @@ def audit(path: pathlib.Path, lang: str, expect_phone: bool) -> dict:
         and re.search(loc["date_bad"], one_line) is None,
         # The sections, in this order.
         "sections_in_order": all(i >= 0 for i in at) and at == sorted(at),
-        # Papers: two "[arXiv]" tags that are live links to arxiv.org (the two under review),
+        # Papers: one "[arXiv]" tag that is a live link to arxiv.org (Action Shaping, the one
+        # still under review; The Trace Is the State shows its venue, ICLR 2027, since 12-17),
         # the three first-author papers, the three co-authored papers given in full, and the
         # one line that names the rest.
-        "arxiv_2": text.count("[arXiv]") == 2
-        and sum("arxiv.org/abs/" in (ln.get("uri") or "") for pg in doc for ln in pg.get_links()) == 2,
+        "arxiv_1": text.count("[arXiv]") == 1
+        and sum("arxiv.org/abs/" in (ln.get("uri") or "") for pg in doc for ln in pg.get_links()) == 1,
         "first_author": all(k in one_line for k in (
-            "Action Shaping", "The Trace Is the State", "The Accuracy Paradox in RLHF", "EMNLP 2024",
+            "Action Shaping", "The Trace Is the State", "ICLR 2027", "The Accuracy Paradox in RLHF", "EMNLP 2024",
         )),
         "coauth_full": all(k in one_line for k in (
             "NeurIPS 2026", "Findings of EMNLP 2026", "Findings of ACL 2025",
