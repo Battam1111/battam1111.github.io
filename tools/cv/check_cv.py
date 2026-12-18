@@ -134,7 +134,10 @@ def audit(path: pathlib.Path, lang: str, expect_phone: bool) -> dict:
             "NeurIPS 2026", "Findings of EMNLP 2026", "Findings of ACL 2025",
         )),
         "coauth_line": all(k in one_line for k in (
-            "EMNLP 2025", "NAACL 2025", "Vehicular Technology", "Measurement", "Google Scholar",
+            # The journal is written IEEE TVT (the bib's own abbr) since 12-18: adding ROBIO 2026
+            # pushed the line to two lines in the application version, and the ISO 4 form
+            # "IEEE Trans. Veh. Technol." was still too long.
+            "ROBIO 2026", "EMNLP 2025", "NAACL 2025", "IEEE TVT", "Measurement", "Google Scholar",
         )),
         "zh_name": "陈彦筠" in text,
         "orcid_absent": "0009-0001" not in text,
