@@ -236,8 +236,8 @@
    colour is the model and the reverse compression (and, in the last figure, the biased slice). The warm colour lives
    only in these figures. The shapes are text-free SVG (<name>.svg.html, shared by the three languages); every word is
    HTML, so it wraps and stays readable on a phone. */
-.ef-bb { --ef-warm: oklch(55% 0.15 40); --ef-warm-tint: oklch(95.5% 0.025 40); }
-:root[data-theme="dark"] .ef-bb { --ef-warm: oklch(74% 0.13 45); --ef-warm-tint: oklch(30% 0.05 40); }
+.ef-bb, .ef-dh { --ef-warm: oklch(55% 0.15 40); --ef-warm-tint: oklch(95.5% 0.025 40); }
+:root[data-theme="dark"] .ef-bb, :root[data-theme="dark"] .ef-dh { --ef-warm: oklch(74% 0.13 45); --ef-warm-tint: oklch(30% 0.05 40); }
 .ef-bb-svg { display: block; width: 100%; height: auto; }
 .ef-bb-canvas { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px 10px; }
 .ef-bb .bb-af { fill: var(--accent); }
@@ -293,4 +293,100 @@
   .ef-bb-three { gap: 6px; }
   .ef-bb-canvas { padding: 10px 8px 8px; }
   .ef-bb-ticks .n2 { display: none; }
+}
+
+/* The two figures of "Do humans still need to learn?" (2026-12-20, _includes/figs/do-humans-need-to-learn/). They
+   follow the drawing the owner approved for the other platforms: the accent is the AI side and work handed to it, the
+   warm colour (shared with the big-bench figures) is what is left for people and what flows back; grey, dashed empty
+   boxes are the human layers that do not take effect. Boxes are HTML so they reflow on a phone; the only SVG is the
+   text-free fork (fork.svg.html, shared by the three languages). */
+.ef-dh p:not(.ef-h) { margin: 0; }
+.ef-dh b { font-weight: 600; }
+/* figure 1: a grid of three timescales; the AI tiers widen like stairs */
+.dh-grid { display: grid; grid-template-columns: 9em repeat(3, minmax(0, 1fr)); gap: 10px 12px; font-size: 0.9rem; line-height: 1.55; }
+.dh-scale { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: subgrid; align-items: end; }
+.dh-scale span { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); border-bottom: 1.5px solid var(--rule-strong); padding-bottom: 6px; }
+.dh-scale .dh-cap { color: var(--ink-3); border-bottom-color: transparent; }
+.dh-lab { grid-column: 1; font-size: var(--step--1); color: var(--ink-3); line-height: 1.5; }
+.dh-lab b { display: block; font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
+.dh-lab-h { grid-row: 2; }
+.dh-c1 { grid-column: 2; grid-row: 2; }
+.dh-c2 { grid-column: 3; grid-row: 2; }
+.dh-c3 { grid-column: 4; grid-row: 2; }
+.dh-void, .dh-slow { border-radius: 8px; padding: 10px 12px; color: var(--ink-3); }
+.dh-void { border: 1.5px dashed var(--ink-3); }
+.dh-slow { background: var(--surface-2); border-left: 3px solid var(--ink-3); color: var(--ink-2); }
+.dh-void b, .dh-slow b { display: block; margin-bottom: 2px; }
+.dh-void b { color: var(--ink-2); }
+.dh-slow b { color: var(--ink); }
+.dh-ts { display: none; }
+.dh-sep { grid-column: 1 / -1; grid-row: 3; border-top: 1px solid var(--rule); margin: 4px 0; }
+.dh-lab-ai { grid-row: 4 / span 5; }
+.dh-tier { border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.dh-tier.t1 { grid-column: 2; grid-row: 4; background: var(--bg); border: 1px solid var(--accent-line); border-left: 3px solid var(--accent); }
+.dh-tier.t2 { grid-column: 2 / 4; grid-row: 6; background: var(--ef-warm-tint); border: 1px solid color-mix(in oklch, var(--ef-warm) 35%, transparent); border-left: 3px solid var(--ef-warm); }
+.dh-tier.t3 { grid-column: 2 / -1; grid-row: 8; background: var(--accent); color: var(--bg); border-left: 3px solid var(--ef-warm); }
+.dh-th { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
+.dh-th .n { font-weight: 600; color: var(--ef-warm); margin-right: 8px; font-variant-numeric: tabular-nums; }
+.dh-th b { font-size: 1rem; }
+.dh-th i { font-size: var(--step--2); color: var(--ink-3); }
+.dh-tier.t3 .n, .dh-tier.t3 i { color: color-mix(in oklch, var(--bg) 72%, transparent); }
+.dh-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.dh-tags span { padding: 1px 8px; border-radius: 5px; font-size: var(--step--2); font-weight: 600; background: var(--accent-tint); color: var(--accent); }
+.dh-tier.t2 .dh-tags span { background: color-mix(in oklch, var(--ef-warm) 14%, transparent); color: var(--ef-warm); }
+.dh-tier.t3 .dh-tags span { background: color-mix(in oklch, var(--bg) 16%, transparent); color: var(--bg); }
+.dh-flow { display: flex; gap: 8px; align-items: baseline; padding-left: 14px; font-size: var(--step--1); font-weight: 600; color: var(--ef-warm); line-height: 1.45; }
+.dh-flow .ar { flex: none; }
+.dh-flow.f1 { grid-column: 2 / -1; grid-row: 5; }
+.dh-flow.f2 { grid-column: 3 / -1; grid-row: 7; }
+/* figure 2: before and after, the fork of the two kinds of learning */
+.dh-split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px; font-size: 0.9rem; line-height: 1.55; }
+.dh-old, .dh-new { border-radius: 8px; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dh-old { background: var(--surface-2); }
+.dh-new { background: var(--bg); border: 1px solid var(--rule); border-top: 3px solid var(--accent); }
+.dh-eb { font-size: var(--step--2); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.dh-eb.w { color: var(--ef-warm); }
+.dh-pt { font-size: 1.05rem; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.dh-it { background: var(--bg); border-left: 3px solid var(--ink-3); border-radius: 6px; padding: 9px 12px; color: var(--ink-3); }
+.dh-it b { display: block; color: var(--ink); margin-bottom: 2px; }
+.dh-foot { margin-top: auto !important; padding-top: 10px; border-top: 1px solid var(--rule-strong); color: var(--ink-3); }
+.dh-foot b, .dh-band b { color: var(--ink); margin-right: 0.6em; }
+.dh-band b { color: var(--ef-warm); }
+.dh-fork { font-size: var(--step--1); font-weight: 600; line-height: 1.4; }
+.dh-fork .lab { display: block; }
+.dh-fork .top, .dh-fork .bot { padding-left: 38%; }
+.dh-fork .top { color: var(--accent); }
+.dh-fork .bot { color: var(--ef-warm); }
+.dh-fsvg { position: relative; }
+.dh-fsvg .fb { position: absolute; left: 80.5%; top: 50%; transform: translateY(-50%); width: 19%; font-size: var(--step--2); color: var(--ef-warm); }
+.dh-svg { display: block; width: 100%; height: auto; }
+.ef-dh .dh-s-a { stroke: var(--accent); }
+.ef-dh .dh-s-w { stroke: var(--ef-warm); }
+.ef-dh .dh-f-a { fill: var(--accent); }
+.ef-dh .dh-f-w { fill: var(--ef-warm); }
+.dh-tracks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.dh-tr { border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.dh-tr.a { background: var(--accent); color: var(--bg); }
+.dh-tr.b { background: var(--ef-warm-tint); border-left: 3px solid var(--ef-warm); color: var(--ink-2); }
+.dh-tk { font-size: var(--step--2); font-weight: 600; letter-spacing: 0.04em; }
+.dh-tr.a .dh-tk { color: color-mix(in oklch, var(--bg) 72%, transparent); }
+.dh-tr.b .dh-tk { color: var(--ef-warm); }
+.dh-tt { font-weight: 600; font-size: 1rem; line-height: 1.4; }
+.dh-tr.b .dh-tt { color: var(--ink); }
+.dh-tr ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
+.dh-tr li { margin: 0; }
+.dh-band { background: color-mix(in oklch, var(--ef-warm) 7%, var(--bg)); border-left: 3px solid var(--ef-warm); border-radius: 6px; padding: 10px 12px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .dh-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .dh-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dh-grid > * { grid-column: auto !important; grid-row: auto !important; }
+  .dh-scale { display: none; }
+  .dh-ts { display: inline-block; margin-bottom: 4px; font-size: var(--step--2); font-weight: 600; color: var(--ink-3); }
+  .dh-lab-ai { margin-top: 2px; }
+  .dh-flow { padding-left: 6px; }
+  .dh-tracks { grid-template-columns: minmax(0, 1fr); }
+  .dh-fork .top, .dh-fork .bot { padding-left: 20%; }
+  .dh-fsvg .fb { display: none; }
 }
