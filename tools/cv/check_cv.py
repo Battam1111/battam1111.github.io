@@ -106,6 +106,8 @@ def audit(path: pathlib.Path, lang: str, expect_phone: bool) -> dict:
     ]
     page = doc[0].rect
     at = [one_line.find(h) for h in loc["heads"]]
+    exp = paper_expectations((HTML_EN if lang == "en" else HTML_ZH).read_text(encoding="utf-8"),
+                             BIB.read_text(encoding="utf-8"))
     checks = common_checks(doc, text, text_pypdf, ("TimesNewRoman", "NotoSerifSC"), 1)
     checks.update({
         "min_font_10pt": all(s["size"] >= MIN_PT - 0.05 for s in spans),
@@ -121,24 +123,17 @@ def audit(path: pathlib.Path, lang: str, expect_phone: bool) -> dict:
         and re.search(loc["date_bad"], one_line) is None,
         # The sections, in this order.
         "sections_in_order": all(i >= 0 for i in at) and at == sorted(at),
-        # Papers: one "[arXiv]" tag that is a live link to arxiv.org (Action Shaping, the one
-        # still under review; The Trace Is the State shows its venue, ICLR 2027, since 12-17),
-        # the three first-author papers, the three co-authored papers given in full, and the
-        # one line that names the rest.
-        "arxiv_1": text.count("[arXiv]") == 1
-        and sum("arxiv.org/abs/" in (ln.get("uri") or "") for pg in doc for ln in pg.get_links()) == 1,
-        "first_author": all(k in one_line for k in (
-            "Action Shaping", "The Trace Is the State", "ICLR 2027", "The Accuracy Paradox in RLHF", "EMNLP 2024",
-        )),
-        "coauth_full": all(k in one_line for k in (
-            "NeurIPS 2026", "Findings of EMNLP 2026", "Findings of ACL 2025",
-        )),
-        "coauth_line": all(k in one_line for k in (
-            # The journal is written IEEE TVT (the bib's own abbr) since 12-18: adding ROBIO 2026
-            # pushed the line to two lines in the application version, and the ISO 4 form
-            # "IEEE Trans. Veh. Technol." was still too long.
-            "ROBIO 2026", "EMNLP 2025", "NAACL 2025", "IEEE TVT", "Measurement", "Google Scholar",
-        )),
+        # Papers, every expectation worked out from papers.bib (paper_expectations), so an
+        # acceptance is one bib edit and this gate follows by itself (until 12-20 the venues
+        # were typed here and edited by hand on each acceptance, 9c4155f and bd6d029):
+        # one "[arXiv]" tag, a live arxiv.org link, per preprint the CV lists; each listed
+        # paper's title; each listed peer-reviewed paper's venue as the CV writes it; and the
+        # one line that names every other peer-reviewed paper.
+        "arxiv_tags": text.count("[arXiv]") == exp["arxiv"]
+        and sum("arxiv.org/abs/" in (ln.get("uri") or "") for pg in doc for ln in pg.get_links()) == exp["arxiv"],
+        "titles_listed": all(k in one_line for k in exp["titles"]),
+        "venues_listed": all(k in one_line for k in exp["venues"]),
+        "coauth_line": all(k in one_line for k in exp["line"] + ["Google Scholar"]),
         "zh_name": "陈彦筠" in text,
         "orcid_absent": "0009-0001" not in text,
         # The internship: the lab and the role, nothing about the work.
@@ -216,6 +211,42 @@ def _plain(fragment: str) -> str:
 
 def _title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]", "", title.lower())
+
+
+def paper_expectations(cv_html: str, bib_text: str) -> dict:
+    """What the CV must show of the papers, from papers.bib and the CV's own title spans.
+
+    A paper is listed when its title is one of the CV's title spans. Listed preprints carry an
+    [arXiv] tag; listed peer-reviewed papers carry their venue as the CV writes it ("ICLR 2027",
+    "Findings of EMNLP 2026"); every peer-reviewed paper not listed is named in the co-authored
+    line, a conference as venue and year ("ROBIO 2026", "NAACL 2025"), a journal by its abbr
+    ("IEEE TVT", "Measurement").
+    """
+    entries = []
+    for head in re.finditer(r"@(\w+)\{([^,\s]+),", bib_text):
+        body = bib_text[head.end():_braced(bib_text, head.end()) - 1]
+        fields, pos = {"kind": head.group(1).lower()}, 0
+        while (m := re.compile(r"(\w+)\s*=\s*\{").search(body, pos)):
+            end = _braced(body, m.end())
+            fields[m.group(1).lower()] = re.sub(r"\s+", " ", body[m.end():end - 1]).strip()
+            pos = end
+        fields["title"] = fields.get("title", "").replace("{", "").replace("}", "")
+        entries.append(fields)
+    listed = {_title_key(_plain(t).rstrip(".")) for t in re.findall(r'class="title">([^<]*)<', cv_html)}
+    out = {"arxiv": 0, "titles": [], "venues": [], "line": []}
+    for e in entries:
+        abbr, year = e.get("abbr", ""), e.get("year", "")
+        conf = re.sub(r"\s+(Findings|SRW)$", "", abbr)
+        reviewed = e.get("pub_type") == "peer_reviewed"
+        if _title_key(e["title"]) in listed:
+            out["titles"].append(re.split(r":", e["title"], maxsplit=1)[0])
+            if reviewed:
+                out["venues"].append(f"Findings of {conf} {year}" if abbr.endswith("Findings") else f"{abbr} {year}")
+            else:
+                out["arxiv"] += 1
+        elif reviewed:
+            out["line"].append(abbr if e["kind"] == "article" else f"{conf} {year}")
+    return out
 
 
 def check_cv_authors(cv_html: str, bib_text: str) -> tuple:
