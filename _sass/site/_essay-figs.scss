@@ -390,3 +390,42 @@
   .dh-fork .top, .dh-fork .bot { padding-left: 20%; }
   .dh-fsvg .fb { display: none; }
 }
+
+/* The figures of the two essays of 2026-12-25 (_includes/figs/is-smart-still-worth-it/, being-above-others/), redrawn
+   from the crayon drawings made for the other platforms: the accent is the ordinary state, the warm colour the one thing
+   to look at (the last month, the narrow door, the person on top). Every word is HTML; ruler.svg.html carries none. */
+.ef-sm { --ef-warm: oklch(55% 0.15 40); }
+:root[data-theme="dark"] .ef-sm { --ef-warm: oklch(74% 0.13 45); }
+.sm-bars, .sm-months { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 3%; text-align: center; }
+.sm-bars { height: 250px; border-bottom: 2px solid var(--ink-3); }
+.sm-b { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; font-weight: 600; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.sm-b i { display: block; height: calc(var(--v) * 1.2%); background: var(--accent); border-radius: 3px 3px 0 0; }
+.sm-b span { white-space: nowrap; margin: 0 -8px; }
+.sm-b.on { color: var(--ef-warm); font-size: 1.15rem; }
+.sm-b.on i { background: var(--ef-warm); }
+.sm-months { margin-top: 8px; font-size: var(--step--1); color: var(--ink-3); white-space: nowrap; }
+.sm-doors, .sm-years { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+.sm-doors { border-bottom: 2px solid var(--ink-3); }
+.sm-door { position: relative; box-sizing: border-box; width: calc(var(--p) * 3%); height: 210px; margin: 0 auto; border: 5px solid var(--accent); border-bottom: 0; border-radius: 3px 3px 0 0; background: var(--bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sm-door::after { content: ""; position: absolute; right: 9px; top: 62%; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.sm-door.on { border-color: var(--ef-warm); color: var(--ef-warm); font-size: 1.35rem; }
+.sm-years { margin-top: 8px; font-size: var(--step--1); color: var(--ink-3); }
+.sm-ruler { position: relative; font-weight: 600; line-height: 1.3; }
+.sm-ruler span { position: absolute; left: 14%; }
+.sm-ruler .hi { top: 8%; font-size: 1.35rem; color: var(--accent); }
+.sm-ruler .lo { top: 56%; transform: translateY(-100%); font-size: 1.05rem; color: var(--ef-warm); }
+.sm-svg { display: block; width: 100%; height: auto; }
+.sm-svg .k { stroke: var(--ink-2); }
+.sm-svg .a { stroke: var(--accent); }
+.sm-svg .w { stroke: var(--ef-warm); }
+@media (max-width: 640px) {
+  .sm-bars { height: 200px; }
+  .sm-b { font-size: var(--step--2); }
+  .sm-b.on { font-size: 0.9rem; }
+  .sm-months { font-size: var(--step--2); }
+  .sm-door { height: 160px; border-width: 4px; font-size: 1.9rem; }
+  .sm-door.on { font-size: 0.95rem; }
+  .sm-door.on::after { right: 4px; width: 6px; height: 6px; }
+  .sm-ruler .hi { font-size: 1rem; }
+  .sm-ruler .lo { font-size: 0.85rem; }
+}
