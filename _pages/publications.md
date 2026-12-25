@@ -4,9 +4,9 @@ permalink: /publications/
 title: Publications
 title_zh: 论文
 title_ja: 論文
-description: "Complete list of Yanjun Chen's papers: peer-reviewed publications, preprints, and works in submission on training environments, reward models, credit assignment, and reinforcement learning."
-description_zh: 陈彦筠的论文完整列表：训练环境、reward model、credit assignment 与强化学习方向，含经同行评议的发表、预印本与在投稿件。
-description_ja: 陳彦筠の論文一覧：訓練環境、reward model、credit assignment、強化学習をめぐる査読論文、プレプリント、投稿中の原稿。
+description: "Complete list of Yanjun Chen's papers: peer-reviewed publications and preprints on training environments, reward models, credit assignment, and reinforcement learning."
+description_zh: 陈彦筠的论文完整列表：训练环境、reward model、credit assignment 与强化学习方向，含经同行评议的发表与预印本。
+description_ja: 陳彦筠の論文一覧：訓練環境、reward model、credit assignment、強化学習をめぐる査読論文とプレプリント。
 nav: true
 nav_order: 2
 ---
@@ -25,7 +25,7 @@ nav_order: 2
 
 </div>
 
-## <span lang="en">Preprints &amp; under review</span><span lang="zh">预印本与在投稿件</span><span lang="ja">プレプリント・投稿中の原稿</span>
+## <span lang="en">Preprints</span><span lang="zh">预印本</span><span lang="ja">プレプリント</span>
 
 <div class="publications">
 
