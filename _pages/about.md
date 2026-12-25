@@ -48,7 +48,7 @@ platforms:
 # No abstract under a card: the title already says what the paper found. `note` is for what others said of it.
 # Papers under review carry no venue name.
 papers:
-  - title: "The Trace Is the State: Exact Credit Assignment for LLM Agent Teams"
+  - title: "The Trace Is the State: Unbiased Credit Assignment for LLM Agent Teams"
     image: paper-trace-fig1.png
     width: 1600
     height: 915
@@ -82,7 +82,7 @@ coauthored:
 open_source:
   - name: C3
     href: https://github.com/EIT-EAST-Lab/C3
-    text: <span lang="en">Exact credit assignment for LLM agent teams, the code of <em>The Trace Is the State</em>.</span><span lang="zh">LLM agent 团队的精确 credit assignment（信用分配），<em>The Trace Is the State</em> 的代码。</span><span lang="ja">LLM agent チームの厳密な credit assignment（貢献度の割り当て）。<em>The Trace Is the State</em> のコード。</span>
+    text: <span lang="en">Unbiased credit assignment for LLM agent teams, the code of <em>The Trace Is the State</em>.</span><span lang="zh">LLM agent 团队的无偏 credit assignment（信用分配），<em>The Trace Is the State</em> 的代码。</span><span lang="ja">LLM agent チームの不偏な credit assignment（貢献度の割り当て）。<em>The Trace Is the State</em> のコード。</span>
   - name: AccuracyParadox-RLHF
     href: https://github.com/EIT-NLP/AccuracyParadox-RLHF
     text: <span lang="en">The experiments of <em>The Accuracy Paradox in RLHF</em>.</span><span lang="zh"><em>The Accuracy Paradox in RLHF</em> 的实验代码。</span><span lang="ja"><em>The Accuracy Paradox in RLHF</em> の実験コード。</span>
