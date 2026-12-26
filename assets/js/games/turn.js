@@ -40,7 +40,8 @@
     };
 
     // ---------- Hands and words ----------
-    const hands = sides(cv, { middle: () => { const G = geo(s); return G.x0 + G.cw / 2; }, change: () => { s.play(); ink(); }, free: (d, e) => { if (mode === 'set') lay(e ? spot(e) : clamp(coin + d * .1, .4, LEN - 1.2)); return mode === 'set' || mode === 'tell'; } }), push = hands.push;
+    const begin = () => { if (mode === 'wait' && push()) { mode = 'run'; since = acc = 0; last.length = 0; } }; // at once, not at the next frame: a short tap on a slow phone would fall between two
+    const hands = sides(cv, { middle: () => { const G = geo(s); return G.x0 + G.cw / 2; }, change: () => { begin(); s.play(); ink(); }, free: (d, e) => { if (mode === 'set') lay(e ? spot(e) : clamp(coin + d * .1, .4, LEN - 1.2)); return mode === 'set' || mode === 'tell'; } }), push = hands.push;
     const pad = d => ({ label: d < 0 ? T.left : T.right, down: id => hands.hold(id, d), up: hands.drop, draw: (p, S, lit) => arrow(p, S.W / 2, S.H / 2, d, 15, 5.4, lit ? p.C.hot : p.C.line) }), { say, acts, light, text, show, side: aside, remove } = panel(bar, { lang, close: T.close, DO, pads: [pad(-1), pad(1)] });
     const side = (html = lap && mode !== 'set' && best ? fill(T.its, { b: fmt(best.points) }) : '') => aside(html), ink = () => { for (const d of [-1, 1]) light(d < 0 ? 0 : 1, (push() || wink) === d); };
     const key = e => { if (e.key === 'Escape') close(); }; addEventListener('keydown', key);
@@ -65,7 +66,7 @@
     }
     function live(dt) {
       clock += dt; since += dt; bounce += dt; if (mode === 'run' || mode === 'tell') spent += dt; learn(mode === 'run' ? 2.5 : 8);
-      if (mode === 'wait' && push()) { mode = 'run'; since = acc = 0; last.length = 0; }
+      begin();
       if (mode === 'run') for (acc += dt * HZ; acc >= 1 && mode === 'run'; acc--) step();
       else if (mode === 'miss' && since > .8) { if (lap) reveal(); else ready(); }
       else if (mode === 'cheer' && since > 1.5) { if (lap) reveal(); else { lap = 1; g.place(coin); bounce = 0; my.fill(0); ready(); side(); tell('play-turn-coin'); } }
