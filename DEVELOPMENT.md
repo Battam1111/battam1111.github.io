@@ -170,8 +170,10 @@ One line of crayon runs through the site: the line is the environment, and every
   position every 1/30 s (`shots`), and handed to the browser as an animation of `transform`, which its compositor plays
   whatever the page is busy with. The script wakes ten times a second to add to it, to learn a little and to change the
   words, and sleeps once the dot has learned (the last 20 tries all got there). With a coin on the way it practises until
-  the dot rests: a coin that is dropped after it has learned is only ever found by practising. Only a ground being redrawn
-  and a hand on the crayon are drawn frame by frame (`follow`). A game takes the canvas under it, and `.env__live`, the
+  the dot rests: a coin that is dropped after it has learned is only ever found by practising. No piece of this holds the
+  page for long: the first pictures are drawn one after another, the ground first, and a slice of learning stops after
+  8 ms and goes on behind whatever is waiting (`first`, `drill`). Only a ground being redrawn and a hand on the crayon
+  are drawn frame by frame (`follow`). A game takes the canvas under it, and `.env__live`, the
   layer with the pictures, is put away for as long.
 - Three things that bring the work back to the main thread, each found the hard way: an animation on an element that is
   not shown, one on a shape inside an SVG, and two at once on the same property of one element. If the saving is gone,
@@ -452,3 +454,6 @@ and every further one takes a tenth of a second or more from far away.
 **Measuring.** On a laptop with an integrated graphics chip, at the width people use, old and new taking turns: one reading
 alone says nothing, the machine is never idle. Read the processor time of the browser's processes only without the
 slow-down switch of the developer tools, which uses a core by itself, and take a page with nothing on it as the floor.
+A browser without a screen has a window about a hundred pixels shorter than the page it is asked to show, and what moves
+in the part that does not fit is counted as frames dropped: make the window larger first (`Browser.setWindowBounds`).
+And see that a page told to scroll has scrolled.
