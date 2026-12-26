@@ -7,46 +7,79 @@
 #          (about.md, papers.bib).
 #   who    its character, one of CAST in assets/js/line.js.
 #   zh/en  its title. Every film is listed under the one that is playing, in this order (_includes/films.liquid).
+#   line   one picture out of the essay, under its title on the home page: a scene or a quote, never a maxim.
 #   secs   how long each version is; tools/check_site.py holds the numbers on the pages against the files.
 - slug: being-above-others
   who: crowd
   zh: 做人上人还有意义吗？
   en: This Chinese character is one person standing on two others
+  line:
+    zh: 旁边摆着一台计算器，两个人还在比谁心算快。
+    en: Two people competing at mental arithmetic, with a calculator sitting beside them.
+    ja: すぐ横に電卓があるのに、二人はまだ暗算の速さを競っている。
   secs: { zh: 56, en: 59 }
 - slug: is-smart-still-worth-it
   who: price
   zh: 聪明还值钱吗？
   en: Being smart has always had a price tag
+  line:
+    zh: Agent 最缺的是手脚，最高智力的工作刚好最用不上手脚。
+    en: What agents lack is hands and feet, and the brainiest work needs them least.
+    ja: エージェントに足りないのは手足。最も頭を使う仕事は、その手足をいちばん必要としない。
   secs: { zh: 61, en: 62 }
 - slug: do-humans-need-to-learn
   who: books
   zh: 人类还需要学习吗？
   en: Do people still need to learn?
+  line:
+    zh: 有了汽车，人还是在跑步，只是跑的理由换了。
+    en: Cars came, and people did not stop running. Only the reason changed.
+    ja: 車ができても、人は走るのをやめなかった。走る理由が変わっただけだ。
   secs: { zh: 48, en: 51 }
 - slug: big-bench-world-compression
   who: chase
   zh: 兔子追得上乌龟吗？
   en: Feed an AI every problem in the world. Does it understand the world?
+  line:
+    zh: 兔子不仅能追上乌龟，还会超过它。
+    en: The hare does not just catch the tortoise. It passes it.
+    ja: ウサギはカメに追いつくだけではない。追い越していく。
   secs: { zh: 59, en: 57 }
 - slug: credit-assignment-outdated
   who: split
   zh: 功劳该怎么分？
   en: In Chinese, score and split are the same character
+  line:
+    zh: 错在第 10 轮，前面九轮做对了也跟着挨罚。
+    en: It went wrong at turn 10, and nine correct turns were penalized with it.
+    ja: 間違えたのは 10 ターン目。正しかった九つのターンまで、一緒に罰を受ける。
   secs: { zh: 57, en: 55 }
 - slug: llm-input-coding-output
   who: picture
   zh: 这个人是写出来的
   en: This person wasn't drawn. It was written in code.
+  line:
+    zh: 画里没有存任何一个像素，存的是怎么画。
+    en: The picture stores no pixels at all. It stores how to paint.
+    ja: 絵の中にピクセルは一つも保存されていない。あるのは描き方だ。
   secs: { zh: 60, en: 59 }
 - slug: chinese-llms-and-rl
   who: uphill
   zh: 国产大模型差在哪？
   en: Why do Chinese AI labs struggle with reinforcement learning?
+  line:
+    zh: 先发者能用自己的模型训练自己，追赶者做不到。
+    en: First movers can use their own models to train themselves, and followers cannot.
+    ja: 先行者は自分のモデルで自分を訓練できる。追う側にはそれができない。
   secs: { zh: 62, en: 63 }
 - slug: shortcut-never-touches-grader
   who: crooked
   zh: AI 是怎么学歪的？
   en: How an AI learned to cheat, in 128,000 practice runs
+  line:
+    zh: 它先写「不行，这是作弊」，几十轮后写「这是作弊，但能过测试」。
+    en: First “No, that would be cheating.” Later “This is a cheat but will make the automated test pass.”
+    ja: 最初は「いや、それは不正になる」。数十ターン後には「不正だが、自動テストは通る」。
   secs: { zh: 57, en: 57 }
 - slug: c3
   who: hit

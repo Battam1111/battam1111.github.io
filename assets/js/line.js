@@ -382,6 +382,6 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
 
   const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); cinema(); };
   // On the first page of a visit the words come first and the drawings after them; from page to page the character has
-  // to be there at once.
-  if (document.readyState === 'complete' || document.referrer.startsWith(location.origin + '/')) start(); else addEventListener('load', () => (window.requestIdleCallback || setTimeout)(start));
+  // to be there at once. A busy machine may never be idle, so the wait has an end.
+  if (document.readyState === 'complete' || document.referrer.startsWith(location.origin + '/')) start(); else addEventListener('load', () => window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start));
 })();

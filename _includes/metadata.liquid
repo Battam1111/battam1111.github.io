@@ -57,7 +57,8 @@
       every other researcher of that name (DBLP alone lists several), so the
       field and the institution are what let a name query resolve to this page.
     {% endcomment %}
-    {% if page.url == '/' and site.title_suffix and site.title_suffix != '' %}{{ title }}{% if site.name_zh %} {{ site.name_zh }}{% endif %} | {{ site.title_suffix }}{% else %}{{ title }}{% endif %}
+    {% assign lang_key = 'search_title_' | append: site.active_lang %}
+    {% if page.url == '/' and page[lang_key] %}{{ page[lang_key] }}{% elsif page.url == '/' and site.title_suffix and site.title_suffix != '' %}{{ title }}{% if site.name_zh %} {{ site.name_zh }}{% endif %} | {{ site.title_suffix }}{% else %}{{ title }}{% endif %}
   {% endif %}
 </title>
 <meta name="author" content="{{ author_name }}">
@@ -106,7 +107,9 @@
   <meta property="og:type" content="{% if is_blog_post %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ og_title }}">
   <meta property="og:url" content="{{ page.url | prepend: lang_prefix | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}">
-  <meta property="og:description" content="{% if page_description %}{{ page_description | strip_newlines | strip }}{% else %}{{ site.description | strip_newlines | strip }}{% endif %}">
+  {% assign lang_key = 'share_' | append: site.active_lang %}
+  {% assign share_text = page[lang_key] | default: page_description | default: site.description | strip_newlines | strip %}
+  <meta property="og:description" content="{{ share_text }}">
   <meta property="og:image" content="{{ og_image_url }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -116,7 +119,7 @@
   <!-- Twitter card: the wide one, with the same picture. -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ tw_title }}">
-  <meta name="twitter:description" content="{% if page_description %}{{ page_description | strip_newlines | strip }}{% else %}{{ site.description | strip_newlines | strip }}{% endif %}">
+  <meta name="twitter:description" content="{{ share_text }}">
   <meta name="twitter:image" content="{{ og_image_url }}">
   {% if site.data.socials.x_username %}
     <meta name="twitter:site" content="@{{ site.data.socials.x_username }}">
@@ -293,7 +296,7 @@
         "url": "{{ site_url }}",
         "image": "{{ site_url }}/assets/img/prof_pic.jpg",
         "jobTitle": "PhD Candidate",
-        "description": "{{ site.description | strip_newlines | strip }}",
+        "description": "{{ page_description | default: site.description | strip_newlines | strip }}",
         "email": "mailto:{{ site.data.socials.email }}",
         "affiliation": {
           "@type": "CollegeOrUniversity",
@@ -307,7 +310,7 @@
           "url": "https://english.jnu.edu.cn/"
         },
         "knowsAbout": [
-          "Training Environments",
+          "Reinforcement Learning Environments",
           "Reward Models",
           "Reinforcement Learning from Human Feedback",
           "Credit Assignment",

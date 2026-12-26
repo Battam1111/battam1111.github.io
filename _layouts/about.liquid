@@ -40,20 +40,10 @@ layout: default
       <div class="home-lede">
         <p class="thesis">{{ page.thesis }}</p>
         {% if page.now %}
-            {% comment %}
-              The label runs into the sentence, so the paragraph keeps the left edge of the page. No space between
-              the sentence and the pointer in Chinese and Japanese, one in English.
-            {% endcomment %}
+            {% comment %} The label runs into the sentence, so the paragraph keeps the left edge of the page. {% endcomment %}
             <p class="home-now">
               <span class="home-now__label"><span lang="en">Now</span><span lang="zh">现在</span><span lang="ja">現在</span></span>
               {{- page.now | strip -}}
-              {%- if featured -%}
-                {%- case site.active_lang -%}
-                  {%- when 'zh' -%}可以先读：<a href="{{ featured.url | relative_url }}">《{{ featured.title }}》</a>。
-                  {%- when 'ja' -%}まず読むなら：<a href="{{ featured.url | relative_url }}">「{{ featured.title }}」</a>。
-                  {%- else %} Start with: <a href="{{ featured.url | relative_url }}"><em>{{ featured.title }}</em></a>.
-                {%- endcase -%}
-              {%- endif -%}
             </p>
         {% endif %}
       </div>
@@ -107,6 +97,7 @@ layout: default
               <h3 class="paper-card__title">
                 <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">{{ paper.title }}</a>
               </h3>
+              {% if paper.finding %}<p class="paper-card__finding">{{ paper.finding }}</p>{% endif %}
               {% if paper.note %}<p class="paper-card__note">{{ paper.note }}</p>{% endif %}
               <p class="paper-card__links">
                 <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">arXiv</a>
@@ -139,7 +130,7 @@ layout: default
       </section>
     {% endif %}
 
-    {% comment %} The one the "now" line points to first, then the others with a film, the newest first. {% endcomment %}
+    {% comment %} The one marked home_feature first, then the others with a film, the newest first. {% endcomment %}
     <section class="home-section">
       <h2 class="section-title section-title--more">
         <span>{{ w.essays }}</span>

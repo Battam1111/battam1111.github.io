@@ -372,6 +372,13 @@
     }
   }
 
+  // What the paper found, in the words of the page's language; under it, smaller, what came of it.
+  .paper-card__finding {
+    margin-top: var(--space-3);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
   .paper-card__note {
     margin-top: var(--space-3);
     padding-left: var(--space-4);

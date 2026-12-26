@@ -31,14 +31,16 @@ linkedin_url: https://www.linkedin.com/in/yanjun-chen-0b788a326/
 # page title). "Yanjun Chen" on its own competes with every other researcher of
 # that name; the field plus the institution is what makes a name query resolve
 # here. Keep the whole title under ~60 characters or Google truncates it.
-title_suffix: "Reinforcement Learning, HK PolyU"
+title_suffix: "RL Environments, HK PolyU"
 contact_note: >
-  <span lang="en">Email is the best way to reach me. I am open to collaborations on RL for long-horizon agents, on credit assignment, and on ways to make the environment trainable.</span><span lang="zh">邮件是最好的联系方式。欢迎合作：长程 agent 的 RL、credit assignment，以及让环境本身可训练的各种做法。</span><span lang="ja">ご連絡はメールが最適です。長期タスクの agent のための RL、credit assignment、そして環境そのものを訓練可能にするさまざまな方法について、共同研究を歓迎します。</span>
+  <span lang="en">Email reaches me fastest. I would be glad to hear from anyone working on RL environments, long-horizon agentic RL, or credit assignment.</span><span lang="zh">找我写邮件最快。做 RL 环境、长程 agentic RL、credit assignment 的，都欢迎来聊。</span><span lang="ja">ご連絡はメールがいちばん早いです。RL 環境、長期タスクの agentic RL、credit assignment に取り組んでいる方、お気軽にどうぞ。</span>
 # Meta description. Search snippets are cut at roughly 155 characters, so this
 # must stay inside that budget or the positioning never reaches the reader (the
 # previous 287-character version was truncated mid-clause, and Bing flagged it).
+# This is the English one; the Chinese and Japanese home pages have their own in
+# the front matter of _pages/about.md.
 description: >
-  Yanjun Chen (陈彦筠), PhD candidate, Hong Kong PolyU. Reinforcement learning for LLMs and agents: an agent becomes what its environment teaches it.
+  Yanjun Chen (陈彦筠), PhD candidate, HK PolyU. I work on reinforcement learning (RL) environments, so that agents come out of them with real skills.
 footer_text: >
   <span lang="en"><a href="https://github.com/Battam1111/battam1111.github.io">Source on GitHub</a>.</span><span lang="zh"><a href="https://github.com/Battam1111/battam1111.github.io">源代码在 GitHub</a>。</span><span lang="ja"><a href="https://github.com/Battam1111/battam1111.github.io">ソースは GitHub にて公開</a>。</span>
 keywords: reinforcement learning, RLHF, RLVR, reward models, verifiers, curriculum, credit assignment, LLM post-training, RL environments, PolyU
