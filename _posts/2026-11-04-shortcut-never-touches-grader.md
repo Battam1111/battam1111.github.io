@@ -8,7 +8,7 @@ description: "I went through three public RL training records and found a patter
 tags: [research, agents, reinforcement-learning, evaluation]
 categories: [research]
 citation: true
-# The essay the home page puts first, and points to from its "now" line.
+# The essay the home page puts first.
 home_feature: true
 chart:
   vega_lite: true
