@@ -6,7 +6,6 @@ date: 2026-12-25 12:00:00 +0800
 description: "Once AI levels the advantage of intellect, ranking people by ability is a game that can no longer be played. While there is still time, find something else to live by, and learn to treat the people around you as equals."
 tags: [agents, work, meritocracy]
 categories: [essays]
-og_image: https://battam1111.github.io/assets/og/being-above-others.en.jpg
 ---
 
 In East Asia, and in China especially, the air has always been thick with social Darwinism and meritocracy. That probably has a lot to do with ideas of rank and a cultural soil built up over many centuries, and to this day it has been slow to clear. People used to be ranked by birth. Now nobody says birth out loud, but the yardstick has simply been swapped: which school, which company, which job level, and in the end, using ability to decide who is higher and who is lower as a person.

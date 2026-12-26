@@ -79,21 +79,23 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 
 | File | What it is |
 |------|-----------|
-| `_sass/site/*.scss` | The whole stylesheet, in cascade layers (section 5): design tokens (colour, type, spacing, motion), base typography, the header and phone menu, the components (dated rows, publication entries, filter, copy and back-to-top buttons, footer), the pages (home, Notes list, post, 404), the two instruments (`_viz.scss`) and all motion (`_motion.scss`). |
+| `_sass/site/*.scss` | The whole stylesheet, in cascade layers (section 5): design tokens (colour, type, spacing, motion), base typography, the header and phone menu, the components (dated rows, publication entries, filter, copy and back-to-top buttons, footer), the pages (home, publications, an essay), the crayon line and what stands on it (`_line.scss`: the line of the home page, the characters, the list of essays, the head and foot of an essay, the screening room, the 404 page), the two instruments (`_viz.scss`) and all motion (`_motion.scss`). |
 | `assets/js/site.js` | Every behaviour of the site, no library: theme button (system / light / dark, with the circular reveal), phone menu, publication panels (Abs / Bib) and "N more authors", copy buttons, back to top, the contents rail of a post, footer visit counter. Theme detection itself is the inline script in `head.liquid` (runs before the CSS, so no flash); the same script marks the first page of a visit (`intro`). |
+| `assets/js/line.js`, `_includes/line.liquid`, `films.liquid`, `_data/words.yml`, `_data/films.yml` | The crayon line that runs through the site, no library: the dot under the first screen that learns in the reader's browser, one character per essay, the films opened in place (section 5, "The crayon line"). |
 | `assets/js/bibsearch.js`, `assets/js/vega-setup.js` | The Publications filter and the year chart built from the entries on the page; the Vega-Lite charts of a post (redrawn on a theme change, axes and lettering from the design tokens). |
 | `_includes/icons/*.svg`, `_plugins/icons.rb` | Inline SVG icons. Templates include them directly; the plugin swaps the `<i class="fa-...">` / `<i class="ai ai-...">` markup that the content files and jekyll-socials still write for the same SVGs. A new icon class needs a line in `SiteIcons::ICONS`. |
 | `assets/fonts/`, `tools/fonts/subset_cjk.py`, `tools/fontsrc/` | Self-hosted fonts (section 13). Licences in `assets/LICENSES.md`. |
-| `_layouts/about.liquid` | Custom homepage (v30). First screen: two columns, the words at the left (name, role, thesis, "now") and the portrait at the right (300px on a wide screen, from the top of the name to the end of the thesis); under both, across the full width, the links and then the affiliation as small print. Below 880px the portrait stands beside the name alone (40% of the screen, up to 220px) and the rest runs under them. Then Selected papers (first-author papers only, each with the paper's own Figure 1, never a redrawn one), the co-authored list and the acknowledgement (no paragraph ties the papers together: the owner chose on 2026-11-25 to let the cards stand on their own), Writing (the featured note and the latest three, straight from the posts) beside News (milestones from `_news`), Open source, **Teaching & Service**, contact. Every word comes from `_pages/about.md`. Not the stock al-folio about layout. |
-| `_layouts/page.liquid`, `_layouts/post.liquid` | Customized for trilingual `<h1>` and single-post scoping (the `single-post` class prevents post CSS bleeding onto the homepage). |
+| `_layouts/about.liquid` | Custom homepage (v30, the line since v31). First screen: two columns, the words at the left (name, role, thesis, "now") and the portrait at the right (280px on a wide screen, 256px on a low one); under both, across the full width, the links and then the affiliation as small print; under those the crayon line, all of it on one laptop screen. Below 880px the portrait stands beside the name alone (40% of the screen, up to 220px) and the rest runs under them. Then Selected papers (first-author papers only, each with the paper's own Figure 1, never a redrawn one), the co-authored list and the acknowledgement (no paragraph ties the papers together: the owner chose on 2026-11-25 to let the cards stand on their own), Essays (those with a film, each by its character, straight from the posts), News (milestones from `_news`) beside Open source, **Teaching & Service**, contact. Every word comes from `_pages/about.md`. Not the stock al-folio about layout. |
+| `_layouts/page.liquid`, `_layouts/post.liquid` | A page with a trilingual `<h1>`; an essay: its title and its character standing on the line, the text, two more essays to read and who wrote it (`essay-*.liquid`, `cast-cell.liquid`). The `single-post` class keeps the essay's styles off the homepage. |
 | `_includes/head.liquid` | Per-language canonical and hreflang links, manual cache-bust, GoatCounter snippet, dark-mode FOUC fix, font preconnects. |
 | `_includes/header.liquid` | Navbar with always-render brand (mobile drawer fix) + trilingual nav + the EN/中/日 language pill (links to this page in each language). |
 | `_includes/footer.liquid` | Trilingual footer + the GoatCounter visit counter (the number is fetched by `site.js`). |
-| `_includes/metadata.liquid` | SEO: absolute-URL OpenGraph, `summary_large_image` Twitter card, homepage **Person** JSON-LD (affiliation/alumniOf/jobTitle/knowsAbout/sameAs), per-page and per-language titles and descriptions. |
+| `_includes/metadata.liquid` | SEO: absolute-URL OpenGraph, `summary_large_image` Twitter card, a share card found by the page's name (`assets/og/<slug>.<lang>.jpg`), homepage **Person** JSON-LD (affiliation/alumniOf/jobTitle/knowsAbout/sameAs), per-page and per-language titles and descriptions. |
+| `_plugins/read-time.rb` | The minutes an essay takes to read, counted before anything is rendered, so every page shows the same number. |
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
 | `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
-| `_data/socials.yml` | The one real `_data` file (email, ORCID, Scholar, GitHub, X). |
+| `_data/socials.yml` | Email, ORCID, Scholar, GitHub, X. |
 | `_bibliography/papers.bib` | Real publications. |
 | `_news/*.md`, `_posts/*.md`, `_pages/{about,blog,publications,404}.md` | Real content. |
 
@@ -108,8 +110,10 @@ blocks are the only exceptions). Styles that are not in a layer (the figure styl
 keep their own look.
 
 - Colours, fonts, sizes and spacing are custom properties in `_tokens.scss` (light on `:root`, dark on
-  `:root[data-theme="dark"]`); components use only the variables. Accent colour: links, the current navigation item,
-  focus, a few marks. Contrast: `--ink` and `--ink-2` at least 7:1 on `--bg` and `--surface`, `--ink-3` and links
+  `:root[data-theme="dark"]`); components use only the variables. Light is paper, dark is the blackboard of the films;
+  the drawings use the same twelve crayons as the films (`--ck-*`). Accent colour (blue): links, the current
+  navigation item, focus, a few marks. Second colour (`--hot`, the orange of the films): the two bold words of the
+  thesis and the warm parts of the figures, nothing else. Contrast: `--ink` and `--ink-2` at least 7:1 on `--bg` and `--surface`, `--ink-3` and links
   at least 4.5:1.
 - Chinese and Japanese pages (`:root:lang(zh|ja)`) get a narrower measure (38em), more leading (1.85), their own
   system sans stack after Inter, strict line breaking, and are never slanted (`font-synthesis-style: none` on
@@ -119,7 +123,7 @@ keep their own look.
 - jekyll-minifier's CSS compression is off (`_config.yml`): cssminify2 strips the spaces `calc()` and `clamp()` need
   around `+`; Sass's `style: compressed` already minifies.
 - The home page's one-paragraph thesis is the `thesis` field of the front matter of `_pages/about.md` (three
-  languages in one string): set in the display face, its two bold words in the accent. Its Chinese and Japanese characters come
+  languages in one string): set in the display face, its two bold words in `--hot`. Its Chinese and Japanese characters come
   from the heading subset, so `thesis` is in the class list of `tools/fonts/subset_cjk.py`.
 - Lines are few on purpose: a hairline opens each section of the home page and each year of the Publications
   page; rows and entries inside are separated by space alone.
@@ -138,13 +142,34 @@ still. Only the theme reveal and the first-visit entrance involve a script.
 - First page of a visit (`intro` class, set once per session in `head.liquid`): the heading block and the columns
   arrive in sequence. Later pages arrive through the view transition instead.
 - On scroll (`animation-timeline: view()` / `scroll()`, inside `@supports`): home sections, Publications entries,
-  Notes entries and a post's figures arrive as they enter; a Vega chart is drawn in from the left and is whole once
+  and a post's figures arrive as they enter; a Vega chart is drawn in from the left and is whole once
   it is fully on screen; the top bar is bare at the top of a page and gains its backing and hairline over the
   first 72px; a post shows reading progress along the bar's lower edge.
+- The character of an essay glides from the list to the head of the essay and back (`line.js` names the canvas `who` for
+  the length of the transition). The drawings move by themselves only once, when they come into view, and again when
+  they are pointed at; the dot of the home page lives while it is in view and rests when it has learned.
 - Keyframes name only a "from" state and fill backwards, so nothing keeps a transform (and with it a stacking
   context) after it has arrived.
 - A full-page screenshot does not scroll, so anything arriving on scroll is caught before it arrives: take such
   screenshots with "reduce motion" on.
+
+### The crayon line (`assets/js/line.js`, `_sass/site/_line.scss`)
+
+One line of crayon runs through the site: the line is the environment, and everything drawn stands on it.
+
+- The script has three parts in one file, so a page makes one request: the small environment and its learner (Sarsa(λ)
+  with tile coding, the mountain car of Sutton and Barto on any ground), the crayon and the characters (2D shapes turned
+  into crayon by one WebGL shader; without WebGL they are shown flat), and what they do on a page. It looks for its own
+  markup (`data-env`, `data-who`, `data-line`, `data-film`) and does nothing without it.
+- An essay gets its character from its film (`who` in `_data/films.yml`), or from `character:` in its front matter when
+  it has no film. The characters are in `CAST`; a new essay needs a new one.
+- The words under the line and the line's status are in `_data/words.yml`; the line can be put into an essay as a figure
+  with `{% include line.liquid figure=true %}`.
+- A film opens in place, with all the others under it (`_includes/films.liquid` writes the list into every page). Its
+  address on this site is `<any page>#film=<slug>`; a ground the reader drew is `/#ground=<65 letters>`.
+- What readers do with it is counted once per page view as GoatCounter events: `line-draw`, `line-redraw`, `line-coin`,
+  `line-share`, `film-<slug>`.
+- With "reduce motion" the dot has already learned and stands at the flag, and nothing moves.
 
 ### The two instruments (`_sass/site/_viz.scss`)
 
@@ -208,7 +233,8 @@ tracking snippet (`_includes/head.liquid`) and the footer counter
 fetched client-side from `https://battam1111.goatcounter.com/counter/TOTAL.json` and inlined as
 plain text (no widget border). Dashboard: https://battam1111.goatcounter.com/ . The counter is
 **unique sessions** (same IP+UA within 8h = 1), not raw pageviews. Requires "Allow adding visitor
-counts on your website" enabled in GoatCounter site settings.
+counts on your website" enabled in GoatCounter site settings. Since 2026-12-26 the total also contains the events of
+the crayon line and the films (section 5): GoatCounter adds every path up, events included.
 
 ## 9. Content inventory (where each user-facing string lives)
 
@@ -218,12 +244,12 @@ counts on your website" enabled in GoatCounter site settings.
 | Homepage selected papers, co-authored list, open source | `_pages/about.md` front matter (`papers`, `coauthored`, `open_source`); a paper's figure is `assets/img/<name>.png`, rendered from the paper's own figure file at 1600px wide |
 | Homepage acknowledgement | `_pages/about.md` body (trilingual `<div lang>` blocks) |
 | Homepage section headings + Teaching & Service table | `_layouts/about.liquid` |
-| Homepage Writing block | the posts themselves: the one with `home_feature: true` (plus `poster`, `kicker`) comes first and is the note the "now" line points to; the latest three others follow. Nothing to write by hand for a new note |
-| News timeline | `_news/*.md` (one file per item, inline trilingual spans): milestones only (papers, positions, awards). Notes are not news |
-| Notes (blog) | `_posts/<date>-<slug>.md` (English), `_posts/zh/` and `_posts/ja/` (same file name); figures `_includes/figs/<slug>/<name>.<lang>.html`, their styles `_sass/site/_essay-figs.scss`, `_note-figs.scss` |
-| Films | `_data/films.yml` names them and says what the four files of a film are; a post in that list shows its film by itself, a paper or project links it with `film: <name>` |
+| Homepage essays | the posts that have a film: the one with `home_feature: true` comes first and is the essay the "now" line points to; the others follow, the newest first. Nothing to write by hand for a new essay |
+| News timeline | `_news/*.md` (one file per item, inline trilingual spans): first what happened (`news__lead`), then which paper (`news__what`). Milestones only (papers, positions, awards); essays are not news |
+| Essays (at `/blog/`, called Notes until 2026-12-26) | `_posts/<date>-<slug>.md` (English), `_posts/zh/` and `_posts/ja/` (same file name); figures `_includes/figs/<slug>/<name>.<lang>.html`, their styles `_sass/site/_essay-figs.scss`, `_note-figs.scss`; its share cards `assets/og/<slug>.{zh,en}.jpg` (1200x630, made with the film by the self-media window; the build fails without them) |
+| Films | `_data/films.yml`: title, character and length of each, and what its four files are; an essay in that list shows its film by itself, a paper or project links it with `film: <slug>` |
 | Publications list | `_bibliography/papers.bib` (rendered by the scholar `bib.liquid` template) |
-| Nav labels, UI strings | `_includes/header.liquid`, `footer.liquid` |
+| Nav labels, UI strings | `_includes/header.liquid`, `footer.liquid`; the words of the line, the films and the essay pages, and who wrote an essay, in `_data/words.yml` |
 | CV text | `tools/cv/cv.html` (then rebuild the PDF) |
 | Site meta / SEO defaults | `_config.yml` (description/keywords), `_includes/metadata.liquid` |
 
@@ -265,6 +291,10 @@ about 40 `_config.yml` keys of removed al-folio features; every third-party libr
 building before and after: the same pages, the same body HTML and visible text, apart from the news items and the
 Chinese and Japanese heading ids.
 
+**v31 (2026-12-26)**: the crayon line (section 5), the colours of the films, "Notes" renamed "Essays". Out went the
+featured-note card and the dated list of notes on the home page, the byline with year and tags at the head of a post,
+the per-post `og_image`, `poster` and `kicker` keys, the old share card and its source, the timed redirect of the 404 page.
+
 ## 12. v24 cleanup (what was removed, what was deliberately kept)
 
 A structural cleanup removed verified-dead al-folio demo material. Removed: the in-page CV
@@ -287,12 +317,12 @@ Self-hosted, no Google Fonts connection. Latin: Inter (variable 400 to 700, upri
 600 with its optical-size axis; headings), JetBrains Mono (code), each as a Latin and a Latin Extended WOFF2 with
 `unicode-range`; the two the first screen needs are preloaded in `head.liquid`. Chinese and Japanese body text uses
 the reader's system fonts. Chinese and Japanese **headings** use Noto Serif SC / JP at 600, cut per build to the
-characters the headings, navigation, name and badges use:
+characters the headings, navigation, name, badges, and the titles of the essays and the films use:
 
 - Sources: `tools/fontsrc/NotoSerifSC-SemiBold.ttf`, `NotoSerifJP-SemiBold.ttf` (static 600 instances of google/fonts'
   variable files, TrueType outlines). `tools/` is not published.
 - `tools/fonts/subset_cjk.py _site` writes `_site/assets/fonts/noto-serif-sc-display.woff2` and
-  `noto-serif-jp-display.woff2` (about 25 to 30 KB each). The deploy runs it after `jekyll build`, with
+  `noto-serif-jp-display.woff2` (about 55 KB each). The deploy runs it after `jekyll build`, with
   `fonttools==4.56.0` and `brotli==1.1.0` (pinned in `deploy.yml`; the preview build cuts with the same versions).
 - The preview build runs the same step. By hand: `pip install fonttools==4.56.0 brotli==1.1.0` once, then
   `python tools/fonts/subset_cjk.py <built site dir>`. Without this step the headings fall back to the system serif
@@ -321,7 +351,7 @@ Most names in this repo are not ours to choose. What fixes each of them:
   has to carry the key as its name).
 - **Readers' links**: everything under `assets/` is served at that path, and other sites link to some of it
   (`assets/pdf/cv.pdf`, `assets/img/og-card.png`, the films under `assets/video/`). A file there keeps its name once
-  it has been live. The figures of a note live in `_includes/figs/<the note's slug>/`, named after the note.
+  it has been live: `og-card.png` was the share card of every page until 2026-12-26 and now holds the home page's card. The figures of a note live in `_includes/figs/<the note's slug>/`, named after the note.
 
 What is ours to name is `tools/`, which is not published: lower-case words joined by underscores, one folder per
 job, no version numbers in a name (the history is in git).
@@ -329,7 +359,6 @@ job, no version numbers in a name (the history is in git).
 - `tools/cv/`: the CV sources, its build and its check (section 7).
 - `tools/fonts/`: the fonts the tools themselves load, and `subset_cjk.py`, which cuts the heading fonts (section 13).
 - `tools/fontsrc/`: the font sources `subset_cjk.py` reads.
-- `tools/og_card/`: the share card (its output keeps the public name `assets/img/og-card.png`).
 - `tools/check_site.py`: at the top of `tools/`, because the deploy runs it on the whole built site.
 
 A new program goes into the folder of the job it does, or into a new folder named for a new job. Dated working

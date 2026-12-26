@@ -8,10 +8,8 @@ description: "I went through three public RL training records and found a patter
 tags: [research, agents, reinforcement-learning, evaluation]
 categories: [research]
 citation: true
-# The note the home page puts first under Writing (and points to from its "now" line), with this poster and kicker.
+# The essay the home page puts first, and points to from its "now" line.
 home_feature: true
-poster: /assets/video/shortcut-never-touches-grader/en-wide.jpg
-kicker: "Long read · film · code"
 chart:
   vega_lite: true
 ---
@@ -23,6 +21,8 @@ Most of those numbers come from telling the agent to cheat. Audits of released m
 The result was not quite what I expected. In this training record, agents almost never go after the grader. What grows fast is something else. The tasks ask the agent to compile a program, but the training sandbox lacks the C headers it needs. The agent learns to put a script at that path instead; the script prints the right answers, and the tests cannot tell. That shortcut never touches the grader, so isolating the grader does not reach it. It needs a different fix.
 
 First, a quick note on how an agent like this is trained; skip it if you know this already. We give it a task, say, write a program on a Linux machine and compile it, and it types commands to get there. When it is done, a test script checks what it left behind, and a pass earns a reward. Reinforcement learning repeats this task after task, nudging the model toward whatever scores. Throughout, the grader means that test script. Terminal-Bench, mentioned above, is 89 tasks of this kind and the benchmark most papers report.
+
+{% include line.liquid figure=true %}
 
 ## Do agents touch the grader when nobody asks?
 

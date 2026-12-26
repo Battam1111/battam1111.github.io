@@ -6,7 +6,6 @@ date: 2026-12-25 11:00:00 +0800
 description: "AI が最も早く、最も激しく動いているのは、よりによって最も知力に頼る仕事です。賢さは今でも役に立ちます。ただ、希少でなくなれば、かつてほど多くのものとは引き換えられません。"
 tags: [agents, work, meritocracy]
 categories: [essays]
-og_image: https://battam1111.github.io/assets/og/is-smart-still-worth-it.en.jpg
 ---
 
 ご覧になったかどうか分かりませんが、数日前に Anthropic が、自社の中でいま Agent をどう使って仕事をしているのかをまとめた[報告書](https://www.anthropic.com/institute/scaling-agents)を出しました。読み終えていちばん強く感じたのは、賢いということが、本当にもうすぐ値打ちを失うのかもしれない、ということです。

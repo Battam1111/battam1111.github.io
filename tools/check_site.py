@@ -1,5 +1,5 @@
-"""Stops a build whose pages carry one of two faults that have been live before: a link with nothing in it, and
-an opening quotation mark turned the wrong way.
+"""Stops a build whose pages carry one of four faults: a link with nothing in it, an opening quotation mark turned the
+wrong way (both have been live before), a share card that is not there, and a film whose length is not the one shown.
 
 1. Empty links. A template reads a handle or an address from _config.yml or _data. When the key is not there the link still
 renders, as "mailto:", "https://github.com/", "https://x.com/" or "https://scholar.google.com/citations?user=".
@@ -19,10 +19,17 @@ shows `，”When ...`. The Chinese and Japanese versions of one note were live 
 2026-12-10. The fix in the source is to type the curly marks themselves. What counts: a closing double quote
 that directly follows a CJK character or CJK punctuation and is directly followed by a Latin letter.
 
+3. Share cards. A page names its card (og:image) by its own name, assets/og/<name>.<language>.jpg, so a new essay needs
+its card with it: without one, a link to the essay is shared with no picture and nothing here would say so.
+
+4. Lengths of films. A link to a film says how long it is (0:57), from _data/films.yml. A film that was replaced by a
+longer or shorter one shows here. The preview build has empty stand-ins for the films; those are passed over.
+
 Usage: python tools/check_site.py <built site dir>     (one line per finding; exit 1 if there is any)
 """
 import pathlib
 import re
+import struct
 import sys
 from html.parser import HTMLParser
 
@@ -57,14 +64,43 @@ class Finder(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.found = []
+        self.card = ""
+        self.film = None
+        self.lengths = []
+
+    def handle_data(self, data):
+        m = re.search(r"\b(\d+):(\d\d)$", data.strip())
+        if self.film and m:
+            self.lengths.append((self.film, int(m[1]) * 60 + int(m[2])))
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.film = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "a" and "data-film" in a:
+            self.film = a["href"]
+        if tag == "meta" and a.get("property") == "og:image":
+            self.card = a.get("content") or ""
         if tag == "a" and "href" in a and empty_link(a["href"] or ""):
             self.found.append(f'<a href="{a["href"] or ""}">')
         name = a.get("name") or a.get("property")
         if tag == "meta" and name in HANDLE_METAS and (a.get("content") or "").strip() in ("", "@"):
             self.found.append(f'<meta {name} content="{a.get("content") or ""}">')
+
+
+def seconds(film: pathlib.Path):
+    """The length of an mp4 from its movie header; None for a file that is not there or is an empty stand-in."""
+    data = film.read_bytes() if film.is_file() else b""
+    i = data.find(b"mvhd")
+    if i < 0:
+        return None
+    if data[i + 4]:
+        scale, length = struct.unpack(">IQ", data[i + 24 : i + 36])
+    else:
+        scale, length = struct.unpack(">II", data[i + 16 : i + 24])
+    return length / scale
 
 
 def main() -> int:
@@ -76,7 +112,8 @@ def main() -> int:
     if not pages:
         print(f"no pages under {root}", file=sys.stderr)
         return 2
-    links = quotes = 0
+    links = quotes = cards = lengths = 0
+    films = {}
     for page in pages:
         html = page.read_text(encoding="utf-8", errors="replace")
         name = page.relative_to(root).as_posix()
@@ -85,12 +122,22 @@ def main() -> int:
         for found in finder.found:
             print(f"{name}: empty link {found}")
         links += len(finder.found)
+        card = root / finder.card.split("/", 3)[-1]
+        if finder.card and not card.is_file():
+            print(f"{name}: no share card {finder.card}")
+            cards += 1
+        for src, shown in finder.lengths:
+            if src not in films:
+                films[src] = seconds(root / src.lstrip("/"))
+            if films[src] is not None and round(films[src]) != shown:
+                print(f"{name}: {src} is {films[src]:.1f} seconds long, the page says {shown}")
+                lengths += 1
         text = NOT_TEXT.sub(" ", html)
         for m in WRONG_WAY_QUOTE.finditer(text):
             print(f"{name}: wrong-way quote in {text[max(0, m.start() - 10):m.end() + 20]!r}")
             quotes += 1
-    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes")
-    return 1 if links or quotes else 0
+    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths")
+    return 1 if links or quotes or cards or lengths else 0
 
 
 if __name__ == "__main__":

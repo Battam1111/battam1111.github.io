@@ -24,11 +24,11 @@ Source for **[battam1111.github.io](https://battam1111.github.io)**. A heavily c
 | Homepage bio / research | `_pages/about.md` |
 | Homepage sections + Teaching & Service | `_layouts/about.liquid` |
 | News timeline | `_news/*.md` |
-| Notes (blog) | `_posts/*.md` |
+| Essays (`/blog/`) | `_posts/*.md` |
 | Publications | `_bibliography/papers.bib` |
 | CV (source) | `tools/cv/cv.html` (+ `python tools/cv/build_cv.py` rebuilds `assets/pdf/cv.pdf`) |
 | Site config | `_config.yml` |
-| Custom visual layer | `_sass/_yanjun-craft.scss` |
+| Stylesheet, drawings | `_sass/site/*.scss`, `assets/js/line.js` |
 
 The full content inventory and the where-each-string-lives table are in DEVELOPMENT.md §9.
 

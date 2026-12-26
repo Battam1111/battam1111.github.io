@@ -1,5 +1,5 @@
 @layer pages {
-  // ---------- Page headers (Publications, News, Notes, a post) ----------
+  // ---------- Page headers (Publications, News, Essays, an essay) ----------
   .post-header {
     margin-bottom: var(--space-7);
   }
@@ -156,7 +156,7 @@
   .home-affil {
     grid-area: affil;
     max-width: none;
-    margin-top: var(--space-5);
+    margin-top: 10px;
     font-size: 0.875rem;
     line-height: 1.55;
     color: var(--ink-3);
@@ -189,8 +189,7 @@
 
   .home-now__label,
   .paper-card__venue,
-  .home-coauthored__title,
-  .note-feature__kicker {
+  .home-coauthored__title {
     font-family: var(--font-mono);
     font-size: var(--step--2);
     font-weight: 500;
@@ -199,15 +198,15 @@
     color: var(--ink-3);
   }
 
-  // Links of the first screen: the academic ones, a hairline, then the Chinese platforms a step quieter. A row of
+  // Links of the first screen: the academic ones, then the platforms a step quieter. A row of
   // names; each link keeps the site's thin underline.
   .home-links {
     grid-area: links;
     max-width: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px var(--space-5);
-    margin-top: var(--space-6);
+    gap: 4px var(--space-6);
+    margin-top: var(--space-5);
     font-size: 0.875rem;
     font-weight: 500;
 
@@ -225,12 +224,10 @@
   .home-links__group {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px var(--space-5);
+    gap: 4px 20px;
   }
 
   .home-links__group--quiet {
-    padding-left: var(--space-5);
-    border-left: 1px solid var(--rule-strong);
     font-weight: 400;
 
     a,
@@ -281,10 +278,42 @@
     color: var(--ink-3);
   }
 
-  .label-rows--code .label-rows__label {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 500;
+  .label-rows--code {
+    li {
+      display: block;
+      margin-bottom: var(--space-4);
+      padding: 0;
+    }
+
+    li > span:not(.label-rows__label) {
+      display: block;
+      margin-top: 2px;
+      line-height: 1.55;
+    }
+
+    .label-rows__label {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+  }
+
+  // A news item: what happened, then which paper.
+  .news__lead,
+  .news__what {
+    display: block;
+  }
+
+  .news__lead {
+    color: var(--ink);
+
+    strong {
+      font-weight: 600;
+    }
+  }
+
+  .news__what {
+    color: var(--ink-2);
   }
 
   // ---------- Home: selected papers ----------
@@ -363,6 +392,50 @@
     font-size: 0.875rem;
   }
 
+  // The film of the paper, under its links: the cover, the title of the film and its length.
+  .paper-card__film {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    margin-top: var(--space-4);
+    color: inherit;
+    text-decoration: none;
+
+    img {
+      width: 60px;
+      height: 88px;
+      object-fit: cover;
+      object-position: 50% 42%;
+      border-radius: 8px;
+      outline: 1px solid var(--rule);
+    }
+
+    strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    small {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+    }
+
+    &:hover strong {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-line);
+      text-underline-offset: 0.2em;
+    }
+  }
+
   // The thread that ties the papers, under the cards: reading column.
   .home-thread {
     margin-top: var(--space-7);
@@ -384,8 +457,9 @@
     margin-bottom: var(--space-3);
   }
 
-  // ---------- Home: writing and news, side by side ----------
-  // Both columns use the same row: a date rail and, at the right, text a step smaller than the body.
+  // ---------- Home: news and open source, side by side ----------
+  // News is a date rail and, at the right, text a step smaller than the body; a repository is its name and, under it,
+  // what it is.
   .home-two {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -406,67 +480,8 @@
     }
   }
 
-  // The featured note: its poster, a kicker saying what comes with it, the title, the one-line summary.
-  .note-feature {
-    display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
-    column-gap: var(--space-4);
-    align-items: start;
-    margin-bottom: var(--space-4);
-    padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--rule);
-    color: inherit;
-    text-decoration: none;
-
-    img {
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--rule);
-      border-radius: var(--radius-1);
-    }
-
-    &:hover .note-feature__title {
-      color: var(--accent);
-    }
-  }
-
-  .note-feature__body > span {
-    display: block;
-  }
-
-  .note-feature__title,
-  .note-list__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    line-height: 1.28;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .note-feature__title {
-    margin-top: var(--space-1);
-    font-size: 1.125rem;
-  }
-
-  .note-list__title {
-    font-size: 1.0625rem;
-
-    &:hover {
-      color: var(--accent);
-    }
-  }
-
-  .note-feature__text,
-  .note-list__text {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-
   // The one-paragraph thesis of the page, set as a statement in the display face; its two bold words carry the
-  // accent instead of more weight.
+  // second colour instead of more weight.
   .home-lede p.thesis {
     max-width: 42.75rem;
     margin-top: var(--space-6);
@@ -481,7 +496,7 @@
 
     strong {
       font-weight: inherit;
-      color: var(--accent);
+      color: var(--hot);
     }
   }
 
@@ -510,7 +525,9 @@
   }
 
   .home-thread p.acknowledgement {
+    max-width: none;
     margin-top: var(--space-6);
+    line-height: 1.6;
   }
 
   // Each section of the home page opens with a hairline across the page and its heading under it; inside a
@@ -523,6 +540,13 @@
     > .section-title {
       margin-bottom: var(--space-5);
     }
+  }
+
+  // The line above is a border of its own.
+  .env + .home-section {
+    margin-top: var(--space-7);
+    padding-top: 0;
+    border-top: 0;
   }
 
   // Teaching at the left, reviewing at the right: the least read section takes one row of the page, not a screen.
@@ -596,6 +620,34 @@
     color: var(--ink-2);
   }
 
+  // On a wide screen everything of the first screen, the line under it included, fits a laptop; on a low one the
+  // portrait and the gaps give way a little more.
+  @media (min-width: 880px) {
+    .home-hero {
+      margin-top: -28px;
+    }
+  }
+
+  @media (min-width: 880px) and (max-height: 860px) {
+    .home-hero {
+      margin-top: -40px;
+      grid-template-columns: minmax(0, 1fr) 256px;
+    }
+
+    .home-lede p.thesis {
+      margin-top: var(--space-5);
+    }
+
+    .home-now,
+    .home-links {
+      margin-top: var(--space-4);
+    }
+
+    .home-affil {
+      margin-top: 6px;
+    }
+  }
+
   // Below 880px the thesis and what follows run under the portrait at full width; the name and the role sit at
   // the foot of the portrait's left side, so they read straight on into the thesis. The two columns of the lower
   // sections stack.
@@ -624,15 +676,13 @@
       display: block;
     }
 
-    .home-links {
+    .home-affil {
       margin-top: var(--space-5);
     }
 
-    // The Chinese platforms take their own line, without the hairline.
+    // The platforms take their own line.
     .home-links__group--quiet {
       flex-basis: 100%;
-      padding-left: 0;
-      border-left: 0;
     }
 
     .home-two,
@@ -687,10 +737,6 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .note-feature {
-      grid-template-columns: 112px minmax(0, 1fr);
-    }
-
     .home-two .timeline__item {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -702,74 +748,11 @@
     }
   }
 
-  // ---------- Notes list: one block per post, the whole block is the link ----------
-  .post-list {
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--rule);
-
-    > li {
-      position: relative;
-      padding-block: var(--space-5);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    h3 {
-      max-width: 40rem;
-      font-size: 1.5rem;
-      font-variation-settings: "opsz" 30;
-    }
-
-    a.post-title {
-      color: var(--ink);
-      text-decoration: none;
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-      }
-    }
-
-    > li:hover a.post-title {
-      color: var(--accent);
-    }
-
-    p {
-      max-width: var(--measure);
-      margin-top: var(--space-2);
-      color: var(--ink-2);
-    }
-
-    // Reading time and date, then year and tags, flow as one line of small print that wraps like text.
-    .post-meta,
-    .post-tags {
-      display: inline;
-      font-size: var(--step--1);
-      line-height: 1.7;
-      color: var(--ink-3);
-    }
-
-    .post-meta {
-      margin-right: var(--space-4);
-
-      &::before {
-        content: "";
-        display: block;
-        margin-top: var(--space-2);
-      }
-    }
-
-    .post-tags .icon {
-      width: 0.95em;
-      height: 0.95em;
-    }
-  }
-
   // ---------- A post ----------
+  // The head (title, line, character) is .stand in _line.scss.
   .single-post .post-header {
-    max-width: var(--col);
-    margin-inline: auto;
+    position: relative;
+    margin-bottom: 0;
 
     h1 {
       line-height: 1.12;
@@ -780,33 +763,6 @@
       h1 {
         line-height: 1.25;
       }
-    }
-  }
-
-  .post-byline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-1) var(--space-4);
-    margin-top: var(--space-4);
-    font-size: var(--step--1);
-    line-height: 1.5;
-    color: var(--ink-3);
-
-    .post-tags {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0 0.3em;
-    }
-
-    .icon {
-      width: 0.95em;
-      height: 0.95em;
-    }
-
-    a {
-      color: inherit;
     }
   }
 
@@ -837,6 +793,7 @@
 
   .post-content #markdown-content > h2 {
     margin-top: var(--space-7);
+    margin-bottom: 0.5em;
   }
 
   .post-content #markdown-content > .gf {
@@ -846,6 +803,14 @@
     max-width: 56rem;
   }
 
+  // Where the film stands in the margin (_note-figs.scss), a figure that begins beside it keeps to the column
+  // (assets/js/line.js marks those).
+  @media (min-width: 1240px) {
+    .post-content #markdown-content > .gf.is-beside {
+      grid-column: text;
+    }
+  }
+
   .post-content #markdown-content > p:first-of-type {
     font-size: var(--step-1);
     line-height: 1.6;
@@ -853,6 +818,8 @@
   }
 
   .post-content {
+    position: relative;
+
     li + li {
       margin-top: 0.35em;
     }
@@ -897,38 +864,5 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
-  }
-
-  // ---------- 404 ----------
-  .is-404 .post {
-    max-width: 34rem;
-    margin: var(--space-8) auto 0;
-    text-align: center;
-  }
-
-  .is-404 .post-header {
-    margin-bottom: var(--space-4);
-
-    &::before {
-      content: "404";
-      display: block;
-      margin-bottom: var(--space-3);
-      font-family: var(--font-display);
-      font-size: clamp(4.5rem, 3rem + 7vw, 7.5rem);
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      font-variation-settings: "opsz" 72;
-      font-variant-numeric: lining-nums;
-      color: var(--ink-3);
-    }
-
-    h1 {
-      font-size: var(--step-2);
-    }
-  }
-
-  .is-404 article {
-    color: var(--ink-2);
   }
 }

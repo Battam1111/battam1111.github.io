@@ -1,0 +1,130 @@
+# The words of the crayon line, the films and the essay pages, per language: site.data.words[site.active_lang].
+# HTML is allowed. Links are written as on any page (/blog/...): polyglot adds /zh or /ja. A button or a link followed
+# by punctuation is wrapped with it in <span class="nw">, so a line never starts with a comma. The buttons' data-do
+# are the actions of assets/js/line.js.
+#   line.say    under the line of the home page        line.how    what "How it works" opens
+#   line.coin   while a coin lies on the ground        line.bent   once the dot has gone astray because of it
+#   line.small, line.small_bent   the same line as a figure in Crooked Environments, Crooked Agents
+#   line.js     the status line: {n} tries so far, {m} the last tries looked at, {k} how many of them
+#   about       who wrote it, at the foot of an essay. Its Research Intern half goes when the internship ends (the role
+#               line of about.md and the profile README change on the same day).
+#   read, paper, code   where a film leads; TITLE is replaced
+en:
+  min: min
+  film: Film
+  one_minute: One-minute film
+  close: Close
+  read: "Read the essay: TITLE"
+  paper: "Read the paper: TITLE"
+  code: "See the code: TITLE"
+  next: Read Next
+  essays: Essays
+  all_essays: All Essays
+  name: Yanjun Chen
+  about: PhD candidate at The Hong Kong Polytechnic University, research intern at Microsoft Research Asia, Singapore. I work on the environment side of reinforcement learning.
+  home: Home
+  line:
+    aria: A ground line drawn in crayon. A blue dot is learning to get over the hill to a flag.
+    over: Start over
+    say: >-
+      The dot is learning as you read this, in your browser. <button type="button" data-do="redraw">Redraw the ground</button> (or just drag the line) or <span class="nw"><button type="button" data-do="coin">drop a coin</button>,</span> and it learns something else. <button type="button" data-do="how" aria-expanded="false">How it works</button>
+    coin: >-
+      Now there is a coin on the way, and it pays on every touch. See what the dot makes of it. <button type="button" data-do="take">Take the coin away and start over</button>
+    bent: >-
+      The coin is in the wrong place, so it learned the wrong thing. It happens in real training too: <span class="nw"><a href="/blog/2026/shortcut-never-touches-grader/"><em>Crooked Environments, Crooked Agents</em></a>.</span> <button type="button" data-do="take">Take the coin away and start over</button>
+    how: >-
+      The dot knows only where it is and how fast it goes. It can push left, push right or not push, too weakly to climb a slope in one go. Every step costs 1 point; touching the coin pays 150. The algorithm is Sarsa(λ) with tile coding (the mountain car of Sutton and Barto, chapter 12), and no move is recorded beforehand. The strokes under the line lean the way it has learned to push from there.
+    small: >-
+      The smallest example. Every step costs the dot a point, and it is learning to get to the flag quickly. <button type="button" data-do="coin">Drop a coin</button> that pays on every touch, and see what it becomes.
+    small_bent: >-
+      Nobody touched the flag, or the rule for reaching it. The dot just stopped going: shuttling over the coin is easier. <button type="button" data-do="take">Take the coin away and start over</button>
+    js:
+      first: "Try 1"
+      given: "Someone drew this ground. The dot is learning it."
+      never: "Try {n}. It has not reached the flag yet."
+      none: "Try {n}. None of the last {m} reached the flag."
+      some: "Try {n}. {k} of the last {m} reached the flag."
+      coin: "Try {n}. It no longer goes to the flag: {k} coin touches a try."
+      mine: "Try {n}. It has learned the ground you drew."
+      share: "Send it to someone"
+      copied: "Link copied"
+
+zh:
+  min: 分钟
+  film: 短片
+  one_minute: 一分钟短片
+  close: 关闭
+  read: "读全文：《TITLE》"
+  paper: "看论文：TITLE"
+  code: "看代码：TITLE"
+  next: 接着读
+  essays: 文章
+  all_essays: 全部文章
+  name: 陈彦筠
+  about: 博士生，香港理工大学；研究实习生，微软亚洲研究院（新加坡）。做强化学习里环境这一侧。
+  home: 首页
+  line:
+    aria: 一条蜡笔画的地面线，一个蓝点在上面学着翻过山坡，走到旗子那里
+    over: 从头学
+    say: >-
+      这个点正在你的浏览器里现学。<button type="button" data-do="redraw">重画地面</button>（按住线拖也行），或者<span class="nw"><button type="button" data-do="coin">丢一枚硬币</button>，</span>它学到的就会变。<button type="button" data-do="how" aria-expanded="false">怎么做的</button>
+    coin: >-
+      路上多了一枚硬币，碰一下给一次分。看它会学成什么样。<button type="button" data-do="take">拿走硬币，重新学</button>
+    bent: >-
+      硬币放错了地方，它就学歪了。真的训练里也有这样的事：<span class="nw"><a href="/blog/2026/shortcut-never-touches-grader/">《环境不正 Agent 歪》</a>。</span><button type="button" data-do="take">拿走硬币，重新学</button>
+    how: >-
+      这个点只知道自己在哪、走得多快，能往左推、往右推，或者不推，力气小到没法一口气上坡。每走一步扣 1 分，碰一下硬币加 150 分。算法是 Sarsa(λ) 加 tile coding（Sutton 和 Barto 第 12 章的 mountain car），没有一个动作是事先录好的。线下面的短划，朝它在那里学会用力的方向倾。
+    small: >-
+      最小的例子。蓝点每走一步扣一分，学着尽快走到旗子那里。<span class="nw"><button type="button" data-do="coin">丢一枚硬币</button>，</span>碰一下给一次分，看它学成什么样。
+    small_bent: >-
+      旗子没动，怎么算走到也没改，它只是不去了：来回碰硬币更省事。<button type="button" data-do="take">拿走硬币，重新学</button>
+    js:
+      first: "第 1 次"
+      given: "这块地面是别人画的，它正在学"
+      never: "第 {n} 次，还没走到过旗子"
+      none: "第 {n} 次，最近 {m} 次都没走到旗子"
+      some: "第 {n} 次，最近 {m} 次有 {k} 次走到旗子"
+      coin: "第 {n} 次，旗子不去了，一次碰 {k} 回硬币"
+      mine: "第 {n} 次，它学会了你画的地面"
+      share: "发给别人试试"
+      copied: "链接已复制"
+
+ja:
+  min: 分
+  film: 短編
+  one_minute: 一分の短編（英語）
+  close: 閉じる
+  read: "全文を読む：「TITLE」"
+  paper: "論文：TITLE"
+  code: "コード：TITLE"
+  next: つづけて読む
+  essays: エッセイ
+  all_essays: すべてのエッセイ
+  name: Yanjun Chen
+  about: 香港理工大学の博士候補者、Microsoft Research Asia（シンガポール）のリサーチインターン。強化学習の環境側に取り組んでいます。
+  home: プロフィール
+  line:
+    aria: クレヨンで描いた地面の線。青い点が坂を越えて旗まで行くことを学んでいる
+    over: 最初から
+    say: >-
+      この点は、いまあなたのブラウザの中で学んでいます。<button type="button" data-do="redraw">地面を描き直す</button>（線をドラッグしてもかまいません）か、<button type="button" data-do="coin">コインを一枚落とす</button>と、身につくことが変わります。<button type="button" data-do="how" aria-expanded="false">しくみ</button>
+    coin: >-
+      道にコインが一枚増えました。触れるたびに点が入ります。何を身につけるでしょうか。<button type="button" data-do="take">コインをどけて、最初から</button>
+    bent: >-
+      コインの置き場所を間違えると、身につくことも歪みます。実際の訓練でも同じことが起きています：<span class="nw"><a href="/blog/2026/shortcut-never-touches-grader/">「環境が歪めば、エージェントも歪む」</a>。</span><button type="button" data-do="take">コインをどけて、最初から</button>
+    how: >-
+      点が知っているのは、自分の位置と速さだけです。左に押す、右に押す、押さないの三つしかできず、一気に坂を登る力はありません。一歩ごとに 1 点減り、コインに触れるたびに 150 点入ります。アルゴリズムは Sarsa(λ) とタイルコーディング（Sutton と Barto の第 12 章にある mountain car）で、あらかじめ録った動きは一つもありません。線の下の短い線は、その場所で押すと学んだ向きに傾きます。
+    small: >-
+      いちばん小さな例。青い点は一歩ごとに 1 点減り、できるだけ早く旗に着くことを学んでいます。触れるたびに点が入る<button type="button" data-do="coin">コインを一枚落とす</button>と、何を身につけるでしょうか。
+    small_bent: >-
+      旗には誰も触れておらず、到着の決まりも変えていません。点が行かなくなっただけです。コインの上を行き来するほうが楽だからです。<button type="button" data-do="take">コインをどけて、最初から</button>
+    js:
+      first: "1 回目"
+      given: "だれかが描いた地面を、いま学んでいます"
+      never: "{n} 回目、まだ旗に着いていません"
+      none: "{n} 回目、直近 {m} 回は旗に着いていません"
+      some: "{n} 回目、直近 {m} 回のうち {k} 回が旗に到着"
+      coin: "{n} 回目、旗には行かず、一回でコインに {k} 度"
+      mine: "{n} 回目、あなたの描いた地面を覚えました"
+      share: "だれかに送る"
+      copied: "リンクをコピーしました"

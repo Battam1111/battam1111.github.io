@@ -6,6 +6,7 @@ date: 2026-07-02
 description: "Three fields hit the same wall in their own vocabularies. Regime-dependence forces measurement inside the training run, and the withdrawal test decides what counts as a contribution at all."
 tags: [research, measurement, credit, framing]
 categories: [research]
+character: ruler
 ---
 
 Three fields have hit the same wall, each in its own vocabulary.

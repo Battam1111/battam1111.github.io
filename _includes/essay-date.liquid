@@ -1,0 +1,4 @@
+{%- case site.active_lang -%}
+  {%- when 'zh', 'ja' -%}{{ include.date | date: '%Y年%-m月%-d日' }}
+  {%- else -%}{{ include.date | date: '%B %-d, %Y' }}
+{%- endcase -%}

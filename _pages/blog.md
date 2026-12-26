@@ -1,19 +1,19 @@
 ---
 layout: default
 permalink: /blog/
-title: Notes
-title_zh: 笔记
-title_ja: ノート
-description: Long-form essays and short notes. Research thinking, methodology, occasional process retrospectives.
-description_zh: 长文与短记：研究思考、方法论，偶尔也复盘做事的过程。
-description_ja: 長めのエッセイと短い覚え書き。研究の思考過程、方法論、ときどき過程の振り返り。
-nav: true  # v19: enabled — Notes section live
+title: Essays
+title_zh: 文章
+title_ja: エッセイ
+description: On agents, reinforcement learning, and people. Most come with a one-minute film.
+description_zh: 写 AI、强化学习，也写人。多数配了一支一分钟短片。
+description_ja: AI と強化学習、そして人について。多くに一分の短編（英語）が付いています。
+nav: true
 nav_order: 1
 pagination:
   enabled: true
   collection: posts
   permalink: /page/:num/
-  per_page: 30 # one page: a title and a line each, ten notes at the end of 2026
+  per_page: 30 # one page: a character, a title and a line each, ten essays at the end of 2026
   sort_field: date
   sort_reverse: true
   trail:
@@ -38,124 +38,10 @@ pagination:
     {% endif %}
   </header>
 
-{% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
-
-  <div class="tag-category-list">
-    <ul class="p-0 m-0">
-      {% for tag in site.display_tags %}
-        <li>
-          <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
-      {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-        <p>&bull;</p>
-      {% endif %}
-      {% for category in site.display_categories %}
-        <li>
-          <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
-        </li>
-        {% unless forloop.last %}
-          <p>&bull;</p>
-        {% endunless %}
-      {% endfor %}
-    </ul>
-  </div>
-  {% endif %}
-
-  <ul class="post-list">
-
-    {% if page.pagination.enabled %}
-      {% assign postlist = paginator.posts %}
-    {% else %}
-      {% assign postlist = site.posts %}
-    {% endif %}
-
-    {% for post in postlist %}
-
-    {% if post.external_source == blank %}
-      {% comment %} post.content holds this build's language only (_plugins/lang-blocks.rb): words at 180 a minute, Chinese and Japanese characters at 350 a minute. {% endcomment %}{% if post.read_time %}{% assign read_time = post.read_time %}{% elsif site.active_lang == 'zh' or site.active_lang == 'ja' %}{% assign read_time = post.content | strip_html | number_of_words: 'cjk' | divided_by: 350 | plus: 1 %}{% else %}{% assign read_time = post.content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}{% endif %}
-    {% else %}
-      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-    {% endif %}
-    {% assign year = post.date | date: "%Y" %}
-    {% assign tags = post.tags | join: "" %}
-    {% assign categories = post.categories | join: "" %}
-
-    <li>
-
-{% if post.thumbnail %}
-
-<div class="row">
-          <div class="col-sm-9">
-{% endif %}
-        <h3>
-        {%- comment -%} One file per language (jekyll-polyglot): the title and description are in this build's language. {%- endcomment -%}
-        {%- capture post_title_html -%}{{ post.title }}{%- endcapture -%}
-        {% if post.redirect == blank %}
-          <a class="post-title" href="{{ post.url | relative_url }}">{{ post_title_html }}</a>
-        {% elsif post.redirect contains '://' %}
-          <a class="post-title" href="{{ post.redirect }}" target="_blank">{{ post_title_html }}</a>
-          <svg width="2rem" height="2rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        {% else %}
-          <a class="post-title" href="{{ post.redirect | relative_url }}">{{ post_title_html }}</a>
-        {% endif %}
-      </h3>
-      <p>
-        {{ post.description }}
-      </p>
-      <p class="post-meta">
-        <span lang="en">{{ read_time }} min read</span><span lang="zh">{{ read_time }} 分钟阅读</span><span lang="ja">約 {{ read_time }} 分で読了</span>
-        &nbsp; &middot; &nbsp;
-        <span lang="en">{{ post.date | date: '%B %d, %Y' }}</span><span lang="zh">{{ post.date | date: '%Y年%-m月%-d日' }}</span><span lang="ja">{{ post.date | date: '%Y年%-m月%-d日' }}</span>
-        {% if post.external_source %}
-        &nbsp; &middot; &nbsp; {{ post.external_source }}
-        {% endif %}
-      </p>
-      <p class="post-tags">
-        {% if site.blog_archive_links %}<a href="{{ year | prepend: '/blog/' | relative_url }}">{% endif %}
-          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} {% if site.blog_archive_links %}</a>{% endif %}
-
-          {% if tags != "" %}
-          &nbsp; &middot; &nbsp;
-            {% for tag in post.tags %}
-            {% if site.blog_archive_links %}<a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{% endif %}
-              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}{% if site.blog_archive_links %}</a>{% endif %}
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
-
-          {% if categories != "" %}
-          &nbsp; &middot; &nbsp;
-            {% for category in post.categories %}
-            {% if site.blog_archive_links %}<a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{% endif %}
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}{% if site.blog_archive_links %}</a>{% endif %}
-              {% unless forloop.last %}
-                &nbsp;
-              {% endunless %}
-              {% endfor %}
-          {% endif %}
-    </p>
-
-{% if post.thumbnail %}
-
-</div>
-
-  <div class="col-sm-3">
-    <img class="card-img" src="{{ post.thumbnail | relative_url }}" style="object-fit: cover; height: 90%" alt="image">
-  </div>
-</div>
-{% endif %}
-    </li>
-
+  <ul class="shelf">
+    {% for post in paginator.posts %}
+      <li data-acts><canvas data-who="{% include essay-who.liquid post=post %}" data-turn="{{ forloop.index0 }}" aria-hidden="true"></canvas><div class="shelf__body"><a class="shelf__title" href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="shelf__text">{{ post.description }}</span><span class="cast__meta">{% include essay-date.liquid date=post.date %} · {% include essay-meta.liquid post=post %}</span></div></li>
     {% endfor %}
-
   </ul>
 
 {% if page.pagination.enabled %}

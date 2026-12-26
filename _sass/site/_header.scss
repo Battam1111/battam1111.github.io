@@ -35,6 +35,9 @@
   }
 
   .site-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-display);
     font-size: 1.1875rem;
     font-weight: 600;
@@ -166,8 +169,9 @@
     }
   }
 
+  // The name is already the first line of the home page: the bar keeps the mark alone there.
   @media (min-width: 760px) {
-    .site-title--home {
+    .site-title--home .site-title__text {
       display: none;
     }
 

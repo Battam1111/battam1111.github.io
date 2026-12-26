@@ -1,6 +1,8 @@
 <header class="site-header" id="site-header">
   <div class="site-header__bar wrap">
-    <a class="site-title{% if page.permalink == '/' %} site-title--home{% endif %}" href="{{ site.baseurl }}/">
+    <a class="site-title{% if page.permalink == '/' %} site-title--home{% endif %}" href="{{ site.baseurl }}/" aria-label="{{ site.first_name }} {{ site.last_name }}">
+      {%- include icons/mark.svg -%}
+      <span class="site-title__text">
       {%- if site.title == 'blank' -%}
         {%- if site.first_name -%}<span class="site-title__first">{{- site.first_name -}}</span>{%- endif -%}
         {%- if site.middle_name %} {{ site.middle_name -}}{%- endif -%}
@@ -8,6 +10,7 @@
       {%- else -%}
         {{- site.title -}}
       {%- endif -%}
+      </span>
     </a>
 
     {% for p in site.pages %}
@@ -46,8 +49,8 @@
                   <span lang="en">Publications</span><span lang="zh">论文</span><span lang="ja">論文</span>
                 {%- elsif p.title == 'News' -%}
                   <span lang="en">News</span><span lang="zh">近况</span><span lang="ja">お知らせ</span>
-                {%- elsif p.title == 'Notes' -%}
-                  <span lang="en">Notes</span><span lang="zh">笔记</span><span lang="ja">ノート</span>
+                {%- elsif p.title == 'Essays' -%}
+                  {{- site.data.words[site.active_lang].essays }}
                 {%- elsif p.title == 'Projects' -%}
                   <span lang="en">Projects</span><span lang="zh">项目</span><span lang="ja">プロジェクト</span>
                 {%- else -%}

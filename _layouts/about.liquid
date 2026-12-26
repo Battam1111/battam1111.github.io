@@ -5,11 +5,12 @@ layout: default
   The home page. All the words come from _pages/about.md (front matter and body); this file only lays them out.
   First screen: the words at the left (name, role, thesis, now), the portrait at the right; under both, the links
   and the affiliation as small print. On a phone the portrait stands beside the name and the rest runs under them.
-  Then selected papers (first-author papers with the paper's own figure), writing and news side by side, open
-  source, teaching and service, contact.
+  Under it the crayon line: the page's own small environment, which the reader can redraw (line.liquid). Then selected
+  papers (first-author papers with the paper's own figure), the essays that have a film, each by its character, news
+  and open source side by side, teaching and service, contact.
 {% endcomment %}
 {% assign featured = site.posts | where: 'home_feature', true | first %}
-{% assign notes = site.posts | where_exp: 'p', 'p.home_feature != true' %}
+{% assign w = site.data.words[site.active_lang] %}
 <div class="home post">
   <article>
     <header class="home-hero">
@@ -48,9 +49,9 @@ layout: default
               {{- page.now | strip -}}
               {%- if featured -%}
                 {%- case site.active_lang -%}
-                  {%- when 'zh' -%}最近的长文：<a href="{{ featured.url | relative_url }}">《{{ featured.title }}》</a>。
-                  {%- when 'ja' -%}最近の長文：<a href="{{ featured.url | relative_url }}">「{{ featured.title }}」</a>。
-                  {%- else %} Latest long read: <a href="{{ featured.url | relative_url }}"><em>{{ featured.title }}</em></a>.
+                  {%- when 'zh' -%}可以先读：<a href="{{ featured.url | relative_url }}">《{{ featured.title }}》</a>。
+                  {%- when 'ja' -%}まず読むなら：<a href="{{ featured.url | relative_url }}">「{{ featured.title }}」</a>。
+                  {%- else %} Start with: <a href="{{ featured.url | relative_url }}"><em>{{ featured.title }}</em></a>.
                 {%- endcase -%}
               {%- endif -%}
             </p>
@@ -83,6 +84,8 @@ layout: default
       {% if page.affiliation %}<p class="home-affil">{{ page.affiliation }}</p>{% endif %}
     </header>
 
+    {% include line.liquid %}
+
     {% if page.papers %}
       <section class="home-section">
         <h2 class="section-title section-title--more">
@@ -108,8 +111,12 @@ layout: default
               <p class="paper-card__links">
                 <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">arXiv</a>
                 {% if paper.code %}<a href="{{ paper.code }}" rel="external nofollow noopener" target="_blank"><span lang="en">Code</span><span lang="zh">代码</span><span lang="ja">コード</span></a>{% endif %}
-                {% if paper.film %}<a href="{% include film-href.liquid film=paper.film %}" target="_blank"><span lang="en">Film</span><span lang="zh">短片</span><span lang="ja">短編</span></a>{% endif %}
               </p>
+              {% if paper.film %}
+                {% assign film = site.data.films | where: 'slug', paper.film | first %}
+                {% capture film_src %}{% include film-href.liquid film=paper.film %}{% endcapture %}
+                <a class="paper-card__film" data-film="{{ paper.film }}" href="{{ film_src }}"><img src="{{ film_src | replace: '.mp4', '.jpg' }}" alt="" loading="lazy" width="720" height="1280"><span><strong>{% if site.active_lang == 'zh' %}{{ film.zh }}{% else %}{{ film.en }}{% endif %}</strong><small>{{ w.one_minute }} {% include film-length.liquid slug=paper.film %}</small></span></a>
+              {% endif %}
             </article>
           {% endfor %}
         </div>
@@ -132,35 +139,24 @@ layout: default
       </section>
     {% endif %}
 
-    <div class="home-section home-two">
-      <section>
-        <h2 class="section-title section-title--more">
-          <span><span lang="en">Writing</span><span lang="zh">文章</span><span lang="ja">ノート</span></span>
-          <a class="section-more" href="{{ '/blog/' | relative_url }}"><span lang="en">All Notes</span><span lang="zh">全部文章</span><span lang="ja">すべてのノート</span> →</a>
-        </h2>
-        {% if featured %}
-          <a class="note-feature" href="{{ featured.url | relative_url }}">
-            {% if featured.poster %}<img src="{{ featured.poster | relative_url }}" alt="" width="1280" height="720" loading="lazy">{% endif %}
-            <span class="note-feature__body">
-              {% if featured.kicker %}<span class="note-feature__kicker">{{ featured.kicker }}</span>{% endif %}
-              <span class="note-feature__title">{{ featured.title }}</span>
-              <span class="note-feature__text">{{ featured.description }}</span>
-            </span>
-          </a>
-        {% endif %}
-        <ol class="timeline note-list">
-          {% for post in notes limit: 3 %}
-            <li class="timeline__item">
-              <time class="timeline__date" datetime="{{ post.date | date: '%Y-%m-%d' }}"><span lang="en">{{ post.date | date: '%b %d, %Y' }}</span><span lang="zh">{{ post.date | date: '%Y年%-m月%-d日' }}</span><span lang="ja">{{ post.date | date: '%Y年%-m月%-d日' }}</span></time>
-              <div class="timeline__body">
-                <a class="note-list__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                <span class="note-list__text">{{ post.description }}</span>
-              </div>
-            </li>
-          {% endfor %}
-        </ol>
-      </section>
+    {% comment %} The one the "now" line points to first, then the others with a film, the newest first. {% endcomment %}
+    <section class="home-section">
+      <h2 class="section-title section-title--more">
+        <span>{{ w.essays }}</span>
+        <a class="section-more" href="{{ '/blog/' | relative_url }}">{{ w.all_essays }} →</a>
+      </h2>
+      <ul class="cast">
+        {% assign turn = 0 %}
+        {% if featured %}{% include cast-cell.liquid post=featured turn=turn %}{% assign turn = 1 %}{% endif %}
+        {% for post in site.posts %}
+          {% if post.home_feature %}{% continue %}{% endif %}
+          {% assign film = site.data.films | where: 'slug', post.slug | first %}
+          {% if film %}{% include cast-cell.liquid post=post turn=turn %}{% assign turn = turn | plus: 1 %}{% endif %}
+        {% endfor %}
+      </ul>
+    </section>
 
+    <div class="home-section home-two">
       {% if page.announcements and page.announcements.enabled %}
         <section>
           <h2 class="section-title">
@@ -169,21 +165,21 @@ layout: default
           {% include news.liquid limit=true %}
         </section>
       {% endif %}
-    </div>
 
-    {% if page.open_source %}
-      <section class="home-section">
-        <h2 class="section-title"><span lang="en">Open Source</span><span lang="zh">开源</span><span lang="ja">オープンソース</span></h2>
-        <ul class="label-rows label-rows--code">
-          {% for item in page.open_source %}
-            <li>
-              <a class="label-rows__label" href="{{ item.href }}" rel="external nofollow noopener" target="_blank">{{ item.name }}</a>
-              <span>{{ item.text }}{% if item.film %} <a href="{% include film-href.liquid film=item.film %}" target="_blank"><span lang="en">Film</span><span lang="zh">短片</span><span lang="ja">短編</span></a>{% endif %}</span>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endif %}
+      {% if page.open_source %}
+        <section>
+          <h2 class="section-title"><span lang="en">Open Source</span><span lang="zh">开源</span><span lang="ja">オープンソース</span></h2>
+          <ul class="label-rows label-rows--code">
+            {% for item in page.open_source %}
+              <li>
+                <a class="label-rows__label" href="{{ item.href }}" rel="external nofollow noopener" target="_blank">{{ item.name }}</a>
+                <span>{{ item.text }}{% if item.film %} {% include film-link.liquid slug=item.film %}{% endif %}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
 
     <section class="home-section">
       <h2 class="section-title"><span lang="en">Teaching &amp; Service</span><span lang="zh">教学与服务</span><span lang="ja">教育・学会活動</span></h2>

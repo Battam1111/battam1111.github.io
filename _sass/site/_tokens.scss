@@ -1,30 +1,44 @@
-// The post column width: registered so that a ch-based measure resolves where it is set, not where it is used.
+// The post column width: registered so that a ch-based measure resolves where it is set, not where it is used. The
+// initial value must not depend on a font size (44rem here made browsers drop the whole rule).
 @property --col {
   syntax: "<length>";
   inherits: true;
-  initial-value: 44rem;
+  initial-value: 704px;
 }
 
 @layer tokens {
   :root {
     color-scheme: light;
-    --bg: oklch(98.6% 0.002 250);
-    --surface: oklch(96.6% 0.004 250);
-    --surface-2: oklch(94.2% 0.006 250);
-    --ink: oklch(21% 0.012 255);
-    --ink-2: oklch(42% 0.012 255);
-    --ink-3: oklch(54% 0.012 255);
-    --rule: oklch(21% 0.012 255 / 0.12);
-    --rule-strong: oklch(21% 0.012 255 / 0.22);
-    --accent: oklch(32.5% 0.095 256);
-    --accent-strong: oklch(26% 0.09 256);
-    --accent-tint: oklch(95.5% 0.018 256);
-    --accent-line: oklch(32.5% 0.095 256 / 0.4);
-    --focus: oklch(55% 0.19 256);
-    --header-bg: oklch(98.6% 0.002 250 / 0.86);
+    --bg: #fdfdfb;
+    --surface: #f6f5f1;
+    --surface-2: #efede7;
+    --ink: #211e1a;
+    --ink-2: #57514a;
+    --ink-3: #6d665c;
+    --rule: rgb(33 30 26 / 0.13);
+    --rule-strong: rgb(33 30 26 / 0.24);
+    --accent: #1d5270;
+    --accent-strong: #143d55;
+    --accent-tint: #e9f1f4;
+    --accent-line: rgb(29 82 112 / 0.4);
+    --focus: #2f7ea3;
+    // The second colour, the orange of the films: the two bold words of the thesis, the warm parts of the figures.
+    --hot: #b04e27;
+    --header-bg: rgb(253 253 251 / 0.88);
     --shadow-photo: 0 1px 2px oklch(21% 0.012 255 / 0.06), 0 4px 12px -6px oklch(21% 0.012 255 / 0.12);
-    // The faint tint behind the top of every page (body background, _base.scss).
-    --wash: oklch(93.5% 0.03 256 / 0.6);
+    // The crayons of the drawings (assets/js/line.js); the same twelve as in the films.
+    --ck-line: #8f877a;
+    --ck-faint: #b9b1a4;
+    --ck-body: #2b2723;
+    --ck-eye: #fdfdfb;
+    --ck-hot: #cf6a3b;
+    --ck-agent: #5b9ab3;
+    --ck-dark: #23201c;
+    --ck-paper: #efe6d3;
+    --ck-moss: #6f8a6c;
+    --ck-leaf: #93a888;
+    --ck-shell: #4f6250;
+    --ck-sun: #dba545;
 
     --font-display: "Newsreader", "Noto Serif SC Display", "Songti SC", "STSong", "Source Han Serif SC",
       "Noto Serif CJK SC", Georgia, serif;
@@ -77,23 +91,37 @@
     --font-cjk-text: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans CJK JP";
   }
 
-  :root[data-theme="dark"] {
+  // The blackboard of the films; the screening room (.cinema) is always in it.
+  :root[data-theme="dark"],
+  .cinema {
     color-scheme: dark;
-    --bg: oklch(17.5% 0.012 260);
-    --surface: oklch(21.5% 0.014 260);
-    --surface-2: oklch(25.5% 0.016 260);
-    --ink: oklch(93% 0.006 250);
-    --ink-2: oklch(77% 0.01 250);
-    --ink-3: oklch(65% 0.012 250);
-    --rule: oklch(93% 0.006 250 / 0.13);
-    --rule-strong: oklch(93% 0.006 250 / 0.24);
-    --accent: oklch(78% 0.11 250);
-    --accent-strong: oklch(86% 0.085 250);
-    --accent-tint: oklch(30% 0.05 256);
-    --accent-line: oklch(78% 0.11 250 / 0.45);
-    --focus: oklch(78% 0.14 250);
-    --header-bg: oklch(17.5% 0.012 260 / 0.82);
+    --bg: #1f1c19;
+    --surface: #282420;
+    --surface-2: #322d28;
+    --ink: #f1eadd;
+    --ink-2: #c5bbab;
+    --ink-3: #a0968a;
+    --rule: rgb(241 234 221 / 0.14);
+    --rule-strong: rgb(241 234 221 / 0.26);
+    --accent: #9fcbdb;
+    --accent-strong: #c4e1ea;
+    --accent-tint: #2c3a40;
+    --accent-line: rgb(159 203 219 / 0.45);
+    --focus: #9fcbdb;
+    --hot: #e89a70;
+    --header-bg: rgb(31 28 25 / 0.86);
     --shadow-photo: 0 1px 2px oklch(0% 0 0 / 0.3);
-    --wash: oklch(34% 0.075 256 / 0.34);
+    --ck-line: #7a7164;
+    --ck-faint: #514a41;
+    --ck-body: #f3ecdf;
+    --ck-eye: #23201c;
+    --ck-hot: #e08a5e;
+    --ck-agent: #8fbccb;
+    --ck-dark: #23201c;
+    --ck-paper: #f3ecdf;
+    --ck-moss: #7f8f7a;
+    --ck-leaf: #a9b89f;
+    --ck-shell: #4c5a48;
+    --ck-sun: #dba545;
   }
 }
