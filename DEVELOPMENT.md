@@ -169,9 +169,10 @@ One line of crayon runs through the site: the line is the environment, and every
   person at the flag, the coin, the crayon, each a small picture. The way of the dot is worked out two seconds ahead, one
   position every 1/30 s (`shots`), and handed to the browser as an animation of `transform`, which its compositor plays
   whatever the page is busy with. The script wakes ten times a second to add to it, to learn a little and to change the
-  words, and sleeps once the dot has learned (the last 20 tries all got there). Only a ground being redrawn and a hand
-  on the crayon are drawn frame by frame (`follow`). A game takes the canvas under it, and `.env__live`, the layer with
-  the pictures, is put away for as long.
+  words, and sleeps once the dot has learned (the last 20 tries all got there). With a coin on the way it practises until
+  the dot rests: a coin that is dropped after it has learned is only ever found by practising. Only a ground being redrawn
+  and a hand on the crayon are drawn frame by frame (`follow`). A game takes the canvas under it, and `.env__live`, the
+  layer with the pictures, is put away for as long.
 - Three things that bring the work back to the main thread, each found the hard way: an animation on an element that is
   not shown, one on a shape inside an SVG, and two at once on the same property of one element. If the saving is gone,
   record a trace with `blink.animations` and read `compositeFailed`.
@@ -183,7 +184,8 @@ One line of crayon runs through the site: the line is the environment, and every
   address on this site is `<any page>#film=<slug>`; a ground the reader drew is `/#ground=<65 letters>`.
 - What readers do with it is counted once per page view as GoatCounter events: `line-draw`, `line-redraw`, `line-coin`,
   `line-share`, `film-<slug>`; the games add `play-<game>`.
-- With "reduce motion" the dot has already learned and stands at the flag, and nothing moves.
+- With "reduce motion" nothing moves: the dot learns out of sight and then stands where its last try got it, which is the
+  flag unless there is a coin on the way.
 
 ### The games on the line (`assets/js/games/`, `_sass/site/_play.scss`)
 
@@ -295,9 +297,9 @@ the crayon line and the films (section 5): GoatCounter adds every path up, event
 | Homepage section headings + Teaching & Service table | `_layouts/about.liquid` |
 | Homepage essays | the posts that have a film: the one with `home_feature: true` comes first; the others follow, the newest first. Under each title, one picture out of the essay: `line` of its film in `_data/films.yml`, a scene or a quote, never a maxim |
 | News timeline | `_news/*.md` (one file per item, inline trilingual spans): first what happened (`news__lead`), then which paper (`news__what`). Milestones only (papers, positions, awards); essays are not news |
-| Essays (at `/blog/`, called Notes until 2026-12-26) | `_posts/<date>-<slug>.md` (English), `_posts/zh/` and `_posts/ja/` (same file name); figures `_includes/figs/<slug>/<name>.<lang>.html`, their styles `_sass/site/_essay-figs.scss`, `_note-figs.scss`; its share cards `assets/og/<slug>.{zh,en}.jpg` (1200x630, made with the film by the self-media window; the build fails without them) |
+| Essays (at `/blog/`, called Notes until 2026-12-26) | `_posts/<date>-<slug>.md` (English), `_posts/zh/` and `_posts/ja/` (same file name); figures `_includes/figs/<slug>/<name>.<lang>.html`, or a single `<name>.html` that picks its words by `page.lang` when the numbers in it are the same in all three (the two charts of Crooked Environments), their styles `_sass/site/_essay-figs.scss`, `_note-figs.scss`; its share cards `assets/og/<slug>.{zh,en}.jpg` (1200x630, made with the film by the self-media window; the build fails without them) |
 | Where a Japanese title may break | `_data/ja_titles.yml`, one line per essay: Safari does not find the phrases of a Japanese title itself. A new essay needs its line; without one `tools/check_site.py` stops the build |
-| Films | `_data/films.yml`: title, character and length of each, and what its four files are; an essay in that list shows its film by itself, a paper or project links it with `film: <slug>` |
+| Films | `_data/films.yml`: title, character and length of each, and what its four files are; an essay in that list shows its film by itself, a paper or project links it with `film: <slug>`. After adding one: `python tools/posters.py` (section 16); the build stops without its small covers |
 | Publications list | `_bibliography/papers.bib` (rendered by the scholar `bib.liquid` template) |
 | Nav labels, UI strings | `_includes/header.liquid`, `footer.liquid`; the words of the line, the films and the essay pages, and who wrote an essay, in `_data/words.yml` |
 | CV text | `tools/cv/cv.html` (then rebuild the PDF) |
