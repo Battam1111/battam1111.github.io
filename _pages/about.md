@@ -61,7 +61,8 @@ platforms:
 # `finding`: the idea the paper turns on (what everyone assumed, what is true instead, what that makes possible), in
 # plain words a visitor who cannot read the title can follow; not a walk through the procedure. `note`: the evidence,
 # a result or what others made of it, each claim linked to where it can be checked. Never a sentence that leads from
-# one paper to the other. Papers under review carry no venue name.
+# one paper to the other. Papers under review carry no venue name. `try`: a game of the paper's idea on the line at the top
+# of the page (assets/js/games).
 papers:
   - title: "The Trace Is the State: Unbiased Credit Assignment for LLM Agent Teams"
     image: paper-trace-fig1.png
@@ -71,6 +72,7 @@ papers:
     venue: ICLR 2027
     arxiv: "2603.06859"
     code: https://github.com/EIT-EAST-Lab/C3
+    try: whose
     film: c3
     finding: >
       <span lang="en">In the physical world a past step is gone, so a critic guesses what another move would have brought. When everything an agent team reads is in the trace, the trace is the state: go back to any message, change it, and run on to the end. What a message was worth no longer has to be guessed.</span><span lang="zh">现实里走过的一步回不去，换个做法会怎样，只能训 critic 去猜。可一队 Agent 只要读到的都写在 trace 里，trace 就是 state，想回到哪一步都行，换句话，真跑到底。每句话值多少，不用再猜。</span><span lang="ja">現実では過ぎた一手に戻れず、別の手ならどうなったかは critic に推測させるしかありません。けれどエージェントのチームなら、読むものがすべて trace に書かれていれば、trace がそのまま state です。どの発言にも戻れて、言葉を替えて最後まで本当に走らせられます。一言ごとの価値を、もう推測しなくて済みます。</span>

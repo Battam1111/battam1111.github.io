@@ -102,6 +102,7 @@ layout: default
               <p class="paper-card__links">
                 <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">arXiv</a>
                 {% if paper.code %}<a href="{{ paper.code }}" rel="external nofollow noopener" target="_blank"><span lang="en">Code</span><span lang="zh">代码</span><span lang="ja">コード</span></a>{% endif %}
+                {% if paper.try %}{% capture try_script %}/assets/js/games/{{ paper.try }}.js{% endcapture %}<a href="#{{ paper.try }}" data-try="{{ paper.try }}" data-src="{{ '/assets/js/games/kit.js' | relative_url | bust_file_cache }} {{ try_script | relative_url | bust_file_cache }}"><span lang="en">Try It</span><span lang="zh">试一下</span><span lang="ja">試してみる</span></a>{% endif %}
               </p>
               {% if paper.film %}
                 {% assign film = site.data.films | where: 'slug', paper.film | first %}

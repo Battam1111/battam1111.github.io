@@ -1,0 +1,5 @@
+# Which essay has a game behind the character at its head: the slug of the essay, then the game (assets/js/games/<name>.js;
+# its words are under games.<name> in words.yml). The way in is the character itself: nothing on the page says so.
+# The address of the essay followed by #<name> opens it at once. The game on the line of the home page is not listed here:
+# its way in is in _includes/line.liquid.
+credit-assignment-outdated: treat
