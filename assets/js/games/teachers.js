@@ -46,9 +46,10 @@
     const fresh = () => { rows = KINDS.map((k, i) => ({ q: new Student(k, (Date.now() % 1e6) * 7 + i * 101), x: FIRST, from: FIRST, tries: [], word: null, home: 0 })); hill = []; phase = 'ask'; bet = over = -1; rounds = 0; at = clock; };
 
     // ---------- The bet, the race, and what came of it ----------
-    function choose(i) { if (phase !== 'ask' || i < 0) return; bet = i; phase = 'race'; next = clock + .3; beat = .45; acts([]); say(''); for (let k = 0; k < 3; k++) light(k, k === i); redraw(); s.play(); }
+    const start = () => { say(fill(T.start), T.ask + (/^en/.test(lang) ? ' ' : '') + (keys ? T.how_keys : T.how_pads)); side(''); acts([]); hands(true); };
+    function choose(i) { if (phase !== 'ask' || i < 0) return; bet = i; phase = 'race'; next = clock + .3; beat = .45; acts([]); say(T.race); for (let k = 0; k < 3; k++) light(k, k === i); redraw(); s.play(); }
     function round() { rounds++; beat = rounds < 5 ? .42 : .17; for (const r of rows) { if (r.home) continue; r.from = r.x; r.tries.push({ at: clock, list: r.q.round() }); if (r.tries.length > 4) r.tries.shift(); r.word = r.tries[r.tries.length - 1].list[0][1]; r.x = r.q.x; r.at = clock; if (r.q.home) r.home = clock; } side(fill(T.count, { n: fmt(rounds * BATCH) })); }
-    function result() { phase = 'told'; told = clock; const o = { p: Math.round(SHARES[1] * 100) }, i = rows[1].home ? bet : 3; say(fill(T.did[i], o), i < 3 ? fill(T.why[i], o) : ''); acts([['all', T.all], ['send', T.send], ['again', T.again]]); show(cv); tell('play-teachers-told'); }
+    function result() { phase = 'told'; told = clock; const o = { p: Math.round(SHARES[1] * 100) }, i = rows[1].home ? bet : 3; hands(false); say(fill(T.did[i], o), i < 3 ? fill(T.why[i], o) : ''); acts([['all', fill(T.all, { a: pct(LOW) })], ['send', T.send], ['again', T.again]]); show(cv); tell('play-teachers-told'); }
     // Every kind of teacher, from the one who says "good" to everything to the one who is never wrong, a class each.
     function all() { phase = 'hill'; at = clock; spent = 0; hill = []; acts([['again', T.again]]); say(''); side(T.axes); s.play(); tell('play-teachers-all'); }
     function lesson(i) { const from = performance.now(), k = soft(lerp(LOW, 1, i / (TRIED - 1))); let sum = 0; for (let j = 0; j < CLASS; j++) { const q = new Student(k, 1 + i * 997 + j * 31); for (let r = 0; r < LESSON; r++) q.round(); sum += q.x; } hill.push({ v: sum / CLASS / FAR, at: clock }); spent += performance.now() - from; }
@@ -83,15 +84,15 @@
     }
 
     // ---------- Words and hands ----------
-    const DO = { close: () => close(), all, again() { fresh(); for (let k = 0; k < 3; k++) light(k, false); say(T.start, T.ask + ' ' + (keys ? T.how_keys : T.how_pads)); side(''); acts([]); redraw(); s.play(); }, async send(b) { const u = new URL(document.querySelector('.site-title').href); u.hash = 'teachers'; if (await send(b, u.href, { ...T, brag: fill(T.brag, { a: pct(SHARES[0]), b: pct(SHARES[1]), c: pct(SHARES[2]) }) })) tell('play-teachers-send'); } };
-    const { say, acts, side, text, show, light, ink: redraw, remove } = panel(bar, { lang, close: T.close, DO, pads: SHARES.map((a, i) => ({ label: fill(T.pick, { p: pct(a) }), down: () => choose(i), draw: (p, S, lit) => write(p, pct(a), S.W / 2, S.H / 2 + 10, 20, lit ? p.C.hot : p.C.line) })) });
+    const DO = { close: () => close(), all, again() { fresh(); for (let k = 0; k < 3; k++) light(k, false); start(); redraw(); s.play(); }, async send(b) { const u = new URL(document.querySelector('.site-title').href); u.hash = 'teachers'; if (await send(b, u.href, { ...T, brag: fill(T.brag, { a: pct(SHARES[0]), b: pct(SHARES[1]), c: pct(SHARES[2]) }) })) tell('play-teachers-send'); } };
+    const { say, acts, side, text, show, hands, light, ink: redraw, remove } = panel(bar, { lang, close: T.close, DO, pads: SHARES.map((a, i) => ({ label: fill(T.pick, { p: pct(a) }), down: () => choose(i), draw: (p, S, lit) => write(p, pct(a), S.W / 2, S.H / 2 + 10, 20, lit ? p.C.hot : p.C.line) })) });
     const which = e => { const y = e.clientY - cv.getBoundingClientRect().top, z = sizes(s), i = Math.round((y + (z.sm ? 18 : 24) - z.Y(0)) / z.gap); return i >= 0 && i < 3 ? i : -1; };
     const press = e => choose(which(e)), hover = e => { const i = phase === 'ask' && e.pointerType === 'mouse' ? which(e) : -1; cv.style.cursor = i >= 0 ? 'pointer' : ''; if (i !== over) { over = i; s.play(); } }, out = () => { over = -1; };
     const key = e => { if (e.key === 'Escape') { close(); return; } if (/^[1-3]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) choose(+e.key - 1); }; addEventListener('keydown', key); cv.addEventListener('click', press); cv.addEventListener('pointermove', hover); cv.addEventListener('pointerleave', out);
     function close(shut) { if (gone) return; gone = true; removeEventListener('keydown', key); cv.removeEventListener('click', press); cv.removeEventListener('pointermove', hover); cv.removeEventListener('pointerleave', out); cv.style.cursor = ''; remove(); root.classList.remove('is-played'); leave(shut); }
 
     // ---------- On it goes ----------
-    root.classList.add('is-played'); fresh(); say(T.start, T.ask + ' ' + (keys ? T.how_keys : T.how_pads)); acts([]); if (document.activeElement !== document.body) text.focus({ preventScroll: true }); show(cv);
+    root.classList.add('is-played'); fresh(); start(); if (document.activeElement !== document.body) text.focus({ preventScroll: true }); show(cv);
     s.draw = draw; s.gap = 8; s.keen = true; s.prev = undefined; s.play(); return { close, choose, all, peek: () => ({ phase, bet, rounds, home: rows.map(r => !!r.home), x: rows.map(r => r.x), shares: SHARES, hill: hill.map(q => q.v), spent }) };
   }
   window.LineGames = Object.assign(window.LineGames || {}, { teachers });

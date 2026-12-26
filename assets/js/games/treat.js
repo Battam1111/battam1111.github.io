@@ -9,6 +9,10 @@
   // How fast it learns; how much of that holds everywhere and not only here; how much an earlier act still gets; up to where
   // in an act a treat still belongs to the act before; and how fast a thing it does for nothing loses its charm.
   const RATE = { ALPHA: 2.6, SHARE: .4, TRACE: .25, LATE: .32, DULL: .03 };
+  // How long one thing takes, in seconds; how long a treat flies, thrown from near by and from far off (three things later);
+  // and the second lesson ends after so many seconds in any case. All three lessons go at the same pace. It is a slow one:
+  // whoever presses half a second late should still be able to teach the first (games_treat_test.js in the workspace).
+  const TIME = { ACT: .75, NEAR: .16, FAR: 2.3, PATIENCE: 24 };
   const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', MAX = 6;
   const rng = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   class Pupil {
@@ -32,8 +36,8 @@
     pack() { return [...this.b, ...this.h].map(v => ABC[Math.round((Math.min(MAX, Math.max(-MAX, v)) + MAX) / (2 * MAX) * 63)]).join(''); }
     unpack(s) { if (!/^[\w-]{80}$/.test(s)) return false; const v = [...s].map(c => ABC.indexOf(c) / 63 * 2 * MAX - MAX); this.b.set(v.slice(0, A)); this.h.set(v.slice(A)); return true; }
   }
-  root.TreatPupil = Pupil; root.TREAT = { ACTS, ZONES, RATE };
-  if (typeof module !== 'undefined') module.exports = { Pupil, ACTS, RATE };
+  root.TreatPupil = Pupil; root.TREAT = { ACTS, ZONES, RATE, TIME };
+  if (typeof module !== 'undefined') module.exports = { Pupil, ACTS, RATE, TIME };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 // The game, at the head of an essay, in three lessons that differ in one thing each. The treat is there at once: it learns to
@@ -44,9 +48,8 @@
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.GameKit) return;
-  const { clamp, lerp, seg, io, hash, still, tell } = window.LineKit, { arrow, fill, panel, send, stage } = window.GameKit, { TreatPupil: Pupil, TREAT: { ACTS, RATE } } = window;
-  const ACT = .55, HOP = 3, NEAR = .16, FAR = 1.7; // how long one thing takes, in seconds; the one to teach; how long a treat flies
-  const LAST = 10, SURE = 8, PATIENCE = 24;        // it has learned a thing when 8 of the last 10 were that; the second lesson ends after so many seconds in any case
+  const { clamp, lerp, seg, io, hash, still, tell } = window.LineKit, { arrow, fill, panel, send, stage } = window.GameKit, { TreatPupil: Pupil, TREAT: { ACTS, RATE, TIME: { ACT, NEAR, FAR, PATIENCE } } } = window;
+  const HOP = 3, LAST = 10, SURE = 8; // the one to teach; it has learned a thing when 8 of the last 10 were that
 
   // How it does each thing; u is how far it has got.
   const pose = (a, u) => {
@@ -68,7 +71,7 @@
   const candy = (p, x, y, a) => p.turn(x, y, a, () => { p.dot(0, 0, 5.4, p.C.hot, p.B); for (const s of [-1, 1]) p.fill([[s * 4, 0], [s * 11, -4.6], [s * 11, 4.6]], p.C.hot, p.B); });
 
   function treat({ head, T, lang, link, leave }) {
-    const keys = !matchMedia('(pointer: coarse)').matches; let lap = link ? 0 : 1, clock = 0, given = 0, first = 0, arm = -9, gulp = -9, pupil = null, due = 0, far = 0, walk = -9, done = 0, gone = false, hinted = false, seed = Date.now() % 1e6;
+    const keys = !matchMedia('(pointer: coarse)').matches; let lap = link ? 0 : 1, clock = 0, given = 0, first = 0, arm = -9, gulp = -9, pupil = null, due = 0, far = 0, walk = -9, done = 0, gone = false, hinted = false, sendable = false, seed = Date.now() % 1e6;
     const out = [], air = [], log = [], recent = []; // out: the ones who have had their lesson; air: treats on their way; log: what the pupil has done, newest last
     const place = stage(head, draw, live), { s, cv, bar } = place;
 
@@ -76,16 +79,17 @@
     const next = q => { q.x0 = q.P.x; if (q !== pupil || !lap) q.P.past.length = 0; q.act = q.P.next(); q.x1 = q.P.x; q.at = clock; q.i++; if (q !== pupil) return; log.push({ i: q.i, a: q.act }); if (log.length > 16) log.shift(); recent.push(q.act); if (recent.length > LAST) recent.shift(); if (lap) judge(); };
     const enter = code => { pupil = { P: new Pupil(seed += 77), i: 0, at: clock, act: 0, x0: .5, x1: .5, born: clock }; if (code) pupil.P.unpack(code); log.length = recent.length = air.length = 0; given = first = 0; hinted = false; aside(''); };
     const most = () => { const n = ACTS.map((_, a) => recent.filter(b => b === a).length), k = n.indexOf(Math.max(...n)); return [k, n[k]]; };
+    // Beside it, in the first lesson, how far it has got; in the other two, what the ring and the blue disc under the line mean.
     function judge() {
-      if (typeof lap !== 'number') { if (given >= 5) acts([['send', T.send], ['again', T.again]]); return; }
-      if (given) aside(fill(T.count, { k: recent.filter(a => a === HOP).length, n: recent.length })); const [, n] = most(), sure = recent.length === LAST && n >= SURE && given > 3, wait = first && clock - first;
+      if (typeof lap !== 'number') { if (given >= 5 && !sendable) { sendable = true; acts([['send', T.send], ['again', T.again]]); } return; }
+      if (given) aside(lap === 1 ? fill(T.count, { k: recent.filter(a => a === HOP).length, n: recent.length }) : T.marks); const [, n] = most(), sure = recent.length === LAST && n >= SURE && given > 3, wait = first && clock - first;
       if (sure || lap === 2 && wait > PATIENCE) finish(); else if (lap !== 2 && wait > PATIENCE && !hinted) { hinted = true; say(T.slow); }
     }
     function finish() {
       const h = pupil.P.habits(), k = h.indexOf(Math.max(...h)), got = h[k] > .5 ? k : -1, o = { n: given, act: T.acts[ACTS[k]] }; pupil.got = got; pupil.from = pupil.x1; pupil.off = clock; out.push(pupil); pupil = null; air.length = 0; aside('');
       if (lap === 1) { say(fill(got === HOP ? T.r1 : T.r1_other, o), T.r2_go); far = 1; walk = clock + .5; lap = 2; due = clock + 1.6; tell('play-treat-far'); }
       else if (lap === 2) { say(fill(got === HOP ? T.r2_hop : got < 0 ? T.r2_none : T.r2, o), T.r3_go); lap = 3; due = clock + 1.6; }
-      else { say(fill(T.r3, o), T.end); done = clock; acts([['free', T.free], ['again', T.again]]); names.hidden = false; head.querySelector('.stand__who')?.act?.(); tell('play-treat-done'); } // the character beside the title is "to divide": it does
+      else { say(fill(T.r3, o), T.end); done = clock; hands(false); acts([['free', T.free], ['again', T.again]]); names.hidden = false; head.querySelector('.stand__who')?.act?.(); tell('play-treat-done'); } // the character beside the title is "to divide": it does
     }
 
     // ---------- A treat ----------
@@ -97,15 +101,16 @@
       const into = (clock - pupil.at) / ACT, now = log[log.length - 1]; given++; gulp = clock; c.done = clock; if (c.tied) { pupil.P.credit(pupil.i - c.m.i); c.m.paid = clock; } else { pupil.P.treat(into); (into < RATE.LATE / 2 && log[log.length - 2] || now).paid = clock; }
     }
     function live(dt) {
-      clock += dt; if (!pupil && due && clock > due && !done) { due = 0; enter(); } if (pupil && clock - pupil.born > .45 && clock - pupil.at >= ACT) next(pupil); for (const q of out) if (clock - q.off > .7 && clock - q.at >= ACT) next(q);
+      clock += dt; if (!pupil && due && clock > due && !done) { due = 0; enter(); } if (pupil && clock - pupil.born > .45 && (!pupil.i || clock - pupil.at >= ACT)) next(pupil); // the first thing as soon as it has landed for (const q of out) if (clock - q.off > .7 && clock - q.at >= ACT) next(q);
       if (pupil) for (const c of air) if (!c.done && clock >= c.at + c.fly) land(c); while (air.length && air[0].done && clock - air[0].done > .7) air.shift();
     }
 
     // ---------- What it looks like ----------
     function draw(p, G, t) {
       const C = p.C, sm = G.small, R = sm ? 13 : 17, y = G.y, zone = u => G.X(sm ? .28 + .34 * u : .27 + .38 * u), slot = k => G.X((sm ? [.75, .87, .985] : [.79, .895, 1])[k] ?? 1.1), stand = k => G.X([1, 3, 5][k] / 6), calm = still.matches;
-      // The one with the treats. Standing further back, it takes a treat longer to fly.
-      const near = G.X(sm ? .07 : .09), back = sm ? 9 : Math.max(34, G.x0 - 230), k = io(seg(clock, walk, walk + 1.1)), X = far ? lerp(near, back, k) : lerp(near, near, k), h = sm ? 54 : 66, up = clock - arm < .3, going = far && k > 0 && k < 1;
+      // The one with the treats. Standing further back, it takes a treat longer to fly. A phone has no room to go far: there it
+      // gets smaller on the way.
+      const near = G.X(sm ? .07 : .09), back = sm ? 23 : Math.max(34, G.x0 - 230), k = far ? io(seg(clock, walk, walk + 1.1)) : 0, X = lerp(near, back, k), h = sm ? lerp(54, 38, k) : 66, up = clock - arm < .3, going = k > 0 && k < 1;
       p.ren({ x: X, y, h, dir: going ? -1 : 1, walk: going ? clock * 2.2 : undefined, arms: up ? .8 : 0, up: .8, look: going ? [1, 0] : [1, pupil ? -.1 : .1], blink: (t % 3.7) < .1, seed: 4 }); if (!going) for (let i = 0; i < 3; i++) p.dot(X - h * .52 - 3 + i * 6, y - 4 - (i === 1 ? 6 : 0), 3.6, C.hot, p.B);
       // Those who have had their lesson, each doing what it learned.
       // At the end the three of them come forward and stand side by side.
@@ -130,15 +135,15 @@
     // ---------- Words and hands ----------
     const guess = a => { const h = pupil.P.habits(), m = Math.max(...h); if (h[a] > .75 * m) { say(fill(T.right, { act: T.acts[ACTS[h.indexOf(m)]] })); acts([['teach', T.yours]]); } else say(T.wrong); };
     const names = Object.assign(document.createElement('p'), { className: 'stand__names', hidden: true, innerHTML: [T.at_once, T.late, T.tied].map(n => `<span>${n}</span>`).join('') }); bar.append(names); // under the three of them
-    const fresh = l => { out.length = air.length = 0; pupil = null; far = 0; walk = -9; done = 0; names.hidden = true; lap = l; due = clock + .3; acts([]); s.play(); };
+    const fresh = l => { out.length = air.length = 0; pupil = null; far = 0; walk = -9; done = 0; sendable = false; names.hidden = true; lap = l; due = clock + .3; hands(true); acts([]); s.play(); };
     const DO = { close: () => close(), again() { fresh(1); say(keys ? T.keys : T.pads); }, teach() { fresh(1); say(keys ? T.keys : T.pads); }, free() { fresh('free'); say(T.free_how); }, async send(b) { if (await send(b, location.href.split('#')[0] + '#treat=' + pupil.P.pack(), T)) tell('play-treat-send'); }, ...Object.fromEntries(ACTS.map((a, i) => ['g' + i, () => guess(i)])) };
-    const { say, acts, side: aside, text, show, light, remove } = panel(bar, { lang, close: T.close, DO, pads: [{ label: T.give, down: () => { give(); light(0, true); }, up: () => light(0, false), draw: (p, S, lit) => candy(p, S.W / 2, S.H / 2, lit ? .5 : 0) }] });
+    const { say, acts, side: aside, text, show, hands, light, remove } = panel(bar, { lang, close: T.close, DO, pads: [{ label: T.give, down: () => { give(); light(0, true); }, up: () => light(0, false), draw: (p, S, lit) => candy(p, S.W / 2, S.H / 2, lit ? .5 : 0) }] });
     const key = e => { if (e.key === 'Escape') { close(); return; } if (e.key !== ' ' || e.target.closest?.('button, a, input, textarea, select, summary')) return; e.preventDefault(); if (!e.repeat) give(); }; addEventListener('keydown', key);
     cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) give(); }); cv.addEventListener('click', e => { if (e.pointerType !== 'mouse') give(); }); // a finger may be on its way down the page: it counts once it has been lifted
     function close(shut) { if (gone) return; gone = true; removeEventListener('keydown', key); remove(); place.close(); leave(shut); }
 
     // ---------- On it goes ----------
-    if (link) { enter(link); say(T.guess); acts(ACTS.map((a, i) => ['g' + i, T.acts[a]])); tell('play-treat-given'); } else { due = .5; say(keys ? T.keys : T.pads); acts([]); } if (document.activeElement !== document.body) text.focus({ preventScroll: true }); setTimeout(() => { if (!gone) show(cv); }, 480);
+    if (link) { enter(link); hands(false); say(T.guess); acts(ACTS.map((a, i) => ['g' + i, T.acts[a]])); tell('play-treat-given'); } else { due = .5; say(keys ? T.keys : T.pads); acts([]); } if (document.activeElement !== document.body) text.focus({ preventScroll: true }); setTimeout(() => { if (!gone) show(cv); }, 480);
     return { close, peek: () => ({ lap, given, act: pupil && ACTS[pupil.act], into: pupil ? (clock - pupil.at) / ACT : 0, i: pupil?.i, air: air.length, out: out.map(q => q.got < 0 ? 'none' : ACTS[q.got]), done, recent: recent.map(a => ACTS[a]) }), give };
   }
   window.LineGames = Object.assign(window.LineGames || {}, { treat });

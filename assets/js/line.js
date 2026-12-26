@@ -291,7 +291,8 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     const m = G.small ? 24 : Math.round(G.cw / 23.6), L = G.low ? 9 : 12, D = G.low ? 10 : 13; for (let i = 0; i < m; i++) { const x = (i + .5) / m * 9.7 + .1, a = o.lean(x) * .85, X = G.X(x), Y = G.Y(g(x)) + D; p.bar([X - Math.sin(a) * L * .5, Y + (1 - Math.cos(a)) * L], [X + Math.sin(a) * L * .5, Y + L], 2.4, C.faint, { seed: i }); }
     for (const [x0, d, y] of [[G.X(LINE.LEN) + 24, 34, g(LINE.LEN)], [G.X(0) - 24, -34, g(0)]]) for (let x = x0; x > 0 && x < S.W; x += d) p.bar([x + 4, G.Y(y) + D], [x - 4, G.Y(y) + D + 9], 2.4, C.faint, { seed: x });
     const fx = G.X(LINE.FLAG), fy = G.Y(g(LINE.FLAG)), fh = G.small ? 40 : G.low ? 48 : 58, z = fh / 58, wv = Math.sin(t * 5) * 2; p.bar([fx, fy], [fx, fy - fh], 3.6, C.body, { seed: 4 }); p.fill([[fx + 1, fy - fh], [fx - 25 * z, fy - fh + 9 * z + wv], [fx + 1, fy - fh + 19 * z]], C.hot);
-    const hx = G.small ? 9.95 : 9.62; p.ren({ x: G.X(hx), y: G.Y(g(hx)), hop: o.hop || 0, h: G.small ? 44 : 62 * z, dir: -1, arms: o.glad ? .8 : 0, up: .95, look: [-1, o.glad ? .2 : .6], blink: (t % 3.4) < .1 && S.live, sq: o.sq || 1 });
+    // On a phone there is just room for whoever waits between the flag and the edge.
+    const hx = G.small ? 9.86 : 9.62; p.ren({ x: G.X(hx), y: G.Y(g(hx)), hop: o.hop || 0, h: G.small ? 36 : 62 * z, dir: -1, arms: o.glad ? .8 : 0, up: .95, look: [-1, o.glad ? .2 : .6], blink: (t % 3.4) < .1 && S.live, sq: o.sq || 1 });
     if (w.coin != null) { const u = o.bounce < .45 ? Math.sin(o.bounce / .45 * Math.PI) : 0, cx = G.X(w.coin), cy = G.Y(g(w.coin)) - G.R - 20 - u * 16; p.dot(cx, cy, 12, C.sun); p.fill([[cx - 4, cy - 4], [cx + 4, cy - 4], [cx + 4, cy + 4], [cx - 4, cy + 4]], C.dark, p.B); }
   }
   // The breath of somebody who pushes.

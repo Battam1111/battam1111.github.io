@@ -21,7 +21,7 @@
     const g = new World(5), it = new World(6), shown = new World(4), from = Float32Array.from(w.y); let put = 'mine', coin, target = null, news;
     if (link && g.unpack(link.slice(0, 65))) { const n = i => ABC.indexOf(link[i]); put = 'friends'; coin = clamp((n(65) * 64 + n(66)) / 4095 * LEN, .4, LEN - 1.2); const k = (n(67) * 64 + n(68)) * 64 + n(69); target = k ? k - 131072 : null; news = beginner(g.y); }
     else { g.y.set(w.y); fillIn(g); news = beginner(g.y); if (!news.there) { g.valley(0); fillIn(g); news = beginner(g.y); } if (w.coin != null) put = 'yours'; coin = w.coin ?? g.spot(); }
-    let best = null; const teach = () => { it.y.set(g.y); it.slope(); it.forget(); it.place(coin); best = null; }, learn = ms => { const till = performance.now() + ms; while (it.steps < PRACTICE && performance.now() < till) it.practise(200); if (it.steps >= PRACTICE && !best) { const r = it.spawn(); let n = 0; while (!r.done && r.n < CAP) { it.feats(r.x, r.v, r.f); n += it.move(r, it.best(r.f)); } best = { points: n, there: r.done }; side(); } };
+    let best = null; const teach = () => { it.y.set(g.y); it.slope(); it.forget(); it.place(coin); best = null; }, learn = ms => { const till = performance.now() + ms; while (it.steps < PRACTICE && performance.now() < till) it.practise(200); if (it.steps >= PRACTICE && !best) { const r = it.spawn(); let n = 0; while (!r.done && r.n < CAP) { it.feats(r.x, r.v, r.f); n += it.move(r, it.best(r.f)); } best = { points: n, there: r.done, got: r.got }; side(); } }; // got: how often it touched the coin
 
     // ---------- What is going on ----------
     let st = g.spawn(), lap = link ? 1 : 0, mode = 'wait', clock = 0, since = 0, acc = 0, was = START, score = 0, tries = 0, plays = 0, spent = 0, top = null, end = '', bounce = 9, tilt = 0, face = 1, runs = 0, ist = null, over = false, wink = 0, gone = false;
@@ -42,7 +42,7 @@
     // ---------- Hands and words ----------
     const begin = () => { if (mode === 'wait' && push()) { mode = 'run'; since = acc = 0; last.length = 0; } }; // at once, not at the next frame: a short tap on a slow phone would fall between two
     const hands = sides(cv, { middle: () => { const G = geo(s); return G.x0 + G.cw / 2; }, change: () => { begin(); s.play(); ink(); }, free: (d, e) => { if (mode === 'set') lay(e ? spot(e) : clamp(coin + d * .1, .4, LEN - 1.2)); return mode === 'set' || mode === 'tell'; } }), push = hands.push;
-    const pad = d => ({ label: d < 0 ? T.left : T.right, down: id => hands.hold(id, d), up: hands.drop, draw: (p, S, lit) => arrow(p, S.W / 2, S.H / 2, d, 15, 5.4, lit ? p.C.hot : p.C.line) }), { say, acts, light, text, show, side: aside, remove } = panel(bar, { lang, close: T.close, DO, pads: [pad(-1), pad(1)] });
+    const pad = d => ({ label: d < 0 ? T.left : T.right, down: id => hands.hold(id, d), up: hands.drop, draw: (p, S, lit) => arrow(p, S.W / 2, S.H / 2, d, 15, 5.4, lit ? p.C.hot : p.C.line) }), { say, acts, light, text, show, side: aside, hands: pads, remove } = panel(bar, { lang, close: T.close, DO, pads: [pad(-1), pad(1)] });
     const side = (html = lap && mode !== 'set' && best ? fill(T.its, { b: fmt(best.points) }) : '') => aside(html), ink = () => { for (const d of [-1, 1]) light(d < 0 ? 0 : 1, (push() || wink) === d); };
     const key = e => { if (e.key === 'Escape') close(); }; addEventListener('keydown', key);
     function close(shut) { if (gone) return; gone = true; hands.remove(); removeEventListener('keydown', key); remove(); root.classList.remove('is-played'); leave(shut); }
@@ -56,11 +56,12 @@
       if (!lap) { tries++; if (st.done) say(fill(T.first, { n: tries, m: news.n, s: news.s }), T.go); else say(tries > 1 ? T.hint : T.miss); return; }
       plays++; top = Math.max(top ?? -1e9, score); end = !st.done ? 'late' : last.filter(k => k < 0).length > 8 ? 'backward' : 'there';
     }
-    const ready = () => { st = g.spawn(); was = START; score = 0; jump(me, START); if (dot.x !== SIDE || dot.at != null) { if (ist) dot.x = ist.x; jump(dot, SIDE); } ist = null; mode = 'back'; since = 0; };
-    // Whatever happened, the dot learned with the same coin on the same ground, and here it comes to show what.
+    const ready = () => { pads(true); st = g.spawn(); was = START; score = 0; jump(me, START); if (dot.x !== SIDE || dot.at != null) { if (ist) dot.x = ist.x; jump(dot, SIDE); } ist = null; mode = 'back'; since = 0; };
+    // Whatever happened, the dot learned with the same coin on the same ground, and here it comes to show what. When neither
+    // got to the flag, what counts is how often each touched the coin: a full try costs both the same.
     function reveal() {
-      learn(1e4); const o = { a: fmt(score), b: fmt(best.points) }, [ending, who] = best.there ? [end === 'late' ? 'only_it' : 'both_there'] : end === 'late' ? [score > best.points ? 'beaten' : 'neither', 'both'] : end === 'backward' ? ['backward', 'you'] : ['only_you', 'it'];
-      mode = 'tell'; since = runs = 0; if (end === 'late') jump(me, SIDE); jump(dot, START); ist = null; const essay = who && root.querySelector('[data-when=bent] a');
+      learn(1e4); const o = { a: fmt(score), b: fmt(best.points), c: st.got, d: best.got }, [ending, who] = best.there ? [end === 'late' ? 'only_it' : 'both_there'] : end === 'late' ? [!st.got ? 'dry' : st.got > best.got ? 'beaten' : 'neither', 'both'] : end === 'backward' ? ['backward', 'you'] : ['only_you', 'it'];
+      mode = 'tell'; since = runs = 0; pads(false); if (end === 'late') jump(me, SIDE); jump(dot, START); ist = null; const essay = who && root.querySelector('[data-when=bent] a');
       if (put !== 'friends' && (plays >= PLAYS || spent > SPENT)) { over = true; acts([]); side(''); say(T.ask); setTimeout(() => { if (!gone) say(T.away); }, 2600); setTimeout(() => close(true), 7000); return; }
       say(fill(T.end[ending], o), who && T.put[who + '_' + put]); acts([['set', T.yours], ['again', T.again]]); side(essay ? T.wrote.replace('LINK', essay.outerHTML) : ''); show(cv);
     }
@@ -91,7 +92,7 @@
       rider(p, { x: G.X(a.x) - Math.sin(an) * R, y: Y(a) - Math.cos(an) * R - (mode === 'cheer' && !calm ? Math.abs(Math.sin(since * 9 + .6)) * 12 : 0), R, tilt, face, go: S.live ? go : 0, look: mode === 'run' ? [h || clamp(st.v, -1, 1), -.15] : glad ? [.7, -.2] : [0, -.1], glad, sad: mode === 'miss', t });
       // The points, and how much of the ten seconds is left.
       const mid = G.X(4.8), H = G.small ? 30 : 36; while (pops.length && clock - pops[0] > .8) pops.shift(); for (const at of pops) { const v = (clock - at) / .8; write(p, '+150', G.X(g.coin), G.Y(shown.at(shown.y, g.coin)) - G.R - 40 - (calm ? 0 : 26 * v), 15 * (1 - seg(v, .75, 1)), C.sun); }
-      if (mode !== 'set' && (lap || tries || mode !== 'wait')) { write(p, fmt(score), mid, 20 + H, H * (1 + .2 * Math.exp(-bounce * 9)), C.hot); const left = mode === 'run' ? 1 - st.n / CAP : 0; if (left > .02) p.bar([mid - 46, H + 32], [mid - 46 + 92 * left, H + 32], 3, C.line, { on: p.B, seed: 2 }); }
+      if (mode !== 'set' && (lap || tries || mode !== 'wait')) { const y = (G.small ? 32 : 20) + H; write(p, fmt(score), mid, y, H * (1 + .2 * Math.exp(-bounce * 9)), C.hot); const left = mode === 'run' ? 1 - st.n / CAP : 0; if (left > .02) { p.bar([mid - 46, y + 12], [mid - 46 + 92 * left, y + 12], 3, C.line, { on: p.B, seed: 2 }); write(p, String(Math.ceil(left * CAP / HZ)), mid + 62, y + 18, 12, C.line, p.B); } }
       // The keys. Until the reader has moved, the right one blinks; it cannot be done that way, so after that the left one does.
       const cue = mode === 'wait' && !lap && clock % 1.3 < .65 ? tries === 0 ? 1 : -1 : 0; if (cue !== wink) { wink = cue; ink(); }
       if (keys && mode !== 'tell' && mode !== 'set') for (const k of [-1, 1]) { const x = mid + k * 18, y = S.H - 14, c = (h || cue) === k ? C.hot : C.line; box(p, x - 14, y - 11, x + 14, y + 11, 2.2, c); arrow(p, x, y, k, 6.5, 2.4, c); }
