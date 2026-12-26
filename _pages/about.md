@@ -58,7 +58,8 @@ platforms:
   - label: '<span lang="en">WeChat: BattamLab</span><span lang="zh">公众号：BattamLab</span><span lang="ja">WeChat：BattamLab</span>'
 
 # First-author papers only (essays have their own block). The figure is the paper's own Figure 1, never a redrawn one.
-# `finding`: what the paper found, in plain words a visitor who cannot read the title can follow. `note`: the evidence,
+# `finding`: the idea the paper turns on (what everyone assumed, what is true instead, what that makes possible), in
+# plain words a visitor who cannot read the title can follow; not a walk through the procedure. `note`: the evidence,
 # a result or what others made of it, each claim linked to where it can be checked. Never a sentence that leads from
 # one paper to the other. Papers under review carry no venue name.
 papers:
@@ -72,9 +73,9 @@ papers:
     code: https://github.com/EIT-EAST-Lab/C3
     film: c3
     finding: >
-      <span lang="en">To find out what one message in an agent team was worth, go back to it, say it another way, rerun to the end, and see if the score changes. The credit comes from running it, not from a critic's guess.</span><span lang="zh">想知道一队 Agent 里哪句话值多少，就回到那一句，换个说法，重跑到底，看得分变没变。功劳是跑出来的，不用训 critic 去猜。</span><span lang="ja">エージェントのチームで、ある一言にどれだけの価値があったのか。その一言まで戻り、言い方を変えて最後まで走らせ直し、得点が変わるかを見ます。貢献は走らせて確かめるもので、critic の推測には頼りません。</span>
+      <span lang="en">In the physical world a past step is gone, so a critic guesses what another move would have brought. When everything an agent team reads is in the trace, the trace is the state: go back to any message, change it, and run on to the end. What a message was worth no longer has to be guessed.</span><span lang="zh">现实里走过的一步回不去，换个做法会怎样，只能训 critic 去猜。可一队 Agent 只要读到的都写在 trace 里，trace 就是 state，想回到哪一步都行，换句话，真跑到底。每句话值多少，不用再猜。</span><span lang="ja">現実では過ぎた一手に戻れず、別の手ならどうなったかは critic に推測させるしかありません。けれどエージェントのチームなら、読むものがすべて trace に書かれていれば、trace がそのまま state です。どの発言にも戻れて、言葉を替えて最後まで本当に走らせられます。一言ごとの価値を、もう推測しなくて済みます。</span>
     note: >
-      <span lang="en">Used to train a two-agent team, it takes MATH500 to 82.8%. The stronger baseline, MAGRPO, reaches 74.5%.</span><span lang="zh">拿它来训练，双 Agent 团队在 MATH500 上做到 82.8%，两个 baseline 里更强的 MAGRPO 是 74.5%。</span><span lang="ja">これで訓練した二体のチームは MATH500 で 82.8%。比較した中で強いほうのベースライン MAGRPO は 74.5% です。</span>
+      <span lang="en">Trained on credit found this way, a two-agent team reaches 82.8% on MATH500. The stronger baseline, MAGRPO, reaches 74.5%.</span><span lang="zh">用这样跑出来的功劳去训练，双 Agent 团队在 MATH500 上做到 82.8%，两个 baseline 里更强的 MAGRPO 是 74.5%。</span><span lang="ja">こうして求めた貢献度で訓練した二体のチームは MATH500 で 82.8%。比較した中で強いほうのベースライン MAGRPO は 74.5% です。</span>
   - title: "The Accuracy Paradox in RLHF: When Better Reward Models Don't Yield Better Language Models"
     image: paper-paradox-fig1.png
     width: 1600
