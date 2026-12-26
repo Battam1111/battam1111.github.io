@@ -46,7 +46,7 @@ en:
   essays: Essays
   all_essays: All Essays
   name: Yanjun Chen
-  about: PhD candidate at The Hong Kong Polytechnic University, research intern at Microsoft Research Asia, Singapore. I work on RL environments, so that agents come out of them with real skills.
+  about: PhD candidate at The Hong Kong Polytechnic University, research intern at Microsoft Research Asia, Singapore. I work on RL environments for long-horizon agents.
   home: Home
   games:
     treat:
@@ -281,7 +281,7 @@ zh:
   essays: 文章
   all_essays: 全部文章
   name: 陈彦筠
-  about: 香港理工大学博士生，微软亚洲研究院（新加坡）研究实习生。研究 RL 环境，想让 Agent 在里面学到真本事。
+  about: 香港理工大学博士生，微软亚洲研究院（新加坡）研究实习生。研究长程 Agent 的 RL 环境。
   home: 首页
   games:
     treat:
@@ -516,7 +516,7 @@ ja:
   essays: エッセイ
   all_essays: すべてのエッセイ
   name: Yanjun Chen
-  about: 香港理工大学の博士候補者、Microsoft Research Asia（シンガポール）のリサーチインターン。RL 環境を研究しています。
+  about: 香港理工大学の博士候補者、Microsoft Research Asia（シンガポール）のリサーチインターン。長期タスクに取り組むエージェントのための RL 環境を研究しています。
   home: プロフィール
   games:
     treat:

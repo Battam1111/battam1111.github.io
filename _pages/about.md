@@ -24,25 +24,26 @@ share_zh: 这一页上有个 Agent 正在学着翻坡找旗子，它的环境归
 share_ja: このページでは、エージェントが坂を越えて旗へ行くことを学んでいます。環境はあなた次第。コインを一枚落としてみてください。
 search_title_zh: 陈彦筠 Yanjun Chen | 强化学习环境，香港理工大学
 search_title_ja: Yanjun Chen 陳彦筠 | 強化学習の環境、香港理工大学
-description_zh: 陈彦筠（Yanjun Chen），香港理工大学博士生，研究强化学习（RL）环境，想让 Agent 在里面学到真本事。论文、文章和开源项目都在这里。
-description_ja: Yanjun Chen（陳彦筠）、香港理工大学の博士候補者。強化学習（RL）の環境を研究しています。論文、エッセイ、オープンソースはこちら。
+description_zh: 陈彦筠（Yanjun Chen），香港理工大学博士生，研究长程 Agent 的强化学习（RL）环境。论文、文章和开源项目都在这里。
+description_ja: Yanjun Chen（陳彦筠）、香港理工大学の博士候補者。長期タスクに取り組むエージェントのための強化学習（RL）環境を研究しています。論文、エッセイ、オープンソースはこちら。
 
 role: >
   <span lang="en"><span class="role-part"><strong>PhD Candidate</strong>, <a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a></span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>Research Intern</strong>, Microsoft Research Asia, Singapore</span></span><span lang="zh"><span class="role-part"><strong>博士生</strong>，<a href="https://www.polyu.edu.hk/">香港理工大学</a></span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>研究实习生</strong>，微软亚洲研究院（新加坡）</span></span><span lang="ja"><span class="role-part"><strong>博士候補者</strong>、<a href="https://www.polyu.edu.hk/">香港理工大学</a></span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>リサーチインターン</strong>、Microsoft Research Asia（シンガポール）</span></span>
 # A no-break space before each dot: a line that wraps ends with it, never starts with it.
 affiliation: >
   <span lang="en"><a href="https://www.polyu.edu.hk/en/comp/">Department of Computing</a>&nbsp;<span class="sep" aria-hidden="true">·</span> advised by Prof. <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> and Prof. <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a>&nbsp;<span class="sep" aria-hidden="true">·</span> joint with EIT, Ningbo</span><span lang="zh"><a href="https://www.polyu.edu.hk/en/comp/">计算学系</a>&nbsp;<span class="sep" aria-hidden="true">·</span> 师从 <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> 教授与 <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a> 教授&nbsp;<span class="sep" aria-hidden="true">·</span> 与东方理工（EIT，宁波）联合培养</span><span lang="ja"><a href="https://www.polyu.edu.hk/en/comp/">コンピューティング学科</a>&nbsp;<span class="sep" aria-hidden="true">·</span> 指導教員は <a href="https://www4.comp.polyu.edu.hk/~cswjli/">Wenjie Li (Maggie)</a> 教授と <a href="https://scholar.google.com.hk/citations?user=Z7u9yEoAAAAJ&hl=zh-CN">Wei Zhang</a> 教授&nbsp;<span class="sep" aria-hidden="true">·</span> 東方理工（EIT、寧波）との共同育成</span>
-# The thesis: what he works on and what for (the owner's pick, 2026-12-26). It replaced "An agent becomes what its
-# environment teaches it" and its Chinese, which he found out of place: a maxim, where a plain sentence belongs. It
-# says nothing about what the field has or has not done, and names no method. The same sentence opens the GitHub
-# profile README, is the meta description in _config.yml and the `about` of _data/words.yml: change them together.
-# Each `thesis-line` starts its own line on a wide screen; on a phone English and Japanese run on.
+# The thesis: what he works on, and no more (the owner's pick, 2026-12-26, evening). Two went before it that day: a maxim
+# ("An agent becomes what its environment teaches it"), and a purpose ("so that agents come out of them with real
+# skills"), whose Chinese sounded odd to him and whose "skills" may be read as the skill files of an agent. It says
+# nothing about what the field has or has not done, and names no method. The same sentence opens the GitHub profile
+# README, is the meta description in _config.yml (the others are above) and the `about` of _data/words.yml: change them
+# together, then draw the cards again (home_cards.py). A `thesis-line` is a piece that stays whole where the line wraps.
 thesis: >
-  <span lang="en"><span class="thesis-line">I work on <strong>RL environments</strong>,</span> <span class="thesis-line">so that agents come out of them with <strong>real skills</strong>.</span></span><span lang="zh"><span class="thesis-line">我研究 <strong>RL 环境</strong>，</span><span class="thesis-line">想让 Agent 在里面学到<strong>真本事</strong>。</span></span><span lang="ja"><span class="thesis-line"><strong>RL 環境</strong>を研究しています。</span><span class="thesis-line">エージェントに<strong>本物の力</strong>がつくように。</span></span>
+  <span lang="en"><span class="thesis-line">I work on <strong>RL environments</strong></span> <span class="thesis-line">for long-horizon agents.</span></span><span lang="zh"><span class="thesis-line">我研究长程 Agent 的</span> <span class="thesis-line"><strong>RL 环境</strong>。</span></span><span lang="ja"><span class="thesis-line">長期タスクに取り組むエージェントのための</span><span class="thesis-line"><strong>RL 環境</strong>を研究しています。</span></span>
 # What he is working on now, as his own direction (never the topic of the internship). It names no particular method
 # and draws no contrast with what others do.
 now: >
-  <span lang="en">Working out how environments for long-horizon agents can keep getting better with training. I am also going through every stage of making a model myself, from pretraining to RL.</span><span lang="zh">在琢磨长程 Agent 的环境怎样才能越训越好。模型从预训练到 RL 这一整条路，我正在亲手走一遍。</span><span lang="ja">長期タスクに取り組むエージェントのための環境を、訓練とともにどう良くしていくかを探っています。事前学習から RL まで、モデルができるまでの全工程も、いま自分の手で通っています。</span>
+  <span lang="en">Working out how these environments can keep getting better with training. I am also going through every stage of making a model myself, from pretraining to RL.</span><span lang="zh">在琢磨这些环境怎样才能越训越好。模型从预训练到 RL 这一整条路，我正在亲手走一遍。</span><span lang="ja">こうした環境を、訓練とともにどう良くしていくかを探っています。事前学習から RL まで、モデルができるまでの全工程も、いま自分の手で通っています。</span>
 photo: prof_pic.jpg
 # The content platforms (the Chinese ones and YouTube), after the academic links of the first screen. WeChat has no
 # address, so it is text only. A label that reads the same in all three languages carries no lang spans.
