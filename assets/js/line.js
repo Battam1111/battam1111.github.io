@@ -257,7 +257,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     fit() { const b = this.cv.getBoundingClientRect(), W = this.W = Math.round(b.width), H = this.H = Math.round(b.height); this.r = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.9e6 / Math.max(1, W * H))); const w = Math.max(1, Math.round(W * this.r)), h = Math.max(1, Math.round(H * this.r)); if (w === this.w && h === this.h) return false; this.w = this.cv.width = w; this.h = this.cv.height = h; this.tint(); return true; }
     tint() { const s = getComputedStyle(this.cv); this.ink = Object.fromEntries(NAMES.map(n => [n, s.getPropertyValue('--ck-' + n).trim() || '#888'])); }
     paint(t = 0) { if (!studio.ready()) { todo.add(this); next(); return; } this.done = true; if (!this.W || !this.H) return; const from = performance.now(); studio(this, p => this.draw(p, t, this), Math.floor(t * 8) % 6); this.cost = this.cost * .9 + (performance.now() - from) * .1; }
-    play() { if (!this.live) { this.live = true; this.t0 = 0; } next(); }
+    play() { if (!this.live) { this.live = true; this.t0 = 0; this.prev = undefined; } next(); } // the clock starts from nought, so the last moment drawn has to go with it: left behind, it makes time run backwards
     stop() { this.live = false; }
   }
   function tick(now) {
