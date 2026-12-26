@@ -18,6 +18,10 @@
 #   line.js.whose  the game "whose fault" (assets/js/games/whose.js), behind Try It on the card of The Trace Is the State. {i} one
 #               of the seven; {n} times the tower was taken back, in `more` blocks; {last} the last one to touch it; PAPER
 #               becomes the link to the paper. brag: what goes with the link when it is sent
+#   line.js.teachers  the game "three teachers" (assets/js/games/teachers.js), behind Try It on the card of The Accuracy
+#               Paradox. did: what came of a bet on the first, second or third, and what if nobody got there; why: the other
+#               half of it. {p} how often the second is right; hill: every kind of teacher from {a} to 100%, {k} students
+#               each, {n} in all, {s} seconds; PAPER becomes the link to the paper
 #   games.treat   the game behind the character of Is Credit Assignment Outdated? (assets/js/games/treat.js; _data/games.yml
 #               says which essay has which). {n} treats given, or things done; {k} hops among them; {act} one of acts. r1, r2,
 #               r3 say how the three lessons went; r2_go and r3_go introduce the next one
@@ -201,6 +205,31 @@ en:
         friend: "Somebody found it in {n}. Your turn?"
         found_one: "Somebody sent you a tower. Seven agents, one block each."
         new_one: "A new tower."
+      teachers:
+        close: "Put it away"
+        pick: "Bet on the one who is right {p} of the time"
+        start: "Three teachers, each with a student to bring to the flag. The student tries a step, and the teacher says one word, good or no."
+        ask: "The number in front is how often the teacher is right. Whose student gets there first?"
+        how_keys: "Click one, or press 1 to 3."
+        how_pads: "Press a number below."
+        count: "Tries for each student: {n}"
+        did:
+          - "Your teacher was never wrong, and the student did not move. Don't blame the dot. That far from the flag, every word it heard was no."
+          - "You picked the right one. This teacher is right only {p}% of the time, but the closer to the flag, the more often they say good, and that tells the student which way to go."
+          - "Your teacher says good to everything. The student was pleased, and still did not know which way to go."
+          - "Nobody got there this time. Have another go."
+        why:
+          - "The one that got there has a teacher who is right only {p}% of the time. The closer to the flag, the more often that teacher says good, and that tells the student which way to go."
+          - "The student of the one who is never wrong did not move. That far from the flag, every word it heard was no."
+          - "The one that got there has a teacher who is right only {p}% of the time, but says good more often the closer you get. The student of the one who is never wrong did not move."
+        all: "Try every kind of teacher"
+        hill: "From {a} right to 100%, {k} students for every kind, {n} in all, taught just now in {s} seconds. High in the middle, low at both ends."
+        paper: "The paper measured language models and found the same: PAPER"
+        axes: "Further right, the teacher is right more often. Higher up, the student got further."
+        again: "Once more"
+        send: "Send it to a friend"
+        copied: "Link copied"
+        brag: "Three teachers. One is right {a} of the time, one {b}, one {c}. Whose student gets to the flag?"
 
 zh:
   min: 读 N 分钟
@@ -377,6 +406,31 @@ zh:
         friend: "有人倒带 {n} 次就找到了。你来？"
         found_one: "有人发来一座塔，七个 Agent，一人放一块。"
         new_one: "换了一座。"
+      teachers:
+        close: "收起来"
+        pick: "押 {p} 准的这位"
+        start: "三个老师，各教一个学生走到旗子那里。学生走一步试一下，老师只会说「好」或者「不好」。"
+        ask: "前面的数，是老师说得有多准。你押哪个学生先到？"
+        how_keys: "点一个，或者按 1 到 3。"
+        how_pads: "点下面的数。"
+        count: "每个学生试了 {n} 次"
+        did:
+          - "你押的老师句句都对，学生却一步都没挪。不怪它，离旗子那么远，它听到的每一句都是「不好」。"
+          - "押中了。这位老师只有 {p}% 准，常说错，可越靠近旗子，越爱说「好」，学生就听得出该往哪边走。"
+          - "你押的老师什么都说「好」，学生听着高兴，还是不知道该往哪边走。"
+          - "这一回谁也没到。再来一遍试试。"
+        why:
+          - "到了的那个，老师只有 {p}% 准，常说错，可越靠近旗子，越爱说「好」，学生就听得出该往哪边走。"
+          - "句句都对的那位，学生一步都没挪。离旗子那么远，它听到的每一句都是「不好」。"
+          - "到了的那个，老师只有 {p}% 准，常说错，可越靠近旗子，越爱说「好」。句句都对的那位，学生一步都没挪。"
+        all: "每一档都教一遍"
+        hill: "从 {a} 到 100%，每一档教 {k} 个学生，一共 {n} 个，刚刚花了 {s} 秒。中间高，两头低。"
+        paper: "论文里用语言模型量出来的，也是这样：PAPER"
+        axes: "越往右，老师说得越准；线越高，学生走得越远。"
+        again: "再来一遍"
+        send: "发给朋友"
+        copied: "链接已复制"
+        brag: "三个老师，一个 {a} 准，一个 {b}，一个 {c}，各教一个学生走到旗子那里。你押谁？"
 
 ja:
   min: N 分で読めます
@@ -553,3 +607,28 @@ ja:
         friend: "巻き戻し {n} 回で見つけた人がいます。やってみますか？"
         found_one: "塔が届きました。七体のエージェントが、一つずつ積みます。"
         new_one: "別の塔です。"
+      teachers:
+        close: "片づける"
+        pick: "正しさ {p} の先生に賭ける"
+        start: "三人の先生が、生徒を一人ずつ旗まで連れていきます。生徒が一歩試すと、先生は「よし」か「だめ」のどちらかだけ言います。"
+        ask: "左の数字は、先生の言うことがどれだけ正しいか。どの生徒が先に着くでしょう？"
+        how_keys: "一人クリックするか、1 から 3 のキーを押してください。"
+        how_pads: "下の数字を押してください。"
+        count: "生徒はそれぞれ {n} 回試しました"
+        did:
+          - "あなたが選んだ先生は一度も間違えませんでした。でも、生徒は一歩も動いていません。点のせいではありません。旗から遠いうちは、聞こえるのは「だめ」ばかりでした。"
+          - "当たりです。この先生の正しさは {p}% だけ。それでも、旗に近いほど「よし」と言うので、生徒はどちらへ行けばいいかがわかります。"
+          - "あなたが選んだ先生は、何にでも「よし」と言います。生徒は喜びましたが、どちらへ行けばいいかはわかりません。"
+          - "今回は、だれも着きませんでした。もう一度どうぞ。"
+        why:
+          - "着いた生徒の先生は、正しさ {p}% です。よく間違えますが、旗に近いほど「よし」と言うので、どちらへ行けばいいかがわかります。"
+          - "一度も間違えない先生の生徒は、一歩も動きませんでした。旗から遠いうちは、聞こえるのは「だめ」ばかりでした。"
+          - "着いた生徒の先生は、正しさ {p}% です。よく間違えますが、旗に近いほど「よし」と言います。一度も間違えない先生の生徒は、一歩も動きませんでした。"
+        all: "あらゆる先生で試す"
+        hill: "正しさ {a} から 100% まで、それぞれ生徒 {k} 人、合わせて {n} 人を、たった今 {s} 秒で教えました。真ん中が高く、両端が低くなります。"
+        paper: "論文で言語モデルを使って測った結果も、同じでした。PAPER"
+        axes: "右へ行くほど先生は正しく、線が高いほど生徒は遠くまで行けました。"
+        again: "もう一度"
+        send: "友だちに送る"
+        copied: "リンクをコピーしました"
+        brag: "先生が三人。正しさは {a}、{b}、{c}。旗に着くのは、だれの生徒でしょう？"
