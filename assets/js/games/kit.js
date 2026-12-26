@@ -87,8 +87,8 @@
   const UNDER = 74; // how much of the stage lies under the line
   function stage(head, draw, live) {
     const ground = head.querySelector('.stand__ground'), cv = el('canvas', 'stand__stage'), bar = el('div', 'env__bar stand__bar'); cv.setAttribute('role', 'img'); ground.append(cv); ground.after(bar); head.classList.add('is-played');
-    const s = new Sheet(cv, (p, t, S) => { const dt = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; const b = bar.getBoundingClientRect(), c = cv.getBoundingClientRect(), G = { x0: b.left - c.left, cw: b.width, y: S.H - UNDER, W: S.W, H: S.H, small: b.width < 600, X: u => b.left - c.left + u * b.width }; if (dt) live(dt, G); p.flat(0, S.W, G.y); draw(p, G, t, S); }); s.gap = 8; s.keen = true;
-    const eye = new IntersectionObserver(e => { if (e[0].isIntersecting) { s.prev = undefined; s.play(); } else s.stop(); }, { threshold: .3 }); eye.observe(cv); const after = () => dispatchEvent(new Event('resize')); ground.addEventListener('transitionend', after); s.play(); // the contents in the margin start under the line, wherever it is
+    const s = new Sheet(cv, (p, t, S) => { const b = bar.getBoundingClientRect(), c = cv.getBoundingClientRect(), G = { x0: b.left - c.left, cw: b.width, y: S.H - UNDER, W: S.W, H: S.H, small: b.width < 600, X: u => b.left - c.left + u * b.width }; if (S.dt) live(S.dt, G); p.flat(0, S.W, G.y); draw(p, G, t, S); }); s.gap = 8; s.keen = true;
+    const eye = new IntersectionObserver(e => { if (e[0].isIntersecting) s.play(); else s.stop(); }, { threshold: .3 }); eye.observe(cv); const after = () => dispatchEvent(new Event('resize')); ground.addEventListener('transitionend', after); s.play(); // the contents in the margin start under the line, wherever it is
     return { s, cv, bar, ground, close() { eye.disconnect(); s.stop(); cv.remove(); bar.remove(); head.classList.remove('is-played'); setTimeout(after, 500); } };
   }
 

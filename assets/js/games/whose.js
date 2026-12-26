@@ -72,7 +72,7 @@
 
     // ---------- What it looks like ----------
     function draw(p, t, S) {
-      const dt = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; if (dt) live(dt); const C = p.C, G = geo(S), sm = G.small, calm = still.matches, flat = calm ? 1 : io(seg(clock - u0, 0, .5)), y = G.Y(FLAT);
+      if (S.dt) live(S.dt); const C = p.C, G = geo(S), sm = G.small, calm = still.matches, flat = calm ? 1 : io(seg(clock - u0, 0, .5)), y = G.Y(FLAT);
       if (flat < 1) { const P = [[-20, G.Y(lerp(w.at(w.y, 0), FLAT, flat))]]; for (let i = 0; i <= 120; i++) P.push([G.X(i / 12), G.Y(lerp(w.at(w.y, i / 12), FLAT, flat))]); P.push([S.W + 20, G.Y(lerp(w.at(w.y, 10), FLAT, flat))]); p.path(P, sm ? 4 : 5, C.line); return; } p.flat(0, S.W, y);
       const bh = Math.min(sm ? 18.5 : 24, (y - 26) / N), bw = bh * (sm ? 1.85 : 2.3), TX = G.x0 + G.cw * (sm ? .63 : .55), gap = sm ? 22 : 36, r = sm ? 8.5 : 12, X = i => G.x0 + (i + .55) * gap, head = i => [X(i), y - 2 * r - bh * .34 - 7], small = .5;
       const at = (pl, j) => [TX + pl.x[j] * bw, y - 2 - (j + .5) * bh], P = plan, now = clock;
@@ -120,7 +120,7 @@
 
     // ---------- On it goes ----------
     root.classList.add('is-played'); fresh(given ? +given[1] : today(), given ? fill(given[2] ? T.friend : T.found_one, { n: +given[2] }) : T.today); if (given) tell('play-whose-given'); if (document.activeElement !== document.body) text.focus({ preventScroll: true }); show(cv);
-    s.draw = draw; s.gap = 8; s.keen = true; s.prev = undefined; s.play(); return { close, go: () => text.querySelector('.turn__go')?.click(), ask, replay, peek: () => ({ phase, asked, who: q.who, last: q.last, far: q.far, seed }) };
+    s.draw = draw; s.gap = 8; s.keen = true; s.play(); return { close, go: () => text.querySelector('.turn__go')?.click(), ask, replay, peek: () => ({ phase, asked, who: q.who, last: q.last, far: q.far, seed }) };
   }
   window.LineGames = Object.assign(window.LineGames || {}, { whose });
 })();

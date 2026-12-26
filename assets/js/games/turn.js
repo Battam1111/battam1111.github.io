@@ -79,7 +79,7 @@
 
     // ---------- What it looks like ----------
     function draw(p, t, S) {
-      const dt = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; if (S.live && dt) live(dt); const C = p.C, G = geo(S), R = G.R + (G.small ? 1 : 0), calm = still.matches;
+      if (S.dt) live(S.dt); const C = p.C, G = geo(S), R = G.R + (G.small ? 1 : 0), calm = still.matches;
       const u = calm ? 1 : io(seg(clock, .1, .7)); if (shown.u !== u) { shown.u = u; for (let i = 0; i < N; i++) shown.y[i] = lerp(from[i], g.y[i], u); shown.slope(); } shown.coin = lap ? g.coin : null;
       const glad = mode === 'cheer' || mode === 'tell' && end !== 'late', hop = mode === 'cheer' && !calm ? Math.abs(Math.sin(since * 9)) * 8 : 0, Y = q => G.Y(q.h) - 1 - (calm ? 0 : q.up), slope = x => Math.atan(shown.at(shown.s, x) * G.k / (G.cw / LEN));
       scene(p, S, G, shown, t, { lean: x => shown.at(my, x), glad, hop, sq: mode === 'miss' ? .9 : 1, bounce });
@@ -101,7 +101,7 @@
     // ---------- On it goes ----------
     teach(); if (lap) { g.place(coin); tell('play-turn-given'); } root.classList.add('is-played'); acts([]);
     say(lap ? fill(target == null ? T.found : T.friend, { a: fmt(target ?? 0) }) : keys ? T.keys : T.pads, lap ? keys ? T.how_keys : T.how_pads : ''); side(); if (document.activeElement !== document.body) text.focus({ preventScroll: true }); show(cv);
-    s.draw = draw; s.gap = 8; s.keen = true; s.prev = undefined; s.play(); return { close, peek: () => ({ mode, lap, x: st.x, v: st.v, n: st.n, score, tries, plays, end, coin, best, news, put, spent }) }; // peek: for the checks, as root.world is
+    s.draw = draw; s.gap = 8; s.keen = true; s.play(); return { close, peek: () => ({ mode, lap, x: st.x, v: st.v, n: st.n, score, tries, plays, end, coin, best, news, put, spent }) }; // peek: for the checks, as root.world is
   }
   window.LineGames = Object.assign(window.LineGames || {}, { turn });
 })();

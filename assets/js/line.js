@@ -259,8 +259,12 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     constructor(cv, draw) { this.cv = cv; this.g = cv.getContext('2d'); this.draw = draw; this.live = this.done = false; this.t0 = this.last = this.cost = 0; sheets.add(this); this.fit(); const b = cv.getBoundingClientRect(); if (this.H && b.top < innerHeight && b.bottom > 0) { todo.add(this); next(); } else { cv.sheet = this; near.observe(cv); } new ResizeObserver(() => { if (this.fit() && this.done) this.paint(); }).observe(cv); }
     fit() { const b = this.cv.getBoundingClientRect(), W = this.W = Math.round(b.width), H = this.H = Math.round(b.height); this.r = grain(W, H); const w = Math.max(1, Math.round(W * this.r)), h = Math.max(1, Math.round(H * this.r)); if (w === this.w && h === this.h) return false; this.w = this.cv.width = w; this.h = this.cv.height = h; this.tint(); return true; }
     tint() { this.ink = inks(this.cv); }
-    paint(t = 0) { if (!studio.ready()) { todo.add(this); next(); return; } this.done = true; if (!this.W || !this.H) return; const from = performance.now(); studio(this, p => this.draw(p, t, this), Math.floor(t * 8) % 6); this.cost = this.cost * .9 + (performance.now() - from) * .1; }
-    play() { if (!this.live) { this.live = true; this.t0 = 0; this.prev = undefined; } next(); } // the clock starts from nought, so the last moment drawn has to go with it: left behind, it makes time run backwards
+    // Time is kept here and nowhere else: t, seconds since the drawing began to move (0 when it stands still), and dt, how long
+    // since it was last drawn, never less than nothing and never more than 80 ms. A stage that grew when a game began used to
+    // be drawn once more at 0, in the middle of it: time went back forty seconds, and a number that was still bouncing came
+    // out larger than the screen.
+    paint(t = this.live && this.t0 ? (performance.now() - this.t0) / 1000 : 0) { if (!studio.ready()) { todo.add(this); next(); return; } this.done = true; if (!this.W || !this.H) return; const from = performance.now(); this.dt = this.live ? clamp(t - (this.was ?? t), 0, .08) : 0; this.was = t; studio(this, p => this.draw(p, t, this), Math.floor(t * 8) % 6); this.cost = this.cost * .9 + (performance.now() - from) * .1; }
+    play() { if (!this.live) { this.live = true; this.t0 = 0; } next(); }
     stop() { this.live = false; }
   }
   function tick(now) {
@@ -270,7 +274,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     if (todo.size || any && !document.hidden) next();
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) next(); });
-  const again = new Set(), redo = () => { for (const s of sheets) { s.tint(); if (s.done) s.paint(s.live ? (performance.now() - s.t0) / 1000 : 0); } for (const f of again) f(); }; // the other theme: other colours
+  const again = new Set(), redo = () => { for (const s of sheets) { s.tint(); if (s.done) s.paint(); } for (const f of again) f(); }; // the other theme: other colours
   new MutationObserver(redo).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   // While the page is scrolling nobody starts to act: that would be drawing just when the browser has its hands full.
   let rolled = -1e9; addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true }); const calmly = f => { const d = 160 - (performance.now() - rolled); if (d > 0) setTimeout(calmly, d + 20, f); else f(); };
@@ -439,7 +443,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     // button or the link that leads to it and knows where it is; a game that shuts takes that away too.
     async function enter(name, way, link) {
       if (guest || !way) return; guest = {}; hand = ghost = hover = null; if (ready && G) { look(null); point(); } let play; try { play = await fetchGame(name, way.dataset.src); } catch (e) { guest = null; return; }
-      halt(); s ||= new Sheet(cv, () => {}); tell('play-' + name); guest = root.game = play({ root, cv, s, w, geo, T: T[name], lang: document.documentElement.lang, link, leave(shut) { guest = null; s.stop(); s.draw = () => {}; s.keen = false; s.prev = undefined; s.paint(); draw(); if (!still.matches) wake(); if (shut) way.remove(); else if (root.contains(way)) way.focus({ preventScroll: true }); } });
+      halt(); s ||= new Sheet(cv, () => {}); tell('play-' + name); guest = root.game = play({ root, cv, s, w, geo, T: T[name], lang: document.documentElement.lang, link, leave(shut) { guest = null; s.stop(); s.draw = () => {}; s.keen = false; s.paint(); draw(); if (!still.matches) wake(); if (shut) way.remove(); else if (root.contains(way)) way.focus({ preventScroll: true }); } });
     }
     root.addEventListener('click', e => {
       const b = e.target.closest('button[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'how' || d === 'share' || d === 'turn') { DO[d](b); return; }
@@ -454,7 +458,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
       const ask = /[#&](turn|whose|teachers)(?:=([\w-]+))?/.exec(location.hash); if (ask) enter(ask[1], ask[1] === 'turn' ? door : document.querySelector(`a[data-try="${ask[1]}"]`), ask[2]);
     }
     // It lives, or the game goes on, while it is in view; back in view after a rest, it has another go.
-    new IntersectionObserver(e => { close = e[0].isIntersecting; if (guest) { if (s && close) { s.prev = undefined; s.play(); } else s?.stop(); } else if (!close) halt(); else if (seen && mode === 'rest') { if (!still.matches) wake(); } else go(); seen ||= close; }, { threshold: .35 }).observe(cv);
+    new IntersectionObserver(e => { close = e[0].isIntersecting; if (guest) { if (s && close) s.play(); else s?.stop(); } else if (!close) halt(); else if (seen && mode === 'rest') { if (!still.matches) wake(); } else go(); seen ||= close; }, { threshold: .35 }).observe(cv);
     document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else if (mode !== 'rest') go(); });
   }
 
