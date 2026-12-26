@@ -35,23 +35,33 @@
 
   // ---------- The words of a game: what is going on at the left; the rest, and the ways out, at the right ----------
   // Between them, on a touch screen, the pads: [{ label, draw(p, S, lit), down(id), up(id) }]. DO are the actions of the buttons.
+  const NAP = 1800, IN_HAND = 1200; // milliseconds; see acts
   function panel(bar, { lang, close, DO, pads = [], cols = pads.length || 1 }) {
-    const gap = /^en/.test(lang) ? ' ' : '', text = el('p', 'turn__text'), row = el('div', 'turn__pads'), aside = el('p', 'env__say turn__side', '<span></span><span class="env__acts"></span>'); text.tabIndex = -1; text.setAttribute('aria-live', 'polite');
+    const gap = /^en/.test(lang) ? ' ' : '', text = el('p', 'turn__text'), row = el('div', 'turn__pads'), aside = el('p', 'env__say turn__side', '<span></span><span class="env__acts"></span>'), ways = aside.lastChild; text.tabIndex = -1; text.setAttribute('aria-live', 'polite');
+    let touched = -1e9, nap = 0; const touch = () => { touched = performance.now(); };
     const thumbs = pads.map(o => {
       const b = el('button', '', '<canvas aria-hidden="true"></canvas>'); b.type = 'button'; b.setAttribute('aria-label', o.label); row.append(b);
-      b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); o.down('p' + e.pointerId); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, e => o.up?.('p' + e.pointerId)); b.addEventListener('contextmenu', e => e.preventDefault());
+      b.addEventListener('pointerdown', e => { e.preventDefault(); touch(); b.setPointerCapture(e.pointerId); o.down('p' + e.pointerId); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, e => { touch(); o.up?.('p' + e.pointerId); }); b.addEventListener('contextmenu', e => e.preventDefault());
       b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) { o.down('k'); setTimeout(() => o.up?.('k'), 160); } } }); return { o, b, on: false };
     });
-    const click = e => { const b = e.target.closest('button[data-turn]'); if (b) DO[b.dataset.turn](b); };
+    // The button that starts a game goes away when it has been pressed, and Enter or the space bar press it from anywhere.
+    const click = e => { const b = e.target.closest('button[data-turn]'); if (!b) return; const k = b.dataset.turn; if (k === 'go') { if (document.activeElement === b) text.focus({ preventScroll: true }); b.remove(); } DO[k](b); };
+    const enter = e => { const b = text.querySelector('.turn__go'); if (!b || e.repeat || e.key !== 'Enter' && e.key !== ' ' || e.target.closest?.('button, a, input, textarea, select, summary')) return; e.preventDefault(); b.click(); }; addEventListener('keydown', enter);
     bar.classList.add('is-turn'); bar.append(text, row, aside); bar.addEventListener('click', click); row.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; row.classList.toggle('is-low', cols < pads.length);
     for (const f of thumbs) f.s = new Sheet(f.b.firstChild, (p, t, S) => { box(p, 5, 6, S.W - 5, S.H - 6, 3.4, f.on ? p.C.hot : p.C.line); f.o.draw(p, S, f.on); });
     return {
       text, say: (...parts) => { text.innerHTML = parts.filter(Boolean).map((b, i) => `<span class="turn__bit" style="--i:${i}">${b}</span>`).join(gap); },
-      side: html => { if (aside.firstChild.innerHTML !== html) aside.firstChild.innerHTML = html; }, acts: list => { aside.lastChild.innerHTML = [...list, ['close', close]].map(([k, label]) => `<button type="button" data-turn="${k}">${label}</button>`).join(' '); },
+      // Nothing moves until the reader has read what it is about and says so: this goes right behind the words (DO.go).
+      offer: label => { text.insertAdjacentHTML('beforeend', ` <button type="button" class="turn__go" data-turn="go">${label}</button>`); },
+      side: html => { if (aside.firstChild.innerHTML !== html) aside.firstChild.innerHTML = html; },
+      // The ways out. Somebody tapping a pad in time with the stage does not see at once that it is over and that these
+      // stand where the pad was, so for a moment they do not listen.
+      acts: list => { ways.innerHTML = [...list, ['close', close]].map(([k, label]) => `<button type="button" data-turn="${k}">${label}</button>`).join(' '); clearTimeout(nap); const busy = performance.now() - touched < IN_HAND; ways.classList.toggle('is-asleep', busy); if (busy) nap = setTimeout(() => ways.classList.remove('is-asleep'), NAP); },
+      // The pads are there only while they do something; the game says when.
       hands: on => row.classList.toggle('is-away', !on), ink: () => { for (const f of thumbs) f.s.paint(); }, light: (i, on) => { const f = thumbs[i]; if (f && f.on !== on) { f.on = on; f.s.paint(); } },
       // The whole of it in view, the stage above it included when there is room.
       show: top => { const a = top.getBoundingClientRect(), b = bar.getBoundingClientRect(); if (a.top < 60 || b.bottom > innerHeight - 8) scrollBy({ top: b.bottom - a.top > innerHeight - 76 ? a.top - 64 : a.top < 60 ? a.top - 64 : Math.min(a.top - 64, b.bottom - innerHeight + 16), behavior: still.matches ? 'auto' : 'smooth' }); },
-      remove: () => { for (const e of [text, row, aside]) e.remove(); bar.classList.remove('is-turn'); bar.removeEventListener('click', click); },
+      remove: () => { clearTimeout(nap); removeEventListener('keydown', enter); for (const e of [text, row, aside]) e.remove(); bar.classList.remove('is-turn'); bar.removeEventListener('click', click); },
     };
   }
   // ---------- On the line of the home page: hands that push, and the one who rides ----------

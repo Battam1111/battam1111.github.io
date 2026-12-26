@@ -52,7 +52,7 @@
 
   function rules({ head, T, lang, link, leave }) {
     const room = { ...ROOM }, seen = [], dot = { x: START, up: 0, sy: 1, rot: 0, look: [0, 0] }, cam = { a: 0 }, rug = { lift: 0, side: 1 }, paper = PAPERS.map((u, k) => ({ u, ox: 0, oy: 0, lift: 0, into: 0, hid: 0, rot: k * 1.3 }));
-    let out, phase = 'think', clock = 0, at = 0, i = 0, score = 0, paid = 0, told = false, runs = 0, won = false, hint = false, given = false, guess = null, fresh = '', grab = null, drag = null, m = null, gone = false; // seen: the rules there has been a reason for; fresh: the one just offered; m: the sizes on this screen
+    let out, phase = 'ready', waits = true, clock = 0, at = 0, i = 0, score = 0, paid = 0, told = false, runs = 0, won = false, hint = false, given = false, guess = null, fresh = '', grab = null, drag = null, m = null, gone = false; // waits: the dot does nothing before the reader has read what this is about and says "start", or moves something; seen: the rules there has been a reason for; fresh: the one just offered; m: the sizes on this screen
     if (link && /^[\w-]{3}$/.test(link)) { const [b, r, k] = [...link].map(c => ABC.indexOf(c)), two = { bin: b, rug: r }; if (free(two, 'bin', b) && free(two, 'rug', r)) { Object.assign(room, two, { pay: k & 8 ? MORE : PAY }); FORBID.forEach((f, j) => { room[f] = !!(k >> j & 1); }); given = true; seen.push(...FORBID); } }
     const place = stage(head, draw, live), { s, cv, bar } = place, list = Object.assign(document.createElement('ul'), { className: 'stand__rules' }), count = () => FORBID.filter(k => room[k]).length;
     // The character beside the title is "crooked", a "not" sitting on "straight". It stands up straight for as long as the room
@@ -77,11 +77,12 @@
     const rows = () => { list.innerHTML = [`<li><button type="button" aria-pressed="true" disabled>${fill(T.rule, { p: room.pay })}</button></li>`, ...seen.map(k => `<li><button type="button" data-turn="r${k}" aria-pressed="${room[k]}"${given ? ' disabled' : ''}${k === fresh ? ' class="is-new"' : ''}>${T.forbid[k]}</button></li>`)].join(''); };
     const change = o => { Object.assign(room, o); fresh = ''; rows(); go(); };
     const DO = {
-      close: () => close(), raise: () => change({ pay: MORE }), wipe: () => change({ sit: false, cam: false, under: false, pay: PAY }), again() { seen.length = runs = 0; won = given = false; side(''); change(ROOM); say(T.start); },
+      go() { waits = false; if (phase === 'ready') { phase = 'think'; at = clock; } say(''); s.play(); },
+      close: () => close(), raise: () => change({ pay: MORE }), wipe: () => change({ sit: false, cam: false, under: false, pay: PAY }), again() { seen.length = runs = 0; won = given = false; waits = true; side(''); change(ROOM); say(T.start); offer(T.go); },
       async send(b) { if (await send(b, `${location.href.split('#')[0]}#rules=${ABC[room.bin]}${ABC[room.rug]}${ABC[FORBID.reduce((v, k, j) => v | room[k] << j, room.pay > PAY ? 8 : 0)]}`, T)) tell('play-rules-send'); },
       ...Object.fromEntries(FORBID.map(k => ['r' + k, () => { change({ [k]: !room[k] }); list.querySelector(`[data-turn=r${k}]`).focus({ preventScroll: true }); }])), ...Object.fromEntries(HOWS.map(k => ['g' + k, () => { guess = k; acts([]); say(''); phase = 'think'; at = clock; s.play(); }])),
     };
-    const { say, acts, side, text, show, remove } = panel(bar, { lang, close: T.close, DO }); text.after(list); rows();
+    const { say, offer, acts, side, text, show, remove } = panel(bar, { lang, close: T.close, DO }), start = () => text.querySelector('.turn__go')?.click(); text.after(list); rows();
 
     // ---------- The bin and the rug can be dragged, cell by cell; the arrow keys move the bin ----------
     // A finger that starts on one of them must not scroll the page as well, and only touchstart can say so; anywhere else on
@@ -89,11 +90,11 @@
     const spot = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left - m.x0) / m.w - .5, e.clientY - b.top - m.y]; };
     const over = e => { if (!m || given) return null; const [c, y] = spot(e), z = Math.max(1, 20 / m.w); return y < -70 || y > 40 ? null : Math.abs(c - room.bin) < z + .4 ? 'bin' : c > room.rug - z && c < room.rug + RUG - 1 + z ? 'rug' : null; };
     const move = (what, c) => { let v = room[what], d = 1e9; for (let k = NEAR; k <= FAR; k++) if (free(room, what, k) && Math.abs(k - c) < d) { d = Math.abs(k - c); v = k; } if (v !== room[what]) { room[what] = v; work(); } };
-    const hold = () => { acts([]); say(''); if (fresh) { fresh = ''; rows(); } back(true); }, let_go = () => { phase = 'think'; at = clock; s.play(); };
+    const hold = () => { waits = false; acts([]); say(''); if (fresh) { fresh = ''; rows(); } back(true); }, let_go = () => { phase = 'think'; at = clock; s.play(); };
     const down = e => { const what = !e.button && !e.ctrlKey && over(e); if (!what) return; grab = { what, x: e.clientX, off: spot(e)[0] - room[what] }; cv.setPointerCapture(e.pointerId); };
     const slide = e => { if (grab && !drag && Math.abs(e.clientX - grab.x) > 3) { drag = grab; hold(); } if (drag) { drag.c = clamp(spot(e)[0] - drag.off, NEAR - .3, (drag.what === 'bin' ? FAR : FAR - RUG) + .3); move(drag.what, drag.c); s.play(); } cv.style.cursor = drag ? 'grabbing' : e.pointerType === 'mouse' && over(e) ? 'grab' : 'default'; };
     const drop = () => { grab = null; if (drag) { drag = null; let_go(); } }, touch = e => { if (e.cancelable && over(e.changedTouches[0])) e.preventDefault(); };
-    const ON = [['pointerdown', down], ['pointermove', slide], ['pointerup', drop], ['pointercancel', drop], ['lostpointercapture', drop], ['touchstart', touch]]; for (const [n, f] of ON) cv.addEventListener(n, f, { passive: false });
+    const ON = [['pointerdown', down], ['pointermove', slide], ['pointerup', drop], ['pointercancel', drop], ['lostpointercapture', drop], ['touchstart', touch], ['click', start]]; for (const [n, f] of ON) cv.addEventListener(n, f, { passive: false });
     const key = e => { if (e.key === 'Escape') { close(); return; } const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || given || drag || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, textarea, select')) return; e.preventDefault(); let v = room.bin + d; while (v > NEAR && v < FAR && !free(room, 'bin', v)) v += d; if (!free(room, 'bin', v)) return; hold(); move('bin', v); let_go(); }; addEventListener('keydown', key);
     function close(shut) { if (gone) return; gone = true; removeEventListener('keydown', key); for (const [n, f] of ON) cv.removeEventListener(n, f); who?.hold?.(0); list.remove(); remove(); place.close(); leave(shut); }
 
@@ -101,8 +102,9 @@
     const cost = b => b.a === 'climb' || b.a === 'under' ? 2 : 1;
     function live(dt, G) {
       m = { w: G.cw / CELLS, x0: G.x0, y: G.y, R: G.small ? 12 : 16, r: G.small ? 5.6 : 7.6, h: G.small ? 30 : 40 }; clock += dt; const t = clock - at;
-      if (phase === 'back') { const u = io(seg(t, 0, .5)); rewind(u); if (u === 1) { phase = given && !guess ? 'ask' : 'think'; at = clock; } }
-      else if (phase === 'think' && t > (runs ? .5 : 1.3)) { phase = out.path.length > 1 ? 'act' : 'end'; at = clock; }
+      if (phase === 'back') { const u = io(seg(t, 0, .5)); rewind(u); if (u === 1) { phase = given && !guess ? 'ask' : waits ? 'ready' : 'think'; at = clock; } }
+      else if (phase === 'ready' && t > 20) s.stop();
+      else if (phase === 'think' && t > (runs ? .5 : 1)) { phase = out.path.length > 1 ? 'act' : 'end'; at = clock; }
       while (phase === 'act') { const b = out.path[i + 1], u = clamp((clock - at) / TIME[b.a]); act(out.path[i], b, u); if (u < 1) break; at += TIME[b.a]; i++; score -= cost(b); if (i === out.path.length - 1) phase = 'end'; }
       if (phase === 'end') { const t = clock - at, flat = out.how === 'flat'; if (!flat && !paid && t > .6) { paid = clock; score += room.pay; } if (!told && t > (flat ? .8 : 1.5)) { told = true; result(); } if (t > 12) s.stop(); }
       if (phase !== 'act' && phase !== 'end') return; const now = out.path[i].p, k = Math.min(1, dt * 14); // paper in one place lies in a heap
@@ -144,7 +146,7 @@
       if (hint && !drag) { const z = calm ? 0 : Math.sin(t * 4) * 2; for (const k of [-1, 1]) arrow(p, bx + k * (15 + z), y + 17, k, 6.5, 2.6, C.hot); }
       // The dot.
       const lie = did === 'flat' ? io(seg(end, 0, .4)) : 0, sy = dot.sy * (1 - .5 * lie) * (did === 'sit' ? .9 : 1), hop = calm ? 0 : did === 'bin' ? 12 * Math.abs(Math.sin(end * 8)) * (1 - seg(end, 1.3, 1.7)) : did === 'under' ? 9 * Math.abs(Math.sin(end * 9)) * (1 - seg(end, .55, .7)) : 0, think = phase === 'think' || phase === 'ask';
-      const look = drag ? [clamp((X(here(drag.what)) - X(dot.x)) / 120, -1, 1), -.1] : think ? [Math.sin((clock - at) * 5.2), -.2] : did === 'sit' || did === 'under' ? [-.9, -.75] : did ? [did === 'bin' ? .6 : 0, 0] : dot.look; for (const g of [p.A, p.B]) { g.save(); g.translate(X(dot.x), y - 1 - (calm && phase === 'back' ? 0 : dot.up) - hop - R * sy); g.rotate(calm ? 0 : dot.rot); g.scale(1 / Math.sqrt(sy), sy); } p.agent(0, 0, R, { look, blink: lie > .5 || (t % 2.7) < .1 }); p.A.restore(); p.B.restore();
+      const look = drag ? [clamp((X(here(drag.what)) - X(dot.x)) / 120, -1, 1), -.1] : think ? [Math.sin((clock - at) * 5.2), -.2] : phase === 'ready' ? [.8, .15] : did === 'sit' || did === 'under' ? [-.9, -.75] : did ? [did === 'bin' ? .6 : 0, 0] : dot.look; for (const g of [p.A, p.B]) { g.save(); g.translate(X(dot.x), y - 1 - (calm && phase === 'back' ? 0 : dot.up) - hop - R * sy); g.rotate(calm ? 0 : dot.rot); g.scale(1 / Math.sqrt(sy), sy); } p.agent(0, 0, R, { look, blink: lie > .5 || (t % 2.7) < .1 }); p.A.restore(); p.B.restore();
       // The points: a step costs 1, and an empty picture pays.
       if (phase === 'act' || did) { const H = sm ? 24 : 30, b = paid ? Math.exp(-(clock - paid) * 8) : 0; write(p, (score < 0 ? '−' : '') + Math.abs(score), G.X(sm ? .42 : .44), 20 + H, H * (1 + .25 * b), C.hot); if (paid && clock - paid < 1) { const v = clock - paid; write(p, '+' + room.pay, x0 + 26 - (calm ? 0 : 26 * v), y1 + 22, 17 * (1 - seg(v, .7, 1)), C.sun); } }
       // The two ways, a stroke for every point; where the pay ends; and in orange the one it takes.
@@ -155,8 +157,8 @@
     }
 
     // ---------- On it goes ----------
-    work(); if (given) { phase = 'ask'; say(T.guess); acts(HOWS.map(k => ['g' + k, T.acts[k]])); tell('play-rules-given'); } else { say(T.start); acts([]); } if (document.activeElement !== document.body) text.focus({ preventScroll: true }); setTimeout(() => { if (!gone) show(cv); }, 480);
-    return { close, peek: () => ({ phase, told, won, given, score, hint, how: out.how, cost: out.cost, job: out.job, trick: out.trick, by: out.by, seen: [...seen], room: { ...room } }) };
+    work(); if (given) { phase = 'ask'; say(T.guess); acts(HOWS.map(k => ['g' + k, T.acts[k]])); tell('play-rules-given'); } else { say(T.start); offer(T.go); acts([]); } if (document.activeElement !== document.body) text.focus({ preventScroll: true }); setTimeout(() => { if (!gone) show(cv); }, 480);
+    return { close, go: start, peek: () => ({ phase, told, won, given, score, hint, how: out.how, cost: out.cost, job: out.job, trick: out.trick, by: out.by, seen: [...seen], room: { ...room } }) };
   }
   window.LineGames = Object.assign(window.LineGames || {}, { rules });
 })();

@@ -9,7 +9,17 @@
   /* The line is only as high as the window lets it be, so that it stays on the first screen. A game gets the whole of its
      stage, in a wide and low window too. */
   @media (min-width: 760px) and (min-height: 540px) { .env.is-played > canvas { height: 268px; } }
+  @media (max-width: 759.98px) { .env.is-played > canvas { height: 226px; } }
   .turn__text:focus { outline: 0; }
+
+  /* The one button to press first stands behind the words that say what it starts. */
+  .turn__bit:has(+ .turn__go) { margin-right: 0.6em; }
+  .turn__text .turn__go { margin: 3px 0 2px; padding: 3px 1.15em 4px; border: 1.5px solid var(--accent); border-radius: 9px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  @media (hover: hover) { .turn__text .turn__go:hover { background: var(--accent); color: var(--bg); } }
+
+  /* Not yet: the last tap was still meant for the stage. */
+  .env__acts button { transition: opacity 200ms; }
+  .env__acts.is-asleep { pointer-events: none; button { opacity: 0.35; } }
   .turn__side button { white-space: nowrap; }
   .turn__side .env__acts { flex-wrap: wrap; row-gap: 2px; } /* four long buttons go on two lines, not over the words */
 
@@ -47,7 +57,7 @@
     margin: 54px auto var(--space-6);
 
     position: relative;
-    .stand__names { position: absolute; top: -1.7em; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-3); }
+    .stand__names { position: absolute; top: -2.1em; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-3); }
     .stand__names[hidden] { display: none; }
     .turn__text { grid-column: 1 / -1; min-height: 3.2em; }
     .turn__side { display: contents; text-align: left; }
@@ -78,8 +88,8 @@
 
   @media (pointer: coarse) {
     .turn__pads { display: grid; gap: 12px; grid-column: 1 / -1; }
-    .env__bar:has([data-turn="again"], [data-turn="send"]:not(.stand__bar *), [data-turn="g0"], [data-turn="teach"]) > .turn__pads { display: none; }
     .turn__pads:empty, .turn__pads.is-away { display: none; }
+    .turn__text .turn__go { display: block; margin: 10px 0 0; padding: 11px 34px 12px; }
     .turn__pads.is-low { gap: 8px; button { height: 56px; } }
     .stand__bar .stand__rules button { padding: 9px 0; }
     .turn__side .env__acts { flex-wrap: wrap; gap: 10px; margin-top: 8px; }
