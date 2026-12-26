@@ -414,8 +414,9 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
         shots = [shoot(dt)]; t0 = now(); ground(0, Math.floor(t / 125) % 6); show(); point(); follow = requestAnimationFrame(step);
       });
     };
-    // Without motion: it learns a little at a time, and then stands where that got it.
-    const settle = () => { const goal = w.steps + 90000, id = ++lesson, learn = () => { if (id !== lesson) return; w.practise(3000); if (w.steps < goal) { setTimeout(learn); return; } st = w.spawn(); while (!w.step(st)); if (st.done) met = true; mode = 'rest'; shots = [shot()]; text(); lay(); show(); }; learn(); };
+    // Without motion: it learns a little at a time, and then stands where that got it. When its last try did not get there, it
+    // learns some more, up to four times; with a coin on the way it is not meant to.
+    const settle = () => { let goal = w.steps + 90000, more = 4; const id = ++lesson, learn = () => { if (id !== lesson) return; w.practise(3000); if (w.steps < goal) { setTimeout(learn); return; } st = w.spawn(); while (!w.step(st)); if (!st.done && w.coin == null && more-- > 0) { goal = w.steps + 30000; setTimeout(learn); return; } if (st.done) met = true; mode = 'rest'; shots = [shot()]; text(); lay(); show(); }; learn(); };
 
     // ---------- Hands ----------
     // Drawing with a mouse, a pen or a finger (sideways; up and down still scrolls the page).
