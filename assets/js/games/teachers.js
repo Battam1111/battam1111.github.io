@@ -58,7 +58,8 @@
     }
 
     // ---------- What it looks like ----------
-    const sizes = S => { const G = geo(S), sm = G.small, low = S.H - (sm ? 26 : 32), gap = sm ? 57 : 78; return { G, sm, low, gap, X: G.X, Y: i => low - (2 - i) * gap, lane: x => lerp(G.X(sm ? 1.75 : 1.35), G.X(sm ? 8.45 : 8.85), x / FAR), axis: a => lerp(G.X(.7), G.X(9.3), (a - LOW) / (1 - LOW)) }; };
+    const sizes = S => { const G = geo(S), sm = G.small || S.H < 246, low = S.H - (sm ? 26 : 32), gap = sm ? Math.min(57, (S.H - 80) / 2) : 78; // three lines, and the head of the highest teacher, have to fit whatever stage there is
+ return { G, sm, low, gap, X: G.X, Y: i => low - (2 - i) * gap, lane: x => lerp(G.X(sm ? 1.75 : 1.35), G.X(sm ? 8.45 : 8.85), x / FAR), axis: a => lerp(G.X(.7), G.X(9.3), (a - LOW) / (1 - LOW)) }; };
     function draw(p, t, S) {
       const dt = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; if (dt) live(dt); const C = p.C, { G, sm, low, gap, X, Y, lane, axis } = sizes(S), calm = still.matches, R = sm ? 9 : 12, h = sm ? 36 : 48, late = phase === 'hill' || phase === 'end', sink = late ? calm ? 1 : io(seg(clock, at, at + .6)) : 0;
       // The ground: the line as it was, going flat; and in the end the hill.
