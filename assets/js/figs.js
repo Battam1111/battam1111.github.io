@@ -74,9 +74,9 @@
     ['.ef-papers .rs', (p, b) => block(p, b, p.C.line)],
     ['.ef-papers .ag', (p, b, e) => { block(p, b, p.C.agent); if (b.h > b.w * .7) for (const s of [-1, 1]) p.dot(b.cx + s * b.w * .17, b.y + b.w * .36, b.w * .07, p.C.dark, p.B); }],
     ['.ef-brow .t', (p, b) => p.bar([b.x, b.cy], [b.x + b.w, b.cy], 2.6, p.C.faint, { seed: 5 })],
-    ['.ef-brow .b', (p, b, e) => { const on = e.closest('.ef-brow').classList.contains('on'); block(p, b, on ? p.C.agent : p.C.line); if (on) face(p, b.x + b.w - 1, b.cy, b.h * .72, p.C.agent, { look: [.6, 0] }); }],
+    ['.ef-brow .b', (p, b, e) => { const on = e.closest('.ef-brow').classList.contains('on'); block(p, b, on ? p.C.hot : p.C.line); if (on) face(p, b.x + b.w - 1, b.cy, b.h * .72, p.C.agent, { look: [.6, 0] }); }],
     ['.ef-split .dv', (p, b) => p.bar([b.cx, b.y - 4], [b.cx, b.y + b.h + 4], 2.2, p.C.faint, { seed: 5 })],
-    ['.ef-split .dv i', (p, b, e) => { const up = e.classList.contains('up'), hit = !up && e.offsetWidth > 24 && e.parentElement.previousElementSibling.classList.contains('dv'); if (b.w > 1) block(p, b, up ? p.C.agent : hit ? p.C.hot : p.C.line, b.w < 9 ? p.B : p.A, 1.2); }],
+    ['.ef-split .dv i', (p, b, e) => { const up = e.classList.contains('up'), hit = !up && e.offsetWidth > 24 && e.parentElement.previousElementSibling.classList.contains('dv'); if (b.w > 1) block(p, b, up ? p.C.body : hit ? p.C.hot : p.C.line, b.w < 9 ? p.B : p.A, 1.2); }],
     ['.ef-split .st', (p, b, e) => { const s = Math.min(19, b.h), err = e.classList.contains('err'); cube(p, { x: b.x, y: b.cy - s / 2, w: s, h: s, cx: b.x + s / 2, cy: b.cy }, err ? p.C.hot : p.C.paper, p.C.dark); }],
     ['.ef-fork .tk i', (p, b, e) => { const hi = e.closest('.tk').classList.contains('hi'), dim = !hi && e.closest('.only'); if (!dim) p.bar([b.cx, b.y + b.h], [b.cx, b.y], hi ? 8 : 4.6, hi ? p.C.hot : p.C.line, { seed: seedOf(b), on: p.B }); }],
 
@@ -84,26 +84,27 @@
     ['.ef-grp-avg', (p, b) => dashed(p, [b.x, b.y], [b.x + b.w, b.y], p.C.body, 3.6)],
     ['.ef-dash', (p, b) => dashed(p, [b.x, b.cy], [b.x + b.w, b.cy], p.C.body, 3, p.B)],
     ['.ef-slot .ef-dot', (p, b, e) => { const ok = e.classList.contains('ok'); face(p, b.cx, b.cy, b.w / 2, ok ? p.C.agent : p.C.line, { look: [0, ok ? -.6 : .7], shut: !ok, eye: ok ? p.C.dark : p.C.eye }); }],
-    ['.ef-verdict', (p, b, e) => { const up = e.classList.contains('up'), k = up ? -1 : 1; arrow(p, [b.cx, b.cy - k * 14], [b.cx, b.cy + k * 14], up ? p.C.agent : p.C.line, 6.4, 2.4); }],
+    ['.ef-verdict', (p, b, e) => { const up = e.classList.contains('up'), k = up ? -1 : 1; arrow(p, [b.cx, b.cy - k * 14], [b.cx, b.cy + k * 14], up ? p.C.hot : p.C.line, 6.4, 2.4); }],
     ['.ef-group8', (p, b) => voided(p, b, p.C.line)],
     ['.ef-group8 .ef-dot, .ef-legend .ef-dot, .ef-dots .d', (p, b, e) => { const ok = e.classList.contains('ok') || e.matches('.ef-dots .d:last-child'); face(p, b.cx, b.cy, b.w / 2, ok ? p.C.agent : p.C.line, { shut: !ok, eye: ok ? p.C.dark : p.C.eye }); }],
-    ['.ef-f-blame .c', (p, b, e) => { const c = e.classList; if (c.contains('flat')) { if (b.w > 10) voided(p, b, p.C.faint, 1.8); return; } cube(p, b, c.contains('err') ? p.C.hot : c.contains('up') ? p.C.agent : p.C.line, c.contains('dn') ? p.C.eye : p.C.dark); if (c.contains('err')) cross(p, b.cx, b.y - 11, .8, p.C.hot); }],
-    ['.ef-sw', (p, b, e) => { const c = e.classList; c.contains('flat') ? voided(p, b, p.C.faint, 1.8) : c.contains('bar') ? p.bar([b.cx, b.y + b.h], [b.cx, b.y], 6, p.C.hot, { on: p.B }) : block(p, b, c.contains('up') ? p.C.agent : p.C.line, p.B, 1); }],
+    ['.ef-f-blame .c', (p, b, e) => { const c = e.classList; if (c.contains('flat')) { if (b.w > 10) voided(p, b, p.C.faint, 1.8); return; } cube(p, b, c.contains('err') ? p.C.hot : c.contains('up') ? p.C.paper : p.C.line, c.contains('dn') ? p.C.eye : p.C.dark); if (c.contains('err')) cross(p, b.cx, b.y - 11, .8, p.C.hot); }],
+    ['.ef-sw', (p, b, e) => { const c = e.classList; c.contains('flat') ? voided(p, b, p.C.faint, 1.8) : c.contains('bar') ? p.bar([b.cx, b.y + b.h], [b.cx, b.y], 6, p.C.hot, { on: p.B }) : block(p, b, c.contains('up') ? p.C[e.closest('.ef-f-papers') ? 'agent' : e.closest('.ef-f-blame') ? 'paper' : 'body'] : p.C.line, p.B, 1); }],
 
     // A run as a bar that goes as far as it got; the runner stands at its end.
     ['.ef-track', (p, b) => p.bar([b.x, b.cy], [b.x + b.w, b.cy], 2.2, p.C.faint, { seed: seedOf(b) })],
     ['.ef-endline', (p, b) => p.bar([b.x, b.y - 2], [b.x, b.y + b.h + 4], 3.4, p.C.body, { seed: 3, on: p.B })],
     ['.ef-bb-sw', (p, b, e) => { const C = p.C, c = e.classList, x = [b.x, b.cy], y = [b.x + b.w, b.cy]; c.contains('o') ? p.dot(b.cx, b.cy, 6, C.hot, p.B) : c.contains('t') ? p.fill([[b.x, b.y + b.h], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h]], C.faint, p.B) : c.contains('d') ? dashed(p, x, y, C.moss, 4, p.B) : p.bar(x, y, 4.4, c.contains('a') ? C.agent : C.line, { on: p.B }); }],
     ['.ef-bar', (p, b, e) => { const ok = e.closest('.ok'), r = 8.5, x = Math.max(b.x + b.w, b.x + 2); p.bar([b.x, b.cy], [x, b.cy], 5.4, ok ? p.C.agent : p.C.line, { seed: seedOf(b) }); face(p, x, b.cy, r, ok ? p.C.agent : p.C.line, { shut: !ok, look: [.5, 0], eye: ok ? p.C.dark : p.C.eye }); }],
-    ['.ef-mark', (p, b, e) => e.closest('.ok') ? tick(p, b.cx, b.cy, .95, p.C.agent) : cross(p, b.cx, b.cy, .72, p.C.line)],
-    ['.ef-tile', (p, b, e) => p.bar([b.x, b.y], [b.x + Math.min(b.w - 8, 74), b.y + 1], 5, e.classList.contains('dead') ? p.C.line : p.C.agent, { seed: seedOf(b) })],
+    ['.ef-mark', (p, b, e) => e.closest('.ok') ? tick(p, b.cx, b.cy, .95, p.C.hot) : cross(p, b.cx, b.cy, .72, p.C.line)],
+    // Numbers in a row: the last is the one that counts, or, beside the painting, the first (the size of the program).
+    ['.ef-tile', (p, b, e) => p.bar([b.x, b.y], [b.x + Math.min(b.w - 8, 74), b.y + 1], 5, !e.classList.contains('dead') && !e.nextElementSibling === !e.closest('.ef-f-strokes') ? p.C.hot : p.C.line, { seed: seedOf(b) })],
 
     // Things that lead to other things: every one stands on its own piece of ground.
-    ['.ef-node, .ef-chip', (p, b, e) => { const k = kind(e), y = { ...b, h: b.h }; k === 'none' ? dashed(p, [b.x, b.y + b.h + 2], [b.x + b.w, b.y + b.h + 2], p.C.line, 4) : ledge(p, y, k ? p.C.agent : p.C.line, 5); }],
+    ['.ef-node, .ef-chip', (p, b, e) => { const k = kind(e), y = { ...b, h: b.h }; k === 'none' ? dashed(p, [b.x, b.y + b.h + 2], [b.x + b.w, b.y + b.h + 2], p.C.line, 4) : ledge(p, y, k ? p.C.hot : p.C.line, 5); }],
     ['.ef-lesson .ef-node + .ef-node', (p, b, e, F) => between(p, F.box(e.previousElementSibling), b, p.C.line, 4)],
-    ['.ef-arr', (p, b, e) => { const down = !e.closest('.ef-lane'), on = e.closest('.on'); down ? arrow(p, [b.cx, b.y + 1], [b.cx, b.y + b.h - 1], on ? p.C.agent : p.C.line, 4.4) : arrow(p, [b.x - 2, b.cy], [b.x + b.w + 2, b.cy], p.C.line, 4); }],
-    ['.ef-cycle', (p, b, e, F) => { const on = e.closest('.on'), c = on ? p.C.agent : p.C.line, n = [...e.querySelectorAll('.ef-node')].map(F.box), a = n[0], z = n[n.length - 1], x = b.x + 7, P = [[z.x - 6, z.cy], [x + 5, z.cy], [x, z.cy - 6], [x, a.cy + 6], [x + 5, a.cy]]; if (on) { p.path(P, 4.4, c); arrow(p, [x + 3, a.cy], [a.x - 1, a.cy], c, 4.4); } else { along(p, trace2(P), c, 4); cross(p, x, (a.cy + z.cy) / 2, 1, p.C.hot); } }],
-    ['.ef-lane', (p, b, e, F) => { const n = F.box(e.firstElementChild), i = [...e.parentElement.children].indexOf(e); face(p, n.x + 12, n.cy, 9.5, p.C[['agent', 'moss', 'sun', 'hot'][i % 4]], { look: [.6, 0] }); }],
+    ['.ef-arr', (p, b, e) => { const down = !e.closest('.ef-lane'), on = e.closest('.on'); down ? arrow(p, [b.cx, b.y + 1], [b.cx, b.y + b.h - 1], on ? p.C.hot : p.C.line, 4.4) : arrow(p, [b.x - 2, b.cy], [b.x + b.w + 2, b.cy], p.C.line, 4); }],
+    ['.ef-cycle', (p, b, e, F) => { const on = e.closest('.on'), c = on ? p.C.hot : p.C.line, n = [...e.querySelectorAll('.ef-node')].map(F.box), a = n[0], z = n[n.length - 1], x = b.x + 7, P = [[z.x - 6, z.cy], [x + 5, z.cy], [x, z.cy - 6], [x, a.cy + 6], [x + 5, a.cy]]; if (on) { p.path(P, 4.4, c); arrow(p, [x + 3, a.cy], [a.x - 1, a.cy], c, 4.4); } else { along(p, trace2(P), c, 4); cross(p, x, (a.cy + z.cy) / 2, 1, p.C.hot); } }],
+    ['.ef-lane', (p, b, e, F) => { const n = F.box(e.firstElementChild); face(p, n.x + 12, n.cy, 9.5, p.C.agent, { look: [.6, 0] }); }],
     // One model between what goes in and what comes out. On a phone they are stacked, with the name of the model in between.
     ['.ef-ends', (p, b, e, F) => {
       const [A, , M, , Z] = [...e.children], m = F.box(M), r = Math.min(m.w * .36, m.h * .34, 44), x = m.cx, y = m.y + r + 4, stacked = F.box(A).y + F.box(A).h < m.y + 4;
@@ -113,7 +114,7 @@
     ['.ef-f-output .ef-chain', (p, b, e, F) => { const n = F.box(e.firstElementChild); p.agent(n.cx - n.w * .5 + 22, n.y + n.h / 2 - 5, 15, { look: [.5, .5] }); }],
 
     // The state it is in, among the states of every task seen so far.
-    ['.ef svg .halo', (p, b, e, F) => along(p, trace(F, e, 6), p.C.agent, 3)],
+    ['.ef svg .halo', (p, b, e, F) => along(p, trace(F, e, 6), p.C.hot, 3)],
     ['.ef svg .f', (p, b) => p.dot(b.cx, b.cy, b.w * .42, p.C.line, p.B)],
     ['.ef svg .s', (p, b) => p.dot(b.cx, b.cy, b.w * .56, p.C.agent, p.B)],
     ['.ef svg .ring', (p, b) => face(p, b.cx, b.cy, Math.min(12, b.w * .62), p.C.hot, { look: [0, -.4] })],
@@ -121,7 +122,7 @@
     // The chain, and the model that hangs from it.
     ['.ef-hang .hook', (p, b) => { p.bar([b.x, b.y + 1], [b.x + b.w, b.y + 1], 6, p.C.line, { seed: 2 }); p.bar([b.cx, b.y], [b.cx, b.y + b.h], 4, p.C.line, { seed: 3 }); }],
     ['.ef-hang .w', (p, b, e, F) => { const l = F.box(e.querySelector('line')), r = F.box(e.querySelector('rect')); const R = r.h * .62, dead = e.closest('.fall'); p.bar([l.cx, l.y - 2], [l.cx, r.cy - R + 3], 3.6, p.C.line, { seed: 5 }); dead ? face(p, l.cx, r.cy, R, p.C.line, { shut: true, eye: p.C.eye }) : p.agent(l.cx, r.cy, R, { look: [.5, -.3] }); }],
-    ['.ef-hang ellipse', (p, b, e, F) => { const bad = e.parentElement.classList.contains('broken'), P = trace(F, e, 5), n = P.length; if (!bad) { p.path(P, 6.6, p.C.agent); return; } p.path(P.slice(Math.round(n * .1), Math.round(n * .84)), 6.6, p.C.hot); }],
+    ['.ef-hang ellipse', (p, b, e, F) => { const bad = e.parentElement.classList.contains('broken'), P = trace(F, e, 5), n = P.length; if (!bad) { p.path(P, 6.6, p.C.body); return; } p.path(P.slice(Math.round(n * .1), Math.round(n * .84)), 6.6, p.C.hot); }],
 
     // Everything the world makes comes from one rule; pressed back together, the rule is what is left.
     ['.ef-f-world .ef-bb-svg', (p, b) => {
@@ -143,7 +144,7 @@
     }],
     // What was sampled is what comes out: a whole face, or a crooked one in a corner of the world.
     ['.ef-f-slice .ef-bb-svg', (p, b, e, F) => {
-      const C = p.C, [world, made] = e.querySelectorAll('path'), warm = made.classList.contains('bb-wf'), P = trace(F, made, 6), m = F.box(made), r = Math.min(m.w, m.h) / 2; along(p, trace(F, world, 5), C.line, 3.2); p.fill(P, warm ? C.hot : C.agent);
+      const C = p.C, [world, made] = e.querySelectorAll('path'), warm = made.classList.contains('bb-wf'), P = trace(F, made, 6), m = F.box(made), r = Math.min(m.w, m.h) / 2; along(p, trace(F, world, 5), C.line, 3.2); p.fill(P, C.agent);
       for (const c of e.querySelectorAll('circle')) { const d = F.box(c); if (Math.hypot(d.cx - m.cx, (d.cy - m.cy) * 1.2) > r * .5 || d.cy > m.cy + r * .3) p.dot(d.cx, d.cy, Math.max(1.7, d.w * .42), C.paper, p.B); }
       for (const s of [-1, 1]) p.dot(m.cx + s * r * (warm ? .3 : .27), m.cy - r * .1 + (warm ? s * r * .08 : 0), r * (warm ? .13 : .1), C.dark, p.B); warm ? p.bar([m.cx - r * .2, m.cy + r * .33], [m.cx + r * .24, m.cy + r * .22], r * .09, C.dark, { on: p.B }) : p.bar([m.cx - r * .13, m.cy + r * .2], [m.cx + r * .13, m.cy + r * .2], r * .06, C.dark, { on: p.B });
     }],
@@ -160,7 +161,7 @@
     }],
 
     // The records: how many got as far as each step, and the run itself.
-    ['.gf-step', (p, b, e) => { const c = e.classList; c.contains('gf-empty') ? voided(p, b, p.C.agent, 3) : ledge(p, b, c.contains('gf-hi') ? p.C.agent : p.C.line, 5, 0); }],
+    ['.gf-step', (p, b, e) => { const c = e.classList; c.contains('gf-empty') ? voided(p, b, p.C.hot, 3) : ledge(p, b, c.contains('gf-hi') ? p.C.hot : p.C.line, 5, 0); }],
     ['.gf-replay', (p, b) => frame(p, { x: b.x + 4, y: b.y + 4, w: b.w - 8, h: b.h - 8 }, p.C.line, 4)],
     ['.gf-say', (p, b, e) => { const own = +e.closest('.gf-pane').dataset.i > 0; p.bar([b.x + 1, b.y + 2], [b.x + 1, b.y + b.h - 2], 5, own ? p.C.agent : p.C.line, { seed: 4 }); if (own) p.agent(b.x + b.w - 20, b.y - 18, 14, { look: [-.6, .5] }); }],
     ['.gf-q', (p, b, e) => p.bar([b.x + 1, b.y + 2], [b.x + 1, b.y + b.h - 2], 5, e.classList.contains('gf-q-muted') ? p.C.line : p.C.agent, { seed: 4 })],
@@ -169,15 +170,15 @@
     ['.ef-canvas canvas', (p, b) => frame(p, b, p.C.paper, 7)],
     ['.ef-codebox', (p, b) => frame(p, b, p.C.line, 4)],
 
-    // Data charts (Vega draws the axes and the words): bars, lines, rules and points. The first series is blue, the
-    // second orange, the third grey, in the plot and in the legend.
-    ['.vega-embed .role-mark.mark-rect path', (p, b) => { if (b.h > 90) for (let x = b.x + 8; x < b.x + b.w - 10; x += 15) p.bar([x, b.y + b.h - 4], [x + 12, b.y + b.h - 22], 2, p.C.faint, { seed: x }); else if (b.w > 1) block(p, b, p.C.agent, p.A, 1.6); }],
+    // Data charts (Vega draws the axes and the words): bars, lines, rules and points. The first series is the one the figure
+    // is about: orange, with the agent on it at the step the slider is at. The second is plain, the third grey.
+    ['.vega-embed .role-mark.mark-rect path', (p, b) => { if (b.h > 90) for (let x = b.x + 8; x < b.x + b.w - 10; x += 15) p.bar([x, b.y + b.h - 4], [x + 12, b.y + b.h - 22], 2, p.C.faint, { seed: x }); else if (b.w > 1) block(p, b, p.C.paper, p.A, 1.6); }],
     ['.vega-embed .role-mark.mark-rule line', (p, b, e) => dashed(p, [b.x, b.y], [b.x + b.w, b.y + b.h], e.getAttribute('stroke') === '#8A9099' ? p.C.line : p.C.hot, 2.8, p.B)],
     ['.vega-embed .role-mark.mark-line path', (p, b, e, F) => p.path(trace(F, e, 4), 4.4, p.C[SERIES[nth(e, F, '.role-mark.mark-line path')]])],
     ['.vega-embed .role-legend-symbol path', (p, b, e, F) => p.bar([b.cx - 9, b.cy], [b.cx + 5, b.cy], 4.4, p.C[SERIES[nth(e, F, '.role-legend-symbol path')]], { on: p.B })],
-    ['.vega-embed .role-mark.mark-symbol path', (p, b, e, F) => face(p, b.cx, b.cy, 7.5, p.C[SERIES[nth(e, F, '.role-mark.mark-symbol path')]])],
+    ['.vega-embed .role-mark.mark-symbol path', (p, b, e, F) => { const i = nth(e, F, '.role-mark.mark-symbol path'); i ? p.dot(b.cx, b.cy, 5, p.C[SERIES[i]], p.B) : face(p, b.cx, b.cy, 9.5, p.C.agent, { look: [.5, 0] }); }],
   ];
-  const SERIES = ['agent', 'hot', 'line'], nth = (e, F, q) => [...F.host.querySelectorAll(q)].indexOf(e) % 3;
+  const SERIES = ['hot', 'body', 'line'], nth = (e, F, q) => [...F.host.querySelectorAll(q)].indexOf(e) % 3;
   const trace2 = P => { const o = []; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)); for (let j = i > 1 ? 1 : 0; j <= n; j++) o.push([lerp(a[0], b[0], j / n), lerp(a[1], b[1], j / n)]); } return o; };
 
   // ---------- One canvas behind the words of each figure, drawn when the reader comes near, again when it changes ----------

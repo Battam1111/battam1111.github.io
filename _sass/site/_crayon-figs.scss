@@ -112,11 +112,18 @@
 .ck .ef-hang :is(ellipse, .hook, .w line, .w rect), .ck :is(.halo, .s, .f, .ring), .ck :is(.ef-bb-svg, .sm-svg) { opacity: 0; }
 .ck .ef-hang .w text { text-anchor: start; }
 .ck .vega-embed :is(.role-mark.mark-rect, .role-mark.mark-rule, .role-mark.mark-line, .role-mark.mark-symbol, .role-legend-symbol) { opacity: 0; }
-/* The rule goes out of the world, the model takes it back in: the words take the colours of what they are over. */
-.ck .ef-bb-dir .a { color: var(--ef-warm); }
-.ck .ef-bb-dir .w { color: var(--accent); }
+/* One meaning per colour, as in the films (06_tools/film/STYLE.md of the films): blue is the model and what it does, and
+   nothing else; orange is the one to look at; the rest is plain. The words follow the drawing. A slider and a button keep
+   the accent of the site: they are to be touched. */
+.gf { --ef-warm: #9c401c; }
+:root[data-theme="dark"] .gf { --ef-warm: var(--hot); }
+.ck .ef-tile:not(.dead) .v { color: var(--ink); }
+.ck :is(.ef-pane.on h4, .ef-pane.on .ef-back, .ef-tile:not(.dead):last-child .v, .ef-brow.on .l, .ef-brow.on .n, .ef-model ~ .ef-via, .ef-bb-dir .w, .ef-fork .tk.hi b), .ck.gf-ladders :is(.gf-hi, .gf-empty) .gf-n { color: var(--ef-warm); }
+.ef-f-strokes .ck .ef-tile:first-child .v { color: var(--ef-warm); }
+.ef-f-strokes .ck .ef-tile:last-child .v { color: var(--ink); }
+.ck .ef-node.on { color: var(--ink); }
+.ck :is(.ef-via, .ef-bb-dir .a) { color: var(--ink-2); }
+.ck .ef-bb-pill.a { color: var(--ink-2); background: var(--surface-2); }
 .ck .sm-ruler .hi { color: #23201c; }
-.ef-fork { --ef-warm: #9c401c; }
-:root[data-theme="dark"] .ef-fork { --ef-warm: var(--hot); }
-.ck .ef-fork .tk.hi b { background: none; color: var(--ef-warm); }
+.ck .ef-fork .tk.hi b { background: none; }
 @media print { .ck-under { display: none; } }
