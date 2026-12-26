@@ -6,13 +6,15 @@
 #          `work` (the name there) and `kind` (paper or code); the paper or project links it with `film: <slug>`
 #          (about.md, papers.bib).
 #   who    its character, one of CAST in assets/js/line.js.
-#   zh/en  its title. Every film is listed under the one that is playing, in this order (_includes/films.liquid).
+#   zh/en  its title, the one it goes by wherever it is posted: when it changes there, it changes here, and the share
+#          cards of its essay (assets/og/), which carry it, are cut again. Every film is listed under the one that is
+#          playing, in this order (_includes/films.liquid).
 #   line   one picture out of the essay, under its title on the home page: a scene or a quote, never a maxim.
 #   secs   how long each version is; tools/check_site.py holds the numbers on the pages against the files.
 - slug: being-above-others
   who: crowd
   zh: 做人上人还有意义吗？
-  en: This Chinese character is one person standing on two others
+  en: Is being above others still worth it?
   line:
     zh: 旁边摆着一台计算器，两个人还在比谁心算快。
     en: Two people competing at mental arithmetic, with a calculator sitting beside them.
@@ -21,7 +23,7 @@
 - slug: is-smart-still-worth-it
   who: price
   zh: 聪明还值钱吗？
-  en: Being smart has always had a price tag
+  en: Is being smart still worth anything?
   line:
     zh: Agent 最缺的是手脚，最高智力的工作刚好最用不上手脚。
     en: What agents lack is hands and feet, and the brainiest work needs them least.
@@ -30,7 +32,7 @@
 - slug: do-humans-need-to-learn
   who: books
   zh: 人类还需要学习吗？
-  en: Do people still need to learn?
+  en: Do humans still need to learn?
   line:
     zh: 有了汽车，人还是在跑步，只是跑的理由换了。
     en: Cars came, and people did not stop running. Only the reason changed.
@@ -38,8 +40,8 @@
   secs: { zh: 48, en: 51 }
 - slug: big-bench-world-compression
   who: chase
-  zh: 兔子追得上乌龟吗？
-  en: Feed an AI every problem in the world. Does it understand the world?
+  zh: AI 能成神吗？
+  en: Can AI become a god?
   line:
     zh: 兔子不仅能追上乌龟，还会超过它。
     en: The hare does not just catch the tortoise. It passes it.
@@ -47,8 +49,8 @@
   secs: { zh: 59, en: 57 }
 - slug: credit-assignment-outdated
   who: split
-  zh: 功劳该怎么分？
-  en: In Chinese, score and split are the same character
+  zh: Credit Assignment 过时了？
+  en: Is credit assignment outdated?
   line:
     zh: 错在第 10 轮，前面九轮做对了也跟着挨罚。
     en: It went wrong at turn 10, and nine correct turns were penalized with it.
@@ -56,8 +58,8 @@
   secs: { zh: 57, en: 55 }
 - slug: llm-input-coding-output
   who: picture
-  zh: 这个人是写出来的
-  en: This person wasn't drawn. It was written in code.
+  zh: Coding Agent 打爆一切！
+  en: Coding agents crush everything!
   line:
     zh: 画里没有存任何一个像素，存的是怎么画。
     en: The picture stores no pixels at all. It stores how to paint.
@@ -66,7 +68,7 @@
 - slug: chinese-llms-and-rl
   who: uphill
   zh: 国产大模型差在哪？
-  en: Why do Chinese AI labs struggle with reinforcement learning?
+  en: What are Chinese LLMs missing?
   line:
     zh: 先发者能用自己的模型训练自己，追赶者做不到。
     en: First movers can use their own models to train themselves, and followers cannot.
@@ -75,7 +77,7 @@
 - slug: shortcut-never-touches-grader
   who: crooked
   zh: AI 是怎么学歪的？
-  en: How an AI learned to cheat, in 128,000 practice runs
+  en: How does AI learn to cheat?
   line:
     zh: 它先写「不行，这是作弊」，几十轮后写「这是作弊，但能过测试」。
     en: First “No, that would be cheating.” Later “This is a cheat but will make the automated test pass.”
@@ -83,16 +85,16 @@
   secs: { zh: 57, en: 57 }
 - slug: c3
   who: hit
-  zh: AI 干砸了是谁的锅？
-  en: When AI agents fail together, whose fault is it?
+  zh: ICLR 2027：轨迹即状态！
+  en: "ICLR 2027: The Trace Is the State!"
   secs: { zh: 52, en: 50 }
   kind: paper
   work: The Trace Is the State
   href: https://arxiv.org/abs/2603.06859
 - slug: vmaxrl
   who: eight
-  zh: 一张显卡八遍一起跑
-  en: One GPU, eight training runs, 9.34x the speed
+  zh: 一张显卡吃下八级大狂风！
+  en: One GPU eats eight runs at once!
   secs: { zh: 38, en: 40 }
   kind: code
   work: VmaxRL
