@@ -85,7 +85,7 @@
       const h = pupil.P.habits(), k = h.indexOf(Math.max(...h)), got = h[k] > .5 ? k : -1, o = { n: given, act: T.acts[ACTS[k]] }; pupil.got = got; pupil.from = pupil.x1; pupil.off = clock; out.push(pupil); pupil = null; air.length = 0; aside('');
       if (lap === 1) { say(fill(got === HOP ? T.r1 : T.r1_other, o), T.r2_go); far = 1; walk = clock + .5; lap = 2; due = clock + 1.6; tell('play-treat-far'); }
       else if (lap === 2) { say(fill(got === HOP ? T.r2_hop : got < 0 ? T.r2_none : T.r2, o), T.r3_go); lap = 3; due = clock + 1.6; }
-      else { say(fill(T.r3, o), T.end); done = clock; acts([['free', T.free], ['again', T.again]]); names.hidden = false; tell('play-treat-done'); }
+      else { say(fill(T.r3, o), T.end); done = clock; acts([['free', T.free], ['again', T.again]]); names.hidden = false; head.querySelector('.stand__who')?.act?.(); tell('play-treat-done'); } // the character beside the title is "to divide": it does
     }
 
     // ---------- A treat ----------

@@ -1,9 +1,10 @@
+/*! games: kept in the built file, so that a preview can lay a newer version of this part over it */
 /* The games on the line (assets/js/games). A game takes the place of the words beside the line and gives them back when it
    is put away: its own words on the left, the rest and the ways out on the right, and pads for the thumbs between the line
    and the hand on a touch screen. At the head of an essay the line goes down first and makes room for a stage. Plain CSS,
    so a browser can take it as it is. */
 @layer components {
-  .env__bar.is-turn > :not(.turn__text, .turn__pads, .turn__side, .stand__names) { display: none; }
+  .env__bar.is-turn > :not(.turn__text, .turn__pads, .turn__side, .stand__names, .stand__rules) { display: none; }
   .env.is-played canvas { cursor: default; }
   .turn__text:focus { outline: 0; }
   .turn__side button { white-space: nowrap; }
@@ -49,6 +50,17 @@
     .turn__side > span:first-child { min-height: 1.6em; }
     button { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-line); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
     button:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
+
+    /* The rules of "Set the rules": a list to tick. The one just offered is in the accent colour until it is ticked. */
+    .stand__rules { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 1.6em; margin: 0; padding: 0; list-style: none; }
+    .stand__rules li { margin: 0; }
+    .stand__rules button { display: inline-flex; align-items: baseline; gap: 0.55em; padding: 4px 0; color: var(--ink-3); text-align: left; text-decoration: none; }
+    .stand__rules button::before { content: ""; flex: none; width: 0.8em; height: 0.8em; translate: 0 0.06em; border: 1.5px solid currentColor; border-radius: 3px; }
+    .stand__rules button[aria-pressed="true"] { color: var(--ink-2); }
+    .stand__rules button[aria-pressed="true"]::before { background: linear-gradient(currentColor, currentColor) center / 0.42em 0.42em no-repeat; }
+    .stand__rules .is-new { color: var(--accent); }
+    .stand__rules button:disabled { cursor: default; }
+    @media (hover: hover) { .stand__rules button:enabled:hover { color: var(--accent); } }
   }
   @media (prefers-reduced-motion: no-preference) {
     .stand__ground { transition: height 420ms cubic-bezier(0.3, 0.1, 0.2, 1); }
@@ -63,6 +75,8 @@
   @media (pointer: coarse) {
     .turn__pads { display: grid; gap: 12px; grid-column: 1 / -1; }
     .env__bar:has([data-turn="again"], [data-turn="send"]:not(.stand__bar *), [data-turn="g0"], [data-turn="teach"]) > .turn__pads { display: none; }
+    .turn__pads:empty { display: none; }
+    .stand__bar .stand__rules button { padding: 9px 0; }
     .turn__side .env__acts { flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     :is(.env, .stand__bar) .turn__side button { padding: 9px 15px; border: 1.5px solid var(--rule-strong); border-radius: 9px; text-decoration: none; }
   }
@@ -72,7 +86,7 @@
     .stand { --stage: 238px; }
     .stand__door { bottom: 9px; left: 74px; width: 130px; height: 138px; }
     .stand.is-played .stand__who { visibility: hidden; }
-    .stand__bar { grid-template-columns: minmax(0, 1fr); .turn__text { min-height: 6.4em; } }
+    .stand__bar { grid-template-columns: minmax(0, 1fr); .turn__text { min-height: 6.4em; } .turn__text:has(+ .stand__rules) { min-height: 4.8em; } }
   }
 
   @media print { .stand__door, .stand__stage, .stand__bar { display: none; } }
@@ -81,3 +95,4 @@
 @keyframes turn-bit {
   to { opacity: 1; }
 }
+/*! end of games */

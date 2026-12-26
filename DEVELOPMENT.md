@@ -168,8 +168,35 @@ One line of crayon runs through the site: the line is the environment, and every
 - A film opens in place, with all the others under it (`_includes/films.liquid` writes the list into every page). Its
   address on this site is `<any page>#film=<slug>`; a ground the reader drew is `/#ground=<65 letters>`.
 - What readers do with it is counted once per page view as GoatCounter events: `line-draw`, `line-redraw`, `line-coin`,
-  `line-share`, `film-<slug>`.
+  `line-share`, `film-<slug>`; the games add `play-<game>`.
 - With "reduce motion" the dot has already learned and stands at the flag, and nothing moves.
+
+### The games on the line (`assets/js/games/`, `_sass/site/_play.scss`)
+
+Small games behind a second action. The reader is the environment, or stands in for the agent, and every one ends on who
+made the environment what it is ("Don't blame the dot. You put that coin there.").
+
+| Game | Where | Way in | Address |
+|---|---|---|---|
+| `turn` Your turn | the line of the home page, and the small line in Crooked Environments | "Your turn" beside the status once the reader has seen the dot reach the flag; or a press on the dot | `/#turn` |
+| `whose` Whose fault | the same line, flat | "Try It" on the card of The Trace Is the State (`try: whose` in `about.md`) | `/#whose` |
+| `treat` Treat | the head of Is Credit Assignment Outdated? | the character beside the title | `<essay>#treat` |
+| `rules` Set the rules | the head of Crooked Environments, Crooked Agents | the character beside the title | `<essay>#rules` |
+
+- Two tests before one is added: it must not work on anybody else's home page, and it must be possible to say what the
+  reader believes on entering and which action of their own overturns it. No scores are kept and nothing is staged: every
+  number on the screen is worked out in the browser while the reader looks on.
+- A game is fetched when it is asked for: `kit.js` (numbers and arrows in crayon, the words beside the stage, the pads for
+  thumbs, the stage at the head of an essay) and then its own file. Which essay has which game is in `_data/games.yml`;
+  the words are in `_data/words.yml`, under `line.js.<name>` for the home page and `games.<name>` for the essays. Do not
+  name a key there `no`, `yes`, `on` or `off`: YAML reads those as true or false.
+- A game on the line is `play({ root, cv, s, w, geo, T, lang, link, leave })`, one at the head of an essay is
+  `play({ head, T, lang, link, leave })`. Both return `{ close, peek }`: Escape closes, `peek()` is for the checks. What
+  a reader sends to a friend travels in the address: `#turn=` a ground, a coin and points, `#whose=` a tower, `#treat=` a
+  trained pupil, `#rules=` a room and its rules.
+- Counted as GoatCounter events, once per page view: `play-<game>`, and a few more per game (`tell(` in its file). Nothing
+  about the player is recorded.
+- A browser with "reduce motion" plays them too: the hops go, the moves stay.
 
 ### The two instruments (`_sass/site/_viz.scss`)
 
