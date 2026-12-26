@@ -6,6 +6,7 @@ date: 2026-07-03
 description: "Models became trainable; the environment never got that deal. Today it is not even a single thing. What it takes to change that, laid out as a stack of problems, and why the ceiling moves if the stack gets built."
 tags: [research, training-environments, roadmap, framing]
 categories: [research]
+character: ground
 ---
 
 Models became trainable. The sentence sounds trivial, but it is the single fact behind a decade of progress: give a system a signal for how it is doing and a way to improve on it, and scale does the rest. The environment a model learns in never got that deal.

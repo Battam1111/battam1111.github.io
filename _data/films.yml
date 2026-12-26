@@ -1,14 +1,66 @@
 # The one-minute films (made by the self-media window, SelfMedia/03_content/<essay>/film/). A film is four files,
-# assets/video/<name>/{zh,en}.{mp4,jpg}: portrait 720x1280 with the subtitles in the picture, and its cover.
-# Named after a post's slug, it is placed in that post, in all three languages, right before the first section heading
-# (_layouts/post.liquid). The others are linked from the paper or project they belong to (about.md `film`, papers.bib `film`).
-- shortcut-never-touches-grader
-- llm-input-coding-output
-- chinese-llms-and-rl
-- credit-assignment-outdated
-- big-bench-world-compression
-- do-humans-need-to-learn
-- is-smart-still-worth-it
-- being-above-others
-- c3
-- vmaxrl
+# assets/video/<slug>/{zh,en}.{mp4,jpg}: portrait 720x1280 with the subtitles in the picture, and its cover. Chinese
+# pages play the Chinese one, English and Japanese pages the English one.
+#   slug   the address of the essay it belongs to: the essay then shows it by itself (_layouts/post.liquid), and it
+#          brings the essay its character in the lists. A film without an essay says where it leads instead: `href`,
+#          `work` (the name there) and `kind` (paper or code); the paper or project links it with `film: <slug>`
+#          (about.md, papers.bib).
+#   who    its character, one of CAST in assets/js/line.js.
+#   zh/en  its title. Every film is listed under the one that is playing, in this order (_includes/films.liquid).
+#   secs   how long each version is; tools/check_site.py holds the numbers on the pages against the files.
+- slug: being-above-others
+  who: crowd
+  zh: 做人上人还有意义吗？
+  en: This Chinese character is one person standing on two others
+  secs: { zh: 56, en: 59 }
+- slug: is-smart-still-worth-it
+  who: price
+  zh: 聪明还值钱吗？
+  en: Being smart has always had a price tag
+  secs: { zh: 61, en: 62 }
+- slug: do-humans-need-to-learn
+  who: books
+  zh: 人类还需要学习吗？
+  en: Do people still need to learn?
+  secs: { zh: 48, en: 51 }
+- slug: big-bench-world-compression
+  who: chase
+  zh: 兔子追得上乌龟吗？
+  en: Feed an AI every problem in the world. Does it understand the world?
+  secs: { zh: 59, en: 57 }
+- slug: credit-assignment-outdated
+  who: split
+  zh: 功劳该怎么分？
+  en: In Chinese, score and split are the same character
+  secs: { zh: 57, en: 55 }
+- slug: llm-input-coding-output
+  who: picture
+  zh: 这个人是写出来的
+  en: This person wasn't drawn. It was written in code.
+  secs: { zh: 60, en: 59 }
+- slug: chinese-llms-and-rl
+  who: uphill
+  zh: 国产大模型差在哪？
+  en: Why do Chinese AI labs struggle with reinforcement learning?
+  secs: { zh: 62, en: 63 }
+- slug: shortcut-never-touches-grader
+  who: crooked
+  zh: AI 是怎么学歪的？
+  en: How an AI learned to cheat, in 128,000 practice runs
+  secs: { zh: 57, en: 57 }
+- slug: c3
+  who: hit
+  zh: AI 干砸了是谁的锅？
+  en: When AI agents fail together, whose fault is it?
+  secs: { zh: 52, en: 50 }
+  kind: paper
+  work: The Trace Is the State
+  href: https://arxiv.org/abs/2603.06859
+- slug: vmaxrl
+  who: eight
+  zh: 一张显卡八遍一起跑
+  en: One GPU, eight training runs, 9.34x the speed
+  secs: { zh: 38, en: 40 }
+  kind: code
+  work: VmaxRL
+  href: https://github.com/Battam1111/VmaxRL

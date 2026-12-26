@@ -1,71 +1,31 @@
 ---
 layout: default
 ---
-{% assign year = page.date | date: '%Y' %}
-{% assign tags = page.tags | join: '' %}
-{% assign categories = page.categories | join: '' %}
-{% assign url_beginning = page.url | slice: 0, 6 %}
-
+{% comment %}
+  An essay. Its title stands on the crayon line with its character at the right (essay-who.liquid); under the line the
+  date, the length and the film. Then the text, the citation, and at the end two more essays and who wrote this one.
+{% endcomment %}
 {% if page._styles %}
   <!-- Page/Post style -->
   <style type="text/css">
     {{ page._styles }}
   </style>
 {% endif %}
+{% assign w = site.data.words[site.active_lang] %}
+{% assign film = site.data.films | where: 'slug', page.slug | first %}
 
 <div class="post single-post">
-  <header class="post-header">
+  <header class="post-header stand" data-acts>
     {% comment %} One file per language (jekyll-polyglot), so the title is already in the language of the build. {% endcomment %}
     <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-byline">
-    <p class="post-meta">
-      <span lang="en">Created on {{ page.date | date: '%B %d, %Y' }}</span><span lang="zh">{{ page.date | date: '%Y年%-m月%-d日' }} 发布</span><span lang="ja">{{ page.date | date: '%Y年%-m月%-d日' }} 公開</span>
-      {% if page.author %}by {{ page.author }}{% endif %}
-      {% assign last_date = page.last_modified_at | default: page.last_updated %}
-      {% if last_date %}<span lang="en">, last updated on {{ last_date | date: '%B %d, %Y' }}</span><span lang="zh">，最后更新 {{ last_date | date: '%Y年%-m月%-d日' }}</span><span lang="ja">、最終更新 {{ last_date | date: '%Y年%-m月%-d日' }}</span>{% endif %}
-      {% if page.meta %}• {{ page.meta }}{% endif %}
-    </p>
-    <p class="post-tags">
-      {% if url_beginning == '/blog/' and site.blog_archive_links %}
-        <a href="{{ year | prepend: '/blog/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-      {% else %}
-        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-      {% endif %}
-      {% if tags != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for tag in page.tags %}
-          {% if url_beginning == '/blog/' and site.blog_archive_links %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-          {% else %}
-            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-
-      {% if categories != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for category in page.categories %}
-          {% if url_beginning == '/blog/' and site.blog_archive_links %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"> <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}</a>
-          {% else %}
-            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-    </p>
-    </div>
+    <div class="stand__ground"><canvas class="stand__line" data-line aria-hidden="true"></canvas><canvas class="stand__who" data-who="{% include essay-who.liquid post=page %}" aria-hidden="true"></canvas></div>
+    <p class="stand__meta">{% include essay-date.liquid date=page.date %} · {% include essay-meta.liquid post=page %}</p>
   </header>
 
   <article class="post-content">
     <div id="markdown-content">
-      {% comment %} A post with a film (_data/films.yml) shows it after its opening paragraphs, before the first section. {% endcomment %}
-      {% if site.data.films contains page.slug %}
+      {% comment %} The film comes after the opening paragraphs, before the first section. {% endcomment %}
+      {% if film %}
         {% capture film_then_section %}{% include film.liquid %}<h2{% endcapture %}
         {{ content | replace_first: '<h2', film_then_section }}
       {% else %}
@@ -85,4 +45,32 @@ layout: default
     </div>
   {% endif %}
 
+  {% comment %} Read next: the two essays with a film that came before this one; at the oldest ones, the newest two. {% endcomment %}
+  {% assign after_this = false %}
+  {% assign newer = '' | split: '' %}
+  {% assign older = '' | split: '' %}
+  {% for post in site.posts %}
+    {% if post.slug == page.slug %}{% assign after_this = true %}{% continue %}{% endif %}
+    {% assign post_film = site.data.films | where: 'slug', post.slug | first %}
+    {% unless post_film %}{% continue %}{% endunless %}
+    {% if after_this %}{% assign older = older | push: post %}{% else %}{% assign newer = newer | push: post %}{% endif %}
+  {% endfor %}
+  {% assign next_two = older | concat: newer %}
+  <section class="after">
+    <h2 class="section-title section-title--more"><span>{{ w.next }}</span><a class="section-more" href="{{ '/blog/' | relative_url }}">{{ w.all_essays }} →</a></h2>
+    <ul class="cast">
+      {% for post in next_two limit: 2 %}{% include cast-cell.liquid post=post turn=forloop.index0 %}{% endfor %}
+    </ul>
+    {% comment %} With the platforms that readers of this language use. {% endcomment %}
+    <div class="after__who">
+      <img src="/assets/img/prof_pic-480.webp" alt="" width="78" height="104" loading="lazy">
+      <p><strong>{{ w.name }}</strong><br>{{ w.about }}<br><a href="{{ '/' | relative_url }}">{{ w.home }}</a> · <a href="https://x.com/{{ site.data.socials.x_username }}">X</a>
+        {%- case site.active_lang -%}
+          {%- when 'zh' %} · <a href="https://space.bilibili.com/8378592">B站</a> · 公众号 BattamLab
+          {%- when 'ja' %} · <a href="https://www.youtube.com/@battam">YouTube</a>
+          {%- else %} · <a href="https://www.youtube.com/@battam">YouTube</a> · <a href="{{ site.linkedin_url }}">LinkedIn</a>
+        {%- endcase -%}
+      </p>
+    </div>
+  </section>
 </div>

@@ -1,0 +1,12 @@
+{%- comment -%}
+  The crayon line as an environment: the dot on it learns in the reader's browser (assets/js/line.js). On the home page
+  it runs from edge to edge; {% raw %}{% include line.liquid figure=true %}{% endraw %} is the same line as a figure of an
+  essay. Its words are in _data/words.yml. One line of HTML, so Markdown leaves it alone. (A name assigned in an include
+  is seen by the page after it, so this one has its own.)
+{%- endcomment -%}
+{%- assign line_words = site.data.words[site.active_lang].line -%}
+{%- if include.figure -%}
+<figure class="gf env" data-env><canvas role="img" aria-label="{{ line_words.aria }}"></canvas><div class="env__bar" data-width><p data-when="plain">{{ line_words.small }}</p><p data-when="coin" hidden>{{ line_words.coin }}</p><p data-when="bent" hidden>{{ line_words.small_bent }}</p><p class="env__say"><span data-say></span><span class="env__acts"> <button type="button" data-do="over">{{ line_words.over }}</button></span></p></div><script type="application/json">{{ line_words.js | jsonify }}</script></figure>
+{%- else -%}
+<section class="env" data-env data-shared><canvas role="img" aria-label="{{ line_words.aria }}"></canvas><div class="env__bar" data-width><p data-when="plain">{{ line_words.say }}</p><p data-when="coin" hidden>{{ line_words.coin }}</p><p data-when="bent" hidden>{{ line_words.bent }}</p><p class="env__say"><span data-say></span><span class="env__acts"> <button type="button" data-do="share" hidden>{{ line_words.js.share }}</button> <button type="button" data-do="over">{{ line_words.over }}</button></span></p><p class="env__how" data-how hidden>{{ line_words.how }}</p></div><script type="application/json">{{ line_words.js | jsonify }}</script></section>
+{%- endif -%}

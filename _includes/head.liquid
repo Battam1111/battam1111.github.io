@@ -67,8 +67,8 @@
   <link rel="alternate" hreflang="{{ l }}" {% static_href %}href="{{ site.url }}{{ site.baseurl }}{% if l != site.default_lang %}/{{ l }}{% endif %}{{ page_path }}"{% endstatic_href %}>
 {% endfor %}
 <link rel="alternate" hreflang="x-default" {% static_href %}href="{{ site.url }}{{ site.baseurl }}{{ page_path }}"{% endstatic_href %}>
-<!-- The Notes feed of this language (jekyll-feed writes one per language build). -->
-<link rel="alternate" type="application/atom+xml" title="{{ site.first_name }} {{ site.last_name }}, Notes" {% static_href %}href="{{ site.url }}{{ site.baseurl }}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}/feed.xml"{% endstatic_href %}>
+<!-- The feed of the essays in this language (jekyll-feed writes one per language build). -->
+<link rel="alternate" type="application/atom+xml" title="{{ site.first_name }} {{ site.last_name }}, {{ site.data.words[site.active_lang].essays }}" {% static_href %}href="{{ site.url }}{{ site.baseurl }}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}/feed.xml"{% endstatic_href %}>
 
 {% if site.goatcounter_username and site.goatcounter_username != "" %}
   <!-- GoatCounter: privacy-friendly, cookieless analytics (no PII). -->

@@ -1,0 +1,628 @@
+// The crayon line that runs through the site, and everything that stands on it: the small environment under the first
+// screen, the characters of the essays, the line under an essay's title, the screening room of the films, and the page
+// that is not there. The drawings themselves are made by assets/js/line.js, in the colours --ck-* of _tokens.scss.
+@layer components {
+  // ---------- The site's mark: the agent, at the left end of the bar ----------
+  .mark {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    overflow: visible;
+
+    circle {
+      fill: var(--ck-agent);
+    }
+
+    path {
+      stroke: var(--ck-dark);
+      stroke-width: 4.6;
+      stroke-linecap: round;
+      transform-origin: 16px 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mark path {
+      animation: blink 5.2s linear infinite;
+    }
+  }
+
+  // ---------- The line as an environment: the canvas from edge to edge, the words that drive it underneath ----------
+  .env {
+    position: relative;
+    margin-top: -14px;
+
+    canvas {
+      width: 100vw;
+      max-width: none;
+      height: clamp(190px, 100svh - 536px, 268px);
+      margin-left: calc(50% - 50vw);
+      touch-action: pan-y;
+      cursor: crosshair;
+    }
+
+    // A button or a link and the punctuation after it.
+    .nw {
+      white-space: nowrap;
+    }
+
+    button {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-line);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+
+      &:hover {
+        color: var(--accent-strong);
+        text-decoration-color: currentColor;
+      }
+    }
+
+    button[data-do="how"] {
+      color: var(--ink-3);
+      text-decoration-color: var(--rule-strong);
+    }
+  }
+
+  // Without scripts there is nothing to play with, so nothing is shown.
+  :root:not(.js) .env {
+    display: none;
+  }
+
+  // Two columns of a fixed width, two lines each: nothing moves when the count grows or the words change.
+  .env__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 37.5em) minmax(0, 1fr);
+    gap: 2px 40px;
+    min-height: calc(3.2em + 2px);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+
+    .env__say {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+    }
+
+    .env__how {
+      grid-column: 1 / -1;
+      max-width: 58em;
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: var(--ink-3);
+    }
+  }
+
+  .env__say > span {
+    display: block;
+  }
+
+  .env__say > .env__acts {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.1em;
+
+    button {
+      white-space: nowrap;
+    }
+  }
+
+  // ---------- The cast: one character per essay, all of them on one line ----------
+  .cast {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+    }
+
+    canvas {
+      width: 100%;
+      height: 152px;
+    }
+
+    li:hover .cast__title,
+    .cast__title:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-line);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .cast__title {
+    display: block;
+    margin: 8px 20px 0 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    text-wrap: balance;
+
+    // The whole cell is the link.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .cast__meta {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+
+    a {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding-block: 3px;
+    }
+  }
+
+  // ---------- The list of essays: a character per row ----------
+  .shelf {
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      column-gap: 36px;
+      align-items: end;
+      padding-top: 18px;
+    }
+
+    canvas {
+      width: 200px;
+      height: 150px;
+    }
+
+    li:hover .shelf__title {
+      color: var(--accent);
+    }
+  }
+
+  // The rule goes on from the crayon line, at its height.
+  .shelf__body {
+    min-height: 126px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .shelf__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .shelf__text {
+    display: block;
+    max-width: 40em;
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
+
+  // ---------- The head of an essay: its title and its character stand on the line ----------
+  .stand h1 {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding-bottom: 14px;
+  }
+
+  .stand__ground {
+    position: relative;
+    height: 56px;
+  }
+
+  .stand__line {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    max-width: none;
+    height: 56px;
+    pointer-events: none;
+  }
+
+  .stand__who {
+    position: absolute;
+    bottom: 3px;
+    left: calc(50% + var(--col) / 2 + 52px + min(264px, 50vw - var(--col) / 2 - 84px) / 2);
+    width: 264px;
+    height: 178px;
+    translate: -50% 0;
+  }
+
+  .stand__meta {
+    max-width: var(--col);
+    margin: 0 auto var(--space-6);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+  }
+
+  @media (min-width: 760px) and (max-width: 1239.98px) {
+    .stand h1 {
+      padding-right: 176px;
+    }
+
+    .stand__who {
+      left: calc(50% + min(var(--col), 100%) / 2 - 78px);
+      width: 190px;
+    }
+  }
+
+  // ---------- The end of an essay: somewhere to go, and who wrote it ----------
+  .after {
+    max-width: var(--col);
+    margin: var(--space-8) auto 0;
+
+    .cast {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cast__title {
+      font-size: 1.125rem;
+    }
+  }
+
+  .after__who {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin-top: var(--space-7);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+
+    img {
+      width: 78px;
+      height: 104px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    strong {
+      color: var(--ink);
+    }
+  }
+
+  // ---------- The screening room of the films: always the blackboard (its colours are in _tokens.scss) ----------
+  .cinema {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: var(--bg);
+    color: var(--ink);
+
+    &[open] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    &::backdrop {
+      background: #1f1c19;
+    }
+
+    video {
+      grid-column: 2;
+      height: calc(100dvh - 176px);
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      background: #181512;
+
+      &:focus-visible {
+        outline-offset: 4px;
+      }
+    }
+  }
+
+  .cinema__room {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 44px;
+    align-items: center;
+    min-height: 0;
+    padding: 28px 32px 6px;
+  }
+
+  .cinema__side {
+    max-width: 22rem;
+
+    h2 {
+      font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+      line-height: 1.25;
+    }
+
+    p {
+      margin-top: 14px;
+    }
+  }
+
+  .cinema__row {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    button {
+      flex: 0 1 118px;
+      min-width: 76px;
+      opacity: 0.42;
+      transition: opacity 160ms ease;
+
+      &:is(:hover, :focus-visible, [aria-current]) {
+        opacity: 1;
+      }
+    }
+
+    canvas {
+      width: 100%;
+      height: 100px;
+    }
+  }
+
+  .cinema__close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    color: var(--ink-2);
+
+    &:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cinema {
+      opacity: 0;
+      transition:
+        opacity 180ms ease,
+        overlay 180ms allow-discrete,
+        display 180ms allow-discrete;
+
+      &[open] {
+        opacity: 1;
+      }
+    }
+
+    @starting-style {
+      .cinema[open] {
+        opacity: 0;
+      }
+    }
+  }
+
+  // ---------- A page that is not there: the line breaks off ----------
+  .lost {
+    text-align: center;
+
+    canvas {
+      width: 100vw;
+      max-width: none;
+      height: 230px;
+      margin-left: calc(50% - 50vw);
+    }
+
+    h1 {
+      margin-top: var(--space-5);
+    }
+
+    p {
+      margin-top: var(--space-4);
+      color: var(--ink-2);
+    }
+  }
+
+  // Chinese titles break after punctuation or at a space, not inside a phrase. Japanese ones between phrases, which the
+  // browser finds itself; one that cannot (Safari) breaks them as any Japanese text. Kept whole between commas, a long
+  // Japanese phrase left its last letter, or a comma, alone at the start of a line.
+  :root:lang(zh) :is(.cast__title, .shelf__title, .stand h1, .cinema h2, .paper-card__film strong) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  :root:lang(ja) :is(.cast__title, .shelf__title, .stand h1, .cinema h2, .paper-card__film strong) {
+    word-break: auto-phrase;
+  }
+
+  @media (max-width: 899.98px) {
+    .cast {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 759.98px) {
+    .env canvas {
+      height: 196px;
+    }
+
+    .env__bar {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      font-size: 0.875rem;
+
+      .env__say {
+        text-align: left;
+      }
+    }
+
+    .env__say > .env__acts {
+      justify-content: flex-start;
+    }
+
+    .cast {
+      row-gap: var(--space-5);
+
+      canvas {
+        height: 128px;
+      }
+    }
+
+    .cast__title,
+    .after .cast__title {
+      margin-right: 12px;
+    }
+
+    .cast__title {
+      font-size: 0.9688rem;
+    }
+
+    .shelf li {
+      grid-template-columns: 1fr;
+      padding-top: 10px;
+    }
+
+    .shelf canvas {
+      width: 100%;
+      height: 132px;
+    }
+
+    .shelf__body {
+      min-height: 0;
+      margin: 0;
+      padding: 8px 0 20px;
+      border-bottom: 0;
+    }
+
+    .stand__ground {
+      height: 160px;
+      margin-top: -10px;
+    }
+
+    .stand__who {
+      bottom: 9px;
+      left: 74px;
+      width: 148px;
+      height: 138px;
+    }
+
+    .cinema video {
+      grid-column: 1;
+      height: min(100dvh - 250px, (100vw - 32px) * 16 / 9);
+    }
+
+    .cinema__room {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      gap: 12px;
+      align-content: center;
+      justify-items: center;
+      padding: 52px 16px 4px;
+    }
+
+    .cinema__side {
+      max-width: none;
+      text-align: center;
+
+      h2 {
+        font-size: 1.1875rem;
+      }
+
+      p {
+        margin-top: 4px;
+      }
+    }
+
+    .cinema__row {
+      justify-content: flex-start;
+
+      button {
+        flex: 0 0 92px;
+      }
+
+      canvas {
+        height: 84px;
+      }
+    }
+
+    .cinema__close {
+      top: 4px;
+      right: 8px;
+    }
+  }
+
+  @media print {
+    .env,
+    .stand__line,
+    .stand__who,
+    .after {
+      display: none;
+    }
+  }
+}
+
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    scale: 1 1;
+  }
+
+  98% {
+    scale: 1 0.15;
+  }
+}
+
+// Between pages the character of an essay glides from the list to the head of the essay (assets/js/line.js names it).
+::view-transition-group(who) {
+  z-index: 1;
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+
+::view-transition-old(who),
+::view-transition-new(who) {
+  inset-inline-start: 50%;
+  inline-size: auto;
+  block-size: 100%;
+  translate: -50% 0;
+  animation-duration: 260ms;
+}

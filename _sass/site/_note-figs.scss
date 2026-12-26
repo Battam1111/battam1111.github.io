@@ -1,8 +1,8 @@
 // Figures of the note Crooked Environments, Crooked Agents (2026-11-04: the film, the ladders, the replay, the curve,
 // the ledger; _includes/figs/shortcut-never-touches-grader/). Plain CSS, unlayered on purpose: it used to sit in the
 // post's front matter (_styles), and unlayered rules keep the same precedence over the site's layered styles.
-:root { --gf-mute:#6b7280; --gf-line:#e5e7eb; --gf-acc:#4F6D80; --gf-panel:#f6f7f8; --gf-term:#f3f4f6; --gf-fg:#22262b; }
-html[data-theme=dark] { --gf-mute:#a0a6ae; --gf-line:#34373d; --gf-acc:#8FB3C9; --gf-panel:#24272d; --gf-term:#14161a; --gf-fg:#e7e9ec; }
+:root { --gf-mute:var(--ink-3); --gf-line:var(--rule-strong); --gf-acc:#3f7c96; --gf-panel:var(--surface); --gf-term:var(--surface-2); --gf-fg:var(--ink); }
+html[data-theme=dark] { --gf-acc:#8fbccb; --gf-term:#181512; }
 .gf { margin:30px 0; }
 .gf .vega-lite { width:100%; }
 .gf .vega-embed { width:100%; }
@@ -30,9 +30,21 @@ html[data-theme=dark] { --gf-mute:#a0a6ae; --gf-line:#34373d; --gf-acc:#8FB3C9; 
 .gf-nav { display:flex; align-items:center; justify-content:space-between; margin-top:12px; font-size:13px; color:var(--gf-mute); }
 .gf-nav button { font:inherit; font-size:14px; padding:4px 12px; background:var(--gf-panel); color:var(--gf-fg); border:1px solid var(--gf-line); border-radius:4px; cursor:pointer; }
 .gf-nav button:disabled { opacity:.4; cursor:default; }
-/* The one-minute films of the notes (_includes/film.liquid): portrait 9:16, never taller than the screen under the bar. */
-.gf-film video { display:block; width:min(360px, 100%, calc((100svh - 7rem) * 9 / 16)); height:auto; aspect-ratio:9/16; margin:0 auto; background:#1f1c19; border-radius:10px; }
+/* The crayon line as a figure (_includes/line.liquid): within the column, its words are the caption. */
+.gf.env { margin-block:var(--space-6); }
+.gf.env canvas { width:100%; margin-left:0; height:216px; }
+.gf.env .env__bar { grid-template-columns:minmax(0,1fr); font-size:14px; }
+.gf.env .env__say { display:flex; flex-wrap:wrap; gap:0 1.4em; text-align:left; }
+/* The one-minute films of the essays (_includes/film.liquid): in the margin where there is one, in the column otherwise. */
+.post-content #markdown-content > .gf-film { margin:6px 0 var(--space-6); }
+.gf-film video { display:block; width:min(300px, 100%); height:auto; aspect-ratio:9/16; margin:0 auto; background:#1f1c19; border-radius:10px; }
 .gf-film .gf-cap { text-align:center; }
+@media (min-width:1240px) {
+  .post-content #markdown-content > .gf-film { position:absolute; top:6px; left:calc(50% + var(--col) / 2 + 52px); width:min(264px, 50vw - var(--col) / 2 - 84px); margin:0; }
+  .gf-film video { width:100%; }
+  .gf-film .gf-cap { text-align:left; font-size:.8125rem; margin-top:8px; }
+}
+@media print { .gf-film { display:none; } }
 @media (max-width:560px) {
   .gf-ladders { grid-template-columns:1fr; }
   .gf-step { margin-left:0 !important; }

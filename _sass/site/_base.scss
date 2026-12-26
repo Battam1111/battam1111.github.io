@@ -2,6 +2,8 @@
   html {
     font-size: clamp(16px, 15.2px + 0.25vw, 17px);
     background: var(--bg);
+    // The crayon line runs from edge to edge (100vw), a scrollbar's width past the page.
+    overflow-x: clip;
     scroll-padding-top: calc(var(--header-h) + var(--space-4));
     scrollbar-width: thin;
     scrollbar-color: var(--rule-strong) transparent;
@@ -11,8 +13,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    // A faint tint of the accent behind the top of the page, gone within the first screen.
-    background: radial-gradient(ellipse 85% 560px at 16% -140px, var(--wash), transparent 72%) no-repeat var(--bg);
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-text);
     font-size: var(--step-0);

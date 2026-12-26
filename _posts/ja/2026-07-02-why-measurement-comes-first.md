@@ -6,6 +6,7 @@ date: 2026-07-02
 description: "三つの分野がそれぞれの言葉で同じ壁にぶつかりました。体制依存性が測定を訓練の内部へと強い、撤回テストが何を貢献と呼べるかを決めます。"
 tags: [research, measurement, credit, framing]
 categories: [research]
+character: ruler
 ---
 
 三つの分野が同じ壁にぶつかりました。それぞれ自分の言葉で。

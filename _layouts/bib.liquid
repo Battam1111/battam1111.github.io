@@ -206,7 +206,7 @@
         <a href="{{ entry.video }}" class="pub-btn">Video</a>
       {% endif %}
       {% if entry.film %}
-        <a href="{% include film-href.liquid film=entry.film %}" class="pub-btn" target="_blank">Film</a>
+        <a href="{% include film-href.liquid film=entry.film %}" class="pub-btn" data-film="{{ entry.film }}">Film</a>
       {% endif %}
       {% if entry.blog %}
         <a href="{{ entry.blog }}" class="pub-btn">Blog</a>

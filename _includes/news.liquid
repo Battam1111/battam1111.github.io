@@ -1,8 +1,8 @@
 <div class="news">
   {% if site.news != blank %}
     {% comment %}
-      Milestones only: papers out or accepted, positions, awards. Notes are not news; the home page lists them by
-      themselves under Writing (_layouts/about.liquid), straight from the posts.
+      Milestones only: papers out or accepted, positions, awards. An item says what happened (news__lead), then which
+      paper it was (news__what). Essays are not news; the home page lists them by themselves (_layouts/about.liquid).
     {% endcomment %}
     {% assign news = site.news | sort: "date" | reverse %}
     {% assign news_size = news | size %}

@@ -6,6 +6,7 @@ date: 2026-07-03
 description: "模型变得可训练了，环境从未得到这份待遇，而且它今天甚至不是一个整体。把改变这件事所需的东西摊开成一叠问题，并说明为什么这叠楼造起来，上限就会动。"
 tags: [research, training-environments, roadmap, framing]
 categories: [research]
+character: ground
 ---
 
 模型变得可训练了。这句话听起来平平无奇，但过去十年的全部进展都站在这个单一事实上：给一个系统一个"它做得如何"的信号，再给它一条按信号改进的路，剩下的交给规模。而模型在其中学习的环境，从来没有得到过这份待遇。

@@ -9,8 +9,10 @@ permalink: /
 #   the body of this file: the acknowledgement only. No paragraph ties the papers together: the owner chose on
 #   2026-11-25 to let the two cards stand on their own (a thread there reads as a fixed route from the papers to
 #   the next step, and the route is his to settle);
-#   writing (from the posts), news (from _news), open source, teaching and service, contact.
-# The Research Intern half of the role line goes when the MSRA internship ends (so does the README sentence).
+#   essays (from the posts), news (from _news) beside open source, teaching and service, contact.
+#   Under the first screen runs the crayon line; its words are in _data/words.yml.
+# The Research Intern half of the role line goes when the MSRA internship ends (so do the README sentence and the
+# `about` lines of _data/words.yml, shown at the foot of every essay).
 role: >
   <span lang="en"><span class="role-part"><strong>PhD Candidate</strong>, <a href="https://www.polyu.edu.hk/">The Hong Kong Polytechnic University</a></span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>Research Intern</strong>, Microsoft Research Asia, Singapore</span></span><span lang="zh"><span class="role-part"><strong>博士生</strong>，<a href="https://www.polyu.edu.hk/">香港理工大学</a></span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>研究实习生</strong>，微软亚洲研究院（新加坡）</span></span><span lang="ja"><span class="role-part"><strong>博士候補者</strong>、<a href="https://www.polyu.edu.hk/">香港理工大学</a></span> <span class="sep" aria-hidden="true">·</span> <span class="role-part"><strong>リサーチインターン</strong>、Microsoft Research Asia（シンガポール）</span></span>
 affiliation: >
@@ -27,7 +29,7 @@ thesis: >
   <span lang="en"><span class="thesis-line">An agent becomes what its environment <strong>teaches</strong> it.</span> <span class="thesis-line">I work on that side of reinforcement learning:</span> <span class="thesis-line"><strong>the environment</strong>.</span></span><span lang="zh"><span class="thesis-line">有什么样的环境，</span><span class="thesis-line">就<strong>训</strong>得出什么样的 Agent。</span><span class="thesis-line">我专做强化学习里<strong>环境</strong>这一侧。</span></span><span lang="ja"><span class="thesis-line">agent は、環境が<strong>教えた</strong>とおりのものになる。</span><span class="thesis-line">私が取り組んでいるのは、強化学習のその側、</span><span class="thesis-line">すなわち<strong>環境</strong>です。</span></span>
 # What I am working on now, as my own direction (never the topic of the internship). It lands on the environment
 # getting better with training and names no particular method; it draws no contrast with what others do. The layout
-# adds a pointer to the featured note right after it ("Latest long read: ...").
+# adds a pointer to the featured essay right after it ("Start with: ...").
 now: >
   <span lang="en">Agentic RL on long-horizon tasks, and how an environment can improve with training.</span><span lang="zh">长程任务上的 agentic RL，以及怎样让环境在训练中自己变好。</span><span lang="ja">長期タスクでの agentic RL、そして訓練の中で環境そのものを良くしていく方法。</span>
 photo: prof_pic.jpg
@@ -44,7 +46,7 @@ platforms:
     label: <span lang="en">Zhihu</span><span lang="zh">知乎</span><span lang="ja">Zhihu</span>
   - label: '<span lang="en">WeChat: BattamLab</span><span lang="zh">公众号：BattamLab</span><span lang="ja">WeChat：BattamLab</span>'
 
-# First-author papers only (notes go under Writing). The figure is the paper's own Figure 1, never a redrawn one.
+# First-author papers only (essays have their own block). The figure is the paper's own Figure 1, never a redrawn one.
 # No abstract under a card: the title already says what the paper found. `note` is for what others said of it.
 # Papers under review carry no venue name.
 papers:
@@ -101,7 +103,7 @@ open_source:
 
 social: true
 
-# News on the home page: milestones only (notes have their own block), the latest five.
+# News on the home page: milestones only (essays have their own block), the latest five.
 announcements:
   enabled: true
   limit: 5

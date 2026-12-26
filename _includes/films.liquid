@@ -1,0 +1,21 @@
+{%- comment -%}
+  Every film, for the screening room that assets/js/line.js opens (one film playing, the others under it by their
+  characters): title, files, and where it leads. Polyglot does not reach links inside JSON, so the language is put in here.
+{%- endcomment -%}
+{%- assign film_words = site.data.words[site.active_lang] -%}
+{%- capture film_dir -%}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}{%- endcapture -%}
+<script type="application/json" id="films">{"films":[
+{%- for film in site.data.films -%}
+  {%- assign film_title = film.en -%}{%- if site.active_lang == 'zh' -%}{%- assign film_title = film.zh -%}{%- endif -%}
+  {%- capture film_src -%}{% include film-href.liquid film=film.slug %}{%- endcapture -%}
+  {%- if film.href -%}
+    {%- assign film_leads = film.href -%}
+    {%- assign film_read = film_words[film.kind] | replace: 'TITLE', film.work -%}
+  {%- else -%}
+    {%- assign film_essay = site.posts | where: 'slug', film.slug | first -%}
+    {%- assign film_leads = film_essay.url | prepend: film_dir -%}
+    {%- assign film_read = film_words.read | replace: 'TITLE', film_essay.title -%}
+  {%- endif -%}
+  {"slug":{{ film.slug | jsonify }},"who":{{ film.who | jsonify }},"title":{{ film_title | jsonify }},"src":{{ film_src | jsonify }},"poster":{{ film_src | replace: '.mp4', '.jpg' | jsonify }},"href":{{ film_leads | jsonify }},"read":{{ film_read | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+],"words":{"close":{{ film_words.close | jsonify }}}}</script>

@@ -236,8 +236,8 @@
    colour is the model and the reverse compression (and, in the last figure, the biased slice). The warm colour lives
    only in these figures. The shapes are text-free SVG (<name>.svg.html, shared by the three languages); every word is
    HTML, so it wraps and stays readable on a phone. */
-.ef-bb, .ef-dh { --ef-warm: oklch(55% 0.15 40); --ef-warm-tint: oklch(95.5% 0.025 40); }
-:root[data-theme="dark"] .ef-bb, :root[data-theme="dark"] .ef-dh { --ef-warm: oklch(74% 0.13 45); --ef-warm-tint: oklch(30% 0.05 40); }
+.ef-bb, .ef-dh, .ef-sm { --ef-warm: #9c401c; --ef-warm-tint: #faf0ea; }
+:root[data-theme="dark"] :is(.ef-bb, .ef-dh, .ef-sm) { --ef-warm: var(--hot); --ef-warm-tint: #37291f; }
 .ef-bb-svg { display: block; width: 100%; height: auto; }
 .ef-bb-canvas { background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px 10px; }
 .ef-bb .bb-af { fill: var(--accent); }
@@ -394,8 +394,6 @@
 /* The figures of the two essays of 2026-12-25 (_includes/figs/is-smart-still-worth-it/, being-above-others/), redrawn
    from the crayon drawings made for the other platforms: the accent is the ordinary state, the warm colour the one thing
    to look at (the last month, the narrow door, the person on top). Every word is HTML; ruler.svg.html carries none. */
-.ef-sm { --ef-warm: oklch(55% 0.15 40); }
-:root[data-theme="dark"] .ef-sm { --ef-warm: oklch(74% 0.13 45); }
 .sm-bars, .sm-months { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 3%; text-align: center; }
 .sm-bars { height: 250px; border-bottom: 2px solid var(--ink-3); }
 .sm-b { display: flex; flex-direction: column; justify-content: flex-end; min-height: 0; font-weight: 600; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }

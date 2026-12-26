@@ -16,9 +16,10 @@ from fontTools import subset
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.join(HERE, "..", "fontsrc")
-# Elements set in --font-display or worth covering: headings, the navigation, the name, the venue badges.
+# Elements set in --font-display or worth covering: headings, the navigation, the name, the venue badges, the titles of
+# the essays and of the films (those are in the JSON of _includes/films.liquid until a film is opened).
 TAGS = {"h1", "h2", "h3", "nav", "abbr", "title"}
-CLASSES = {"site-title", "home-name", "name-zh", "pub-badge", "site-nav", "thesis", "note-feature__title", "note-list__title"}
+CLASSES = {"site-title", "home-name", "name-zh", "pub-badge", "site-nav", "thesis", "cast__title", "shelf__title", "paper-card__film"}
 CJK = re.compile(r"[\u2e80-\u2fdf\u3000-\u30ff\u3190-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]")
 # Punctuation a heading may gain later without a rebuild of this list.
 EXTRA = "，。、：；！？（）「」『』《》〈〉【】・…ー—～"
@@ -35,7 +36,8 @@ class Collector(HTMLParser):
             return
         classes = set((dict(attrs).get("class") or "").split())
         inside = bool(self.stack and self.stack[-1][1])
-        self.stack.append((tag, inside or tag in TAGS or bool(classes & CLASSES)))
+        films = dict(attrs).get("id") == "films"
+        self.stack.append((tag, inside or tag in TAGS or films or bool(classes & CLASSES)))
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):

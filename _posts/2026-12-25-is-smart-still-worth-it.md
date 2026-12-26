@@ -6,7 +6,6 @@ date: 2026-12-25 11:00:00 +0800
 description: "The work AI is hitting first, and hardest, is the work that depends most on brainpower. Being smart is still useful. It is just no longer scarce, so it buys less than it used to."
 tags: [agents, work, meritocracy]
 categories: [essays]
-og_image: https://battam1111.github.io/assets/og/is-smart-still-worth-it.en.jpg
 ---
 
 I don't know if you saw it, but a few days ago Anthropic published [a report](https://www.anthropic.com/institute/scaling-agents) on how its own company now runs on agents. My main feeling after reading it was that being smart may really stop being worth much, and soon.

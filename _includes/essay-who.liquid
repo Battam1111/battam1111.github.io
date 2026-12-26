@@ -1,0 +1,6 @@
+{%- comment -%}
+  The character of an essay, one of CAST in assets/js/line.js: that of its film (_data/films.yml), or for an essay
+  without one `character` in its front matter.
+{%- endcomment -%}
+{%- assign essay_film = site.data.films | where: 'slug', include.post.slug | first -%}
+{{- essay_film.who | default: include.post.character -}}

@@ -53,7 +53,7 @@ default_lang: "en"
 exclude_from_localization: ["assets", "robots.txt", "sitemap.xml", "feed.xml", "b7d3bf4ebb505c273f1876f024b317a2.txt"]
 # Serial: polyglot's own advice when other plugins share the build.
 parallel_localization: false
-icon: favicon.svg   # v10: typographic Y favicon (al-folio prepends assets/img/ automatically)
+icon: favicon.svg   # the agent of the crayon line, the same mark as in the bar (al-folio prepends assets/img/ automatically)
 
 url: https://battam1111.github.io
 baseurl: "" # personal site — leave empty
@@ -73,7 +73,7 @@ bib_search: true
 # see https://schema.org/docs/faq.html for more information
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
-og_image: og-card.png    # 1200x630 social share card (assets/img/og-card.png)
+# The share card of each page is found by name, assets/og/<name>.<language>.jpg: see _includes/metadata.liquid.
 
 # v23: manual cache-bust (al-folio's bust_css_cache is broken — emits empty MD5 because it
 # hashes pre-Sass source). Bumped on every visual/content change so browsers pick up new CSS.
@@ -231,17 +231,13 @@ terser:
 
 jekyll-archives:
   posts:
-    enabled: [] # off while Notes has two posts: each archive page would list one or two of them (thin URLs). Turn back on with blog_archive_links: true
+    enabled: [] # off: each archive page would list a few essays that /blog/ already lists (thin URLs)
     permalinks:
       year: "/blog/:year/"
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
   books:
     enabled: []
-
-blog_archive_links: false # tag and category chips link to archive pages only when archives are on
-display_tags: [] # v19: cleared al-folio demo tags; will populate as Notes grow
-display_categories: [] # v19: cleared al-folio demo categories
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

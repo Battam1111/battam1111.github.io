@@ -1,0 +1,5 @@
+{%- comment -%} How long the film of this page's language is, as 0:57, from _data/films.yml. {%- endcomment -%}
+{%- assign film_row = site.data.films | where: 'slug', include.slug | first -%}
+{%- assign film_secs = film_row.secs.en -%}{%- if site.active_lang == 'zh' -%}{%- assign film_secs = film_row.secs.zh -%}{%- endif -%}
+{%- assign film_rest = film_secs | modulo: 60 -%}
+{{- film_secs | divided_by: 60 }}:{% if film_rest < 10 %}0{% endif %}{{ film_rest -}}

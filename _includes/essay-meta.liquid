@@ -1,0 +1,4 @@
+{%- comment -%} How long an essay takes to read, and its film if it has one: 13 min · Film 0:57. {%- endcomment -%}
+{{- include.post.read_time }} {{ site.data.words[site.active_lang].min -}}
+{%- assign essay_film = site.data.films | where: 'slug', include.post.slug | first -%}
+{%- if essay_film %} · {% include film-link.liquid slug=include.post.slug %}{% endif -%}

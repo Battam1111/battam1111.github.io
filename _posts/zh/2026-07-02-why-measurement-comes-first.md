@@ -6,6 +6,7 @@ date: 2026-07-02
 description: "三个领域各用各的语言撞上同一堵墙。体制依赖性迫使测量进入训练过程内部，而撤除测试决定什么才算贡献。"
 tags: [research, measurement, credit, framing]
 categories: [research]
+character: ruler
 ---
 
 三个领域撞上了同一堵墙，各说各的语言。

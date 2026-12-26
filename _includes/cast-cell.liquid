@@ -1,0 +1,2 @@
+{%- comment -%} An essay as its character on the line, its title and its length; `turn` staggers their first acts. {%- endcomment -%}
+<li data-acts><canvas data-who="{% include essay-who.liquid post=include.post %}" data-turn="{{ include.turn | default: 0 }}" aria-hidden="true"></canvas><a class="cast__title" href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a><span class="cast__meta">{% include essay-meta.liquid post=include.post %}</span></li>

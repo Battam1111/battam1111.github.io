@@ -6,7 +6,6 @@ date: 2026-12-25 11:00:00 +0800
 description: "AI 动得最早、也最狠的，偏偏是最靠智力的那批工作。聪明本身还是有用的，只是等它不再稀缺，也就很难再拿来换过去那么多东西了。"
 tags: [agents, work, meritocracy]
 categories: [essays]
-og_image: https://battam1111.github.io/assets/og/is-smart-still-worth-it.zh.jpg
 ---
 
 我不知道大家有没有看，前几天 Anthropic 自己发了[一份报告](https://www.anthropic.com/institute/scaling-agents)，讲他们公司内部现在是怎么用 Agent 干活的。翻完之后我最大的感觉就是，聪明这件事，可能真的很快就不值钱了。
