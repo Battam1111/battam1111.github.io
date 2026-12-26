@@ -17,13 +17,16 @@
     7: [[[.03, .02], [.56, .02], [.22, 1]]],
     8: [[[.3, .46], [.02, .34], [.06, -.02], [.3, -.04], [.54, -.02], [.58, .34], [.3, .46], [-.02, .62], [.02, 1.02], [.3, 1.05], [.58, 1.02], [.62, .62], [.3, .46]]],
     '%': [[[.66, .02], [.1, .98]], [[.17, .03], [.02, .17], [.17, .32], [.32, .17], [.17, .03]], [[.6, .68], [.45, .83], [.6, .98], [.75, .83], [.6, .68]]],
-    '−': [[[.06, .52], [.5, .52]]], '+': [[[.04, .55], [.52, .55]], [[.28, .3], [.28, .8]]], ',': [[[.12, .92], [.02, 1.18]]],
+    '−': [[[.06, .52], [.5, .52]]], '+': [[[.04, .55], [.52, .55]], [[.28, .3], [.28, .8]]], '=': [[[.04, .42], [.52, .42]], [[.04, .7], [.52, .7]]], ',': [[[.12, .92], [.02, 1.18]]], '.': [[[.08, .97], [.13, 1]]],
   };
   FIG[9] = FIG[6].map(k => k.map(([x, y]) => [.58 - x, 1 - y]));
-  const WIDE = { 1: .5, ',': .24, '−': .68, '+': .68, '%': .94 }, soft = new Map();
+  const WIDE = { 1: .5, ',': .24, '.': .34, '−': .68, '+': .74, '=': .74, '%': .94 }, soft = new Map();
   const round = k => { if (k.length < 4) return k; if (!soft.has(k)) { let P = k; for (let n = 0; n < 2; n++) P = [P[0], ...P.slice(1).flatMap((b, i) => { const a = P[i]; return [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]]; }), P[P.length - 1]]; soft.set(k, P); } return soft.get(k); };
-  // The string s, centred at x, its foot at y, h high.
-  const write = (p, s, x, y, h, col, on = h < 24 ? p.B : p.A) => { const step = c => (WIDE[c] || .76) * h; x -= ([...s].reduce((n, c) => n + step(c), 0) - .18 * h) / 2; for (const c of s) { for (const k of FIG[c] || []) p.path(round(k).map(q => [x + q[0] * h, y + (q[1] - 1) * h]), h * .14, col, on); x += step(c); } };
+  // The string s, centred at x, its foot at y, h high; and how wide that is.
+  const step = c => WIDE[c] || .76, wide = (s, h) => ([...s].reduce((n, c) => n + step(c), 0) - .18) * h;
+  const write = (p, s, x, y, h, col, on = h < 24 ? p.B : p.A) => { x -= wide(s, h) / 2; for (const c of s) { for (const k of FIG[c] || []) p.path(round(k).map(q => [x + q[0] * h, y + (q[1] - 1) * h]), h * .14, col, on); x += step(c) * h; } };
+  // Wrong and right, z from the middle to the edge.
+  const cross = (p, x, y, z, w, col) => { p.bar([x - z, y - z], [x + z, y + z], w, col, { on: p.B, seed: 3 }); p.bar([x + z, y - z], [x - z, y + z], w, col, { on: p.B, seed: 6 }); }, tick = (p, x, y, z, w, col) => p.path([[x - z, y], [x - z * .25, y + z * .8], [x + z * 1.1, y - z]], w, col, p.B);
   const arrow = (p, x, y, d, z, w, col) => { p.bar([x - d * z, y], [x + d * z * .8, y], w, col, { on: p.B, seed: 3 }); for (const k of [-1, 1]) p.bar([x + d * z * .16, y + k * z * .72], [x + d * z, y], w, col, { on: p.B, seed: k + 5 }); };
   const box = (p, x0, y0, x1, y1, w, col) => { const P = [[x0, y0 + 1], [x1 - 1, y0], [x1, y1 - 1], [x0 + 1, y1], [x0, y0 + 1]]; for (let i = 0; i < 4; i++) p.bar(P[i], P[i + 1], w, col, { on: p.B, seed: i + 2 }); };
 
@@ -32,7 +35,7 @@
 
   // ---------- The words of a game: what is going on at the left; the rest, and the ways out, at the right ----------
   // Between them, on a touch screen, the pads: [{ label, draw(p, S, lit), down(id), up(id) }]. DO are the actions of the buttons.
-  function panel(bar, { lang, close, DO, pads = [] }) {
+  function panel(bar, { lang, close, DO, pads = [], cols = pads.length || 1 }) {
     const gap = /^en/.test(lang) ? ' ' : '', text = el('p', 'turn__text'), row = el('div', 'turn__pads'), aside = el('p', 'env__say turn__side', '<span></span><span class="env__acts"></span>'); text.tabIndex = -1; text.setAttribute('aria-live', 'polite');
     const thumbs = pads.map(o => {
       const b = el('button', '', '<canvas aria-hidden="true"></canvas>'); b.type = 'button'; b.setAttribute('aria-label', o.label); row.append(b);
@@ -40,12 +43,12 @@
       b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) { o.down('k'); setTimeout(() => o.up?.('k'), 160); } } }); return { o, b, on: false };
     });
     const click = e => { const b = e.target.closest('button[data-turn]'); if (b) DO[b.dataset.turn](b); };
-    bar.classList.add('is-turn'); bar.append(text, row, aside); bar.addEventListener('click', click); row.style.gridTemplateColumns = `repeat(${pads.length || 1}, 1fr)`;
+    bar.classList.add('is-turn'); bar.append(text, row, aside); bar.addEventListener('click', click); row.style.gridTemplateColumns = `repeat(${cols}, 1fr)`; row.classList.toggle('is-low', cols < pads.length);
     for (const f of thumbs) f.s = new Sheet(f.b.firstChild, (p, t, S) => { box(p, 5, 6, S.W - 5, S.H - 6, 3.4, f.on ? p.C.hot : p.C.line); f.o.draw(p, S, f.on); });
     return {
       text, say: (...parts) => { text.innerHTML = parts.filter(Boolean).map((b, i) => `<span class="turn__bit" style="--i:${i}">${b}</span>`).join(gap); },
       side: html => { if (aside.firstChild.innerHTML !== html) aside.firstChild.innerHTML = html; }, acts: list => { aside.lastChild.innerHTML = [...list, ['close', close]].map(([k, label]) => `<button type="button" data-turn="${k}">${label}</button>`).join(' '); },
-      ink: () => { for (const f of thumbs) f.s.paint(); }, light: (i, on) => { const f = thumbs[i]; if (f && f.on !== on) { f.on = on; f.s.paint(); } },
+      hands: on => row.classList.toggle('is-away', !on), ink: () => { for (const f of thumbs) f.s.paint(); }, light: (i, on) => { const f = thumbs[i]; if (f && f.on !== on) { f.on = on; f.s.paint(); } },
       // The whole of it in view, the stage above it included when there is room.
       show: top => { const a = top.getBoundingClientRect(), b = bar.getBoundingClientRect(); if (a.top < 60 || b.bottom > innerHeight - 8) scrollBy({ top: b.bottom - a.top > innerHeight - 76 ? a.top - 64 : a.top < 60 ? a.top - 64 : Math.min(a.top - 64, b.bottom - innerHeight + 16), behavior: still.matches ? 'auto' : 'smooth' }); },
       remove: () => { for (const e of [text, row, aside]) e.remove(); bar.classList.remove('is-turn'); bar.removeEventListener('click', click); },
@@ -79,5 +82,5 @@
     return { s, cv, bar, ground, close() { eye.disconnect(); s.stop(); cv.remove(); bar.remove(); head.classList.remove('is-played'); setTimeout(after, 500); } };
   }
 
-  window.GameKit = { write, arrow, box, fmt, fill, el, panel, sides, rider, fillIn, send, stage };
+  window.GameKit = { write, wide, cross, tick, arrow, box, fmt, fill, el, panel, sides, rider, fillIn, send, stage };
 })();
