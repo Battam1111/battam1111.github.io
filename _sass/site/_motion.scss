@@ -1,12 +1,12 @@
 // Motion. Everything here is an addition: without it (an older browser, "reduce motion", print) the page is the
-// same page, standing still. Nothing waits on JavaScript except the theme reveal and the first-visit entrance.
+// same page, standing still. Nothing waits on JavaScript except the theme reveal.
 //   1. Between pages and between languages: the browser's cross-document view transition.
 //   2. Theme button: the new theme opens as a circle from the button (assets/js/site.js starts it).
-//   3. First page of a visit: the header block and the columns arrive in sequence, once (class "intro", head.liquid).
-//   4. On scroll: sections, list entries and figures arrive as they enter the screen; the top bar gains its
-//      hairline and backing once the page has moved; a post shows reading progress along the bar.
-//   5. Small state changes: publication panels, the phone menu, the back-to-top button, a publication reached
+//   3. On scroll: the top bar gains its hairline and backing once the page has moved; a post shows reading progress along it.
+//   4. Small state changes: publication panels, the phone menu, the back-to-top button, a publication reached
 //      from the year chart.
+// Words do not fade in, neither on the first screen nor on scroll (they did until 2026-12-27): it hid what had already
+// come, and an animation tied to the scroll keeps a layer of its own for each section as long as the page is open.
 // Keyframes that only name a "from" state end at the element's own style, so nothing keeps a transform afterwards.
 
 @view-transition {
@@ -22,7 +22,6 @@
 @keyframes vt-arrive {
   from {
     opacity: 0;
-    translate: 0 10px;
   }
 }
 
@@ -36,32 +35,9 @@
   }
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
-    translate: 0 14px;
-  }
-}
-
-@keyframes wipe-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 @keyframes bar-settle {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes rule-settle {
-  from {
-    border-bottom-color: transparent;
   }
 }
 
@@ -90,9 +66,9 @@
 @layer motion {
   // ---------- 1. Between pages ----------
   // The page body is its own layer of the transition: the old one leaves first, the new one arrives after it,
-  // so the two are never read through each other. Everything else (top bar, footer) is the root layer, which
-  // cross-fades in place and so looks still. The top bar itself must not be named: a named element becomes a
-  // backdrop root, and the bar's frosted backing would stop blurring the page behind it.
+  // so the two are never read through each other, and both are quick: the next page is usually ready before it is asked
+  // for (head.liquid), and nobody should wait for the fade. Everything else (top bar, footer) is the root layer, which
+  // cross-fades in place and so looks still.
   .site-main {
     view-transition-name: site-main;
   }
@@ -102,11 +78,11 @@
   }
 
   ::view-transition-old(site-main) {
-    animation: vt-leave 110ms ease-in both;
+    animation: vt-leave 70ms ease-in both;
   }
 
   ::view-transition-new(site-main) {
-    animation: vt-arrive var(--dur-2) var(--ease-out) 70ms both;
+    animation: vt-arrive var(--dur-1) ease-out 40ms both;
   }
 
   ::view-transition-old(root),
@@ -129,65 +105,13 @@
     animation: theme-reveal var(--dur-3) var(--ease-out) both;
   }
 
-  // ---------- 3. First page of a visit ----------
-  .intro {
-    .home-name,
-    .home-role,
-    .home-photo,
-    .home-lede,
-    .home-links,
-    .home-affil,
-    .post-header,
-    .post-header ~ * {
-      animation: arrive var(--dur-3) var(--ease-out) backwards;
-    }
-
-    .home-role {
-      animation-delay: 70ms;
-    }
-
-    .home-photo,
-    .post-header ~ * {
-      animation-delay: 150ms;
-    }
-
-    .home-lede,
-    .home-links,
-    .home-affil {
-      animation-delay: 230ms;
-    }
-  }
-
-  // ---------- 4. On scroll ----------
-  @supports (animation-timeline: view()) {
-    .home-section,
-    .home-contact,
-    .layout-page .publications > ol.bibliography > li,
-    .post-content .gf,
-    .post-citation {
-      animation: arrive linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 140px;
-    }
-
-    // A chart is drawn from the left as it comes into view, and is whole once it is fully on screen.
-    .post-content .vega-embed {
-      animation: wipe-in linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-
+  // ---------- 3. On scroll ----------
+  @supports (animation-timeline: scroll()) {
     // The top bar is bare at the top of a page; its backing and hairline settle in over the first 72px.
-    .site-header {
-      animation: rule-settle linear backwards;
+    .site-header::before {
+      animation: bar-settle linear backwards;
       animation-timeline: scroll(root block);
       animation-range: 0 72px;
-
-      &::before {
-        animation: bar-settle linear backwards;
-        animation-timeline: scroll(root block);
-        animation-range: 0 72px;
-      }
     }
 
     // Reading progress of a post, along the lower edge of the bar.
@@ -203,13 +127,12 @@
     }
 
     // The phone sheet needs the bar's backing whatever the scroll position.
-    .site-header[data-menu-open],
     .site-header[data-menu-open]::before {
       animation: none;
     }
   }
 
-  // ---------- 5. State changes ----------
+  // ---------- 4. State changes ----------
   .pub__panel,
   .to-top {
     transition:
@@ -255,7 +178,7 @@
 }
 
 // "Reduce motion" keeps the two scroll indicators (the bar's backing and the reading progress: no movement of
-// content) and drops the rest: no page transition, no entrance, nothing arriving on scroll. Print drops everything.
+// content) and drops the rest. Print drops everything.
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
@@ -267,13 +190,6 @@
     animation: none !important;
   }
 
-  .intro :is(.home-name, .home-role, .home-photo, .home-lede, .home-links, .home-affil, .post-header, .post-header ~ *),
-  .home-section,
-  .home-contact,
-  .publications > ol.bibliography > li,
-  .post-content .gf,
-  .post-content .vega-embed,
-  .post-citation,
   .pub.is-flash {
     animation: none !important;
   }

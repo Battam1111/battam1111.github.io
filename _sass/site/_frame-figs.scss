@@ -1,0 +1,22 @@
+// What a figure of an essay is set in, and the two figures that are not drawings of an essay's own: its film and the crayon
+// line. They may stand in the first screens, so they come with the page; the drawings have their styles in figs.css.
+// Plain CSS, unlayered on purpose, like the drawings: unlayered rules win over the site's layered styles.
+:root { --gf-mute:var(--ink-3); --gf-line:var(--rule-strong); --gf-acc:#3f7c96; --gf-panel:var(--surface); --gf-term:var(--surface-2); --gf-fg:var(--ink); }
+html[data-theme=dark] { --gf-acc:#8fbccb; --gf-term:#181512; }
+.gf { margin:30px 0; }
+.gf-cap { font-size:14px; line-height:1.6; color:var(--gf-mute); margin-top:10px; }
+/* The crayon line as a figure (_includes/line.liquid): within the column, its words are the caption. */
+.gf.env { margin-block:var(--space-6); }
+.gf.env > canvas { width:100%; margin-left:0; height:216px; }
+.gf.env .env__bar { grid-template-columns:minmax(0,1fr); font-size:14px; }
+.gf.env .env__say { display:flex; flex-wrap:wrap; gap:0 1.4em; text-align:left; }
+/* The one-minute films of the essays (_includes/film.liquid): in the margin where there is one, in the column otherwise. */
+.post-content #markdown-content > .gf-film { margin:6px 0 var(--space-6); }
+.gf-film video { display:block; width:min(300px, 100%); height:auto; aspect-ratio:9/16; margin:0 auto; background:#1f1c19; border-radius:10px; }
+.gf-film .gf-cap { text-align:center; }
+@media (min-width:1240px) {
+  .post-content #markdown-content > .gf-film { position:absolute; top:6px; left:calc(50% + var(--col) / 2 + 52px); width:min(264px, 50vw - var(--col) / 2 - 84px); margin:0; }
+  .gf-film video { width:100%; }
+  .gf-film .gf-cap { text-align:left; font-size:.8125rem; margin-top:8px; }
+}
+@media print { .gf-film { display:none; } }

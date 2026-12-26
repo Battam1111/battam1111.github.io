@@ -51,6 +51,25 @@
     (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(applyTheme);
   }
 
+  // The mark in the bar blinks now and then, and when the pointer comes to it. A timer does it, not an animation without
+  // an end: that would wake the page at every frame of the screen, whether the eyes move or not, and it did: 7% of a
+  // processor core, on every page, for as long as it was open. After a few blinks with nobody there it lets the page be.
+  var mark = document.querySelector(".mark");
+  if (mark && window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var blinks = 0;
+    var blink = function () {
+      mark.classList.add("is-shut");
+      setTimeout(function () {
+        mark.classList.remove("is-shut");
+      }, 130);
+    };
+    var watch = setInterval(function () {
+      if (!document.hidden) blink();
+      if (++blinks === 5) clearInterval(watch);
+    }, 5200);
+    mark.parentElement.addEventListener("pointerenter", blink);
+  }
+
   // Phone menu: the navigation becomes a full-screen sheet under the bar.
   var header = document.getElementById("site-header");
   var menuButton = document.getElementById("menu-toggle");
@@ -201,20 +220,28 @@
   );
   onScroll();
 
-  // Footer visit counter: GoatCounter's public total as plain text; stays hidden if the fetch fails.
+  // Footer visit counter: GoatCounter's public total as plain text, asked for when the reader comes near the footer; it
+  // stays hidden if the fetch fails.
   var counter = document.querySelector(".visit-counter[data-vc-source]");
-  if (counter && window.fetch) {
-    fetch(counter.getAttribute("data-vc-source"))
-      .then(function (r) {
-        return r.ok ? r.json() : null;
-      })
-      .then(function (d) {
-        if (!d) return;
-        var n = parseInt(String(d.count_unique || d.count || "0").replace(/[^\d]/g, ""), 10);
-        if (isNaN(n)) return;
-        counter.querySelector("[data-vc-count]").textContent = n.toLocaleString();
-        counter.removeAttribute("data-vc-hidden");
-      })
-      .catch(function () {});
+  if (counter && window.fetch && window.IntersectionObserver) {
+    new IntersectionObserver(
+      function (entries, observer) {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        fetch(counter.getAttribute("data-vc-source"))
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .then(function (d) {
+            if (!d) return;
+            var n = parseInt(String(d.count_unique || d.count || "0").replace(/[^\d]/g, ""), 10);
+            if (isNaN(n)) return;
+            counter.querySelector("[data-vc-count]").textContent = n.toLocaleString();
+            counter.removeAttribute("data-vc-hidden");
+          })
+          .catch(function () {});
+      },
+      { rootMargin: "600px" }
+    ).observe(counter.parentElement);
   }
 })();

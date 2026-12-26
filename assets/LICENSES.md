@@ -17,6 +17,12 @@ as served by Google Fonts (2026-11).
 The modified versions (subsets, a fixed weight) carry the original names only as the files' internal names; the
 site declares them as "Noto Serif SC Display" and "Noto Serif JP Display".
 
+## Scripts
+
+| File | What | License |
+|------|------|---------|
+| `js/count.js` | GoatCounter's counting script (https://www.goatcounter.com), as served from https://gc.zgo.at/count.js on 2026-12-26; its receiving end stays compatible with it (https://www.goatcounter.com/help/countjs-host) | ISC |
+
 ## Icons (`_includes/icons/`, inlined into the pages)
 
 - Brand marks (`google-scholar`, `github`, `x`, `orcid`, `xiaohongshu`, `bilibili`, `zhihu`, `wechat`): Simple Icons

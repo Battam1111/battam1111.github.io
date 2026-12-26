@@ -32,7 +32,7 @@ jobs:
           ruby-version: "3.3.5"
           bundler-cache: true
 
-      # The commit id becomes the stylesheet's cache-bust version (head.liquid reads site.asset_version).
+      # The commit id goes into every page (<meta name="version">, head.liquid), so anybody can see which build is live.
       - name: Install ImageMagick & Build Jekyll 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
@@ -40,18 +40,18 @@ jobs:
           export JEKYLL_ENV=production
           bundle exec jekyll build --config _config.yml,_version.yml
 
-      # The CJK heading fonts are cut from the built pages, so they hold exactly the characters the Chinese and
-      # Japanese headings, navigation, name and badges use (tools/fonts/subset_cjk.py, sources in tools/fontsrc/).
+      # Every font is cut to the characters, weights and sizes the built pages use, and the stylesheet is written into the
+      # pages, so the first screen needs one answer from the server (tools/finish.py, sources of the fonts in tools/fontsrc/).
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Cut the CJK heading fonts 🔤
+      - name: Cut the fonts and write the styles into the pages 🔤
         run: |
           # Pinned to the versions the fonts were checked with (DEVELOPMENT.md section 13).
           pip install --quiet fonttools==4.56.0 brotli==1.1.0
-          python tools/fonts/subset_cjk.py _site
+          python tools/finish.py _site
 
       # Two faults that have been live before fail the build here, in the preview and in the deploy alike, so they
       # cannot go live again: a link whose handle or address came out empty ("mailto:", "https://github.com/"), and
@@ -89,7 +89,7 @@ jobs:
 
       # IndexNow: tells Bing (and the engines that share its index) every URL of the sitemap after each deploy.
       # The key is public by design: it is the file b7d3bf4ebb505c273f1876f024b317a2.txt at the site root.
-      # Waits first until the live home page serves this commit (its stylesheet link carries the commit id), so
+      # Waits first until the live home page serves this commit (its version tag carries the commit id), so
       # GitHub Pages has published the new gh-pages commit before a crawler comes. It follows the real publish
       # time (about 80 s) instead of a fixed pause; after ten minutes without it the engines are told anyway.
       - name: Submit the sitemap URLs to IndexNow 🔎
@@ -97,7 +97,7 @@ jobs:
         continue-on-error: true
         run: |
           for i in $(seq 1 60); do
-            if curl -s "https://battam1111.github.io/?v=$RANDOM$RANDOM" | grep -q "main.css?v=${GITHUB_SHA::8}"; then break; fi
+            if curl -s "https://battam1111.github.io/?v=$RANDOM$RANDOM" | grep -Eq "name=\"?version\"? content=\"?${GITHUB_SHA::8}"; then break; fi
             sleep 10
           done
           python3 - <<'EOF'

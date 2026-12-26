@@ -19,11 +19,10 @@
       stroke-linecap: round;
       transform-origin: 16px 15px;
     }
-  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .mark path {
-      animation: blink 5.2s linear infinite;
+    // For a moment now and then (assets/js/site.js).
+    &.is-shut path {
+      scale: 1 0.15;
     }
   }
 
@@ -32,7 +31,7 @@
     position: relative;
     margin-top: -14px;
 
-    canvas {
+    > canvas {
       width: 100vw;
       max-width: none;
       height: clamp(190px, 100svh - 536px, 268px);
@@ -68,6 +67,30 @@
   // Without scripts there is nothing to play with, so nothing is shown.
   :root:not(.js) .env {
     display: none;
+  }
+
+  // What lives on it: drawings the browser carries about by itself (assets/js/line.js), over the canvas that takes the
+  // hand. Each has a layer of its own, so that moving one draws nothing.
+  .env__live {
+    position: absolute;
+    overflow: hidden;
+    contain: strict;
+    pointer-events: none;
+
+    :is(div, canvas) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      max-width: none;
+    }
+
+    > div {
+      will-change: transform;
+    }
+  }
+
+  .puppet {
+    overflow: hidden;
   }
 
   // Two columns of a fixed width, two lines each: nothing moves when the count grows or the words change.
@@ -489,7 +512,7 @@
   }
 
   @media (max-width: 759.98px) {
-    .env canvas {
+    .env > canvas {
       height: 196px;
     }
 
@@ -605,18 +628,6 @@
     .after {
       display: none;
     }
-  }
-}
-
-@keyframes blink {
-  0%,
-  96%,
-  100% {
-    scale: 1 1;
-  }
-
-  98% {
-    scale: 1 0.15;
   }
 }
 

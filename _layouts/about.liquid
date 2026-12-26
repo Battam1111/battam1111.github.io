@@ -31,7 +31,7 @@ layout: default
           {% assign photo_path = page.photo | prepend: 'assets/img/' %}
           {% capture photo_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
           {%
-            include figure.liquid loading="eager" path=photo_path width="484" height="482"
+            include figure.liquid loading="eager" priority="high" path=photo_path width="484" height="482"
             sizes="(min-width: 880px) 375px, 51vw" alt=photo_alt cache_bust=true
           %}
         </div>
@@ -107,7 +107,7 @@ layout: default
               {% if paper.film %}
                 {% assign film = site.data.films | where: 'slug', paper.film | first %}
                 {% capture film_src %}{% include film-href.liquid film=paper.film %}{% endcapture %}
-                <a class="paper-card__film" data-film="{{ paper.film }}" href="{{ film_src }}"><img src="{{ film_src | replace: '.mp4', '.jpg' }}" alt="" loading="lazy" width="720" height="1280"><span><strong>{% if site.active_lang == 'zh' %}{{ film.zh }}{% else %}{{ film.en }}{% endif %}</strong><small>{{ w.one_minute }} {% include film-length.liquid slug=paper.film %}</small></span></a>
+                <a class="paper-card__film" data-film="{{ paper.film }}" href="{{ film_src }}"><img src="{{ film_src | replace: '.mp4', '-180.webp' }}" alt="" loading="lazy" width="180" height="320"><span><strong>{% if site.active_lang == 'zh' %}{{ film.zh }}{% else %}{{ film.en }}{% endif %}</strong><small>{{ w.one_minute }} {% include film-length.liquid slug=paper.film %}</small></span></a>
               {% endif %}
             </article>
           {% endfor %}

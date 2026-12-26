@@ -1,5 +1,6 @@
 ---
-# Jekyll compiles this file only (the front matter); the partials live in _sass/site/.
+# Jekyll compiles this file and figs.scss (the front matter); the partials live in _sass/site/. After the build
+# tools/finish.py writes this one into every page.
 ---
 @use "site/order";
 @use "site/fonts";
@@ -15,9 +16,4 @@
 @use "site/viz";
 @use "site/motion";
 @use "site/utilities";
-// Figures inside the notes; unlayered, as when they sat in each post's front matter. note-figs first: its .gf
-// margin then yields to the essays' .ef margin, as it did when each page carried only its own styles.
-@use "site/note-figs";
-@use "site/essay-figs";
-// Last: the room that the crayon drawings of both need, and what they replace (assets/js/figs.js).
-@use "site/crayon-figs";
+@use "site/frame-figs";

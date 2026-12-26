@@ -6,24 +6,17 @@
     top: 0;
     z-index: 50;
     isolation: isolate;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid transparent;
 
-    // The blur lives on a pseudo-element: on the header itself it would turn the phone sheet (position: fixed)
-    // into a child of a 56px box.
+    // The bar's backing and its hairline, which fade in together once the page has moved (_motion.scss). Plain, not
+    // frosted: a blur of what lies behind has to be worked out again for every frame of a scroll.
     &::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: 0 0 -1px;
       z-index: -1;
+      border-bottom: 1px solid var(--rule);
       background: var(--bg);
-    }
-
-    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-      &::before {
-        background: var(--header-bg);
-        -webkit-backdrop-filter: blur(12px);
-        backdrop-filter: blur(12px);
-      }
     }
   }
 

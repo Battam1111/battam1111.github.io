@@ -2,15 +2,15 @@
 {% include metadata.liquid %}
 
 {% comment %}
-  Content Security Policy: only this site, GoatCounter (script, count, footer counter) and, on a page with
-  Vega-Lite charts, jsDelivr for the Vega scripts. 'unsafe-inline' stays for the theme script below, the inline
+  Content Security Policy: only this site, GoatCounter (the count and the footer counter; its script is served from
+  here) and, on a page with Vega-Lite charts, jsDelivr for the Vega scripts. 'unsafe-inline' stays for the theme script below, the inline
   scripts of a post's figures and their inline styles. The site's CSP has no 'unsafe-eval' (see vega-setup.js).
 {% endcomment %}
 {% assign vega_page = false %}
 {% if page.chart and page.chart.vega_lite %}{% assign vega_page = true %}{% endif %}
 <meta
   http-equiv="Content-Security-Policy"
-  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at{% if vega_page %} https://cdn.jsdelivr.net{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://{{ site.goatcounter_username }}.goatcounter.com; font-src 'self'; media-src 'self'; connect-src 'self' https://{{ site.goatcounter_username }}.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline'{% if vega_page %} https://cdn.jsdelivr.net{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://{{ site.goatcounter_username }}.goatcounter.com; font-src 'self'; media-src 'self'; connect-src 'self' https://{{ site.goatcounter_username }}.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'"
 >
 
 <!-- Theme before any CSS loads, so a dark page never flashes light: the setting is system, light or dark
@@ -20,14 +20,6 @@
   (function () {
     var root = document.documentElement;
     root.classList.add('js');
-    // The first page of a visit plays the entrance once ("intro", see _sass/site/_motion.scss); later pages
-    // arrive through the view transition instead.
-    try {
-      if (!sessionStorage.getItem('seen')) {
-        root.classList.add('intro');
-        sessionStorage.setItem('seen', '1');
-      }
-    } catch (e) {}
     window.determineThemeSetting = function () {
       var s = null;
       try { s = localStorage.getItem('theme'); } catch (e) {}
@@ -45,8 +37,18 @@
 
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Cache-bust for the compiled stylesheet: the build passes the commit id as asset_version (see DEVELOPMENT.md section 3). -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.asset_version | default: 'dev' }}">
+<!-- After the build tools/finish.py writes this stylesheet into the page, and puts the one of the drawings, which only
+     essays load, right before the first of them. -->
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/css/figs.css' | relative_url }}">{% endif %}
+<!-- Which commit this page was built from: the build passes its id as asset_version (DEVELOPMENT.md section 3). -->
+<meta name="version" content="{{ site.asset_version | default: 'dev' }}">
+
+<!-- The page behind a link is made ready while the pointer rests on the link or the finger goes down on it, so it is there
+     when it is asked for (Chrome and Edge; the others go there as always). Files are not pages. -->
+<script type="speculationrules">
+  {"prerender": [{"eagerness": "moderate", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/assets/*"}}, {"not": {"href_matches": "/*.xml"}}, {"not": {"selector_matches": "[href^='#'], [target=_blank], [data-try]"}}]}}]}
+</script>
 
 {% if site.icon.size <= 4 %}
   <link
@@ -69,8 +71,3 @@
 <link rel="alternate" hreflang="x-default" {% static_href %}href="{{ site.url }}{{ site.baseurl }}{{ page_path }}"{% endstatic_href %}>
 <!-- The feed of the essays in this language (jekyll-feed writes one per language build). -->
 <link rel="alternate" type="application/atom+xml" title="{{ site.first_name }} {{ site.last_name }}, {{ site.data.words[site.active_lang].essays }}" {% static_href %}href="{{ site.url }}{{ site.baseurl }}{% if site.active_lang != site.default_lang %}/{{ site.active_lang }}{% endif %}/feed.xml"{% endstatic_href %}>
-
-{% if site.goatcounter_username and site.goatcounter_username != "" %}
-  <!-- GoatCounter: privacy-friendly, cookieless analytics (no PII). -->
-  <script data-goatcounter="https://{{ site.goatcounter_username }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-{% endif %}

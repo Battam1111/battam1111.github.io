@@ -4,4 +4,4 @@
   _sass/site/_note-figs.scss.
 {%- endcomment -%}
 {%- capture film_src -%}{% include film-href.liquid film=page.slug %}{%- endcapture -%}
-<figure class="gf gf-film"><video controls preload="none" playsinline width="720" height="1280" aria-label="{{ page.title | escape }}" poster="{{ film_src | replace: '.mp4', '.jpg' }}" src="{{ film_src }}"></video><figcaption class="gf-cap">{% case site.active_lang %}{% when 'zh' %}这篇文章的一分钟短片。{% when 'ja' %}この文章を一分ほどにまとめた短編（英語）。{% else %}This essay as a one-minute film.{% endcase %}</figcaption></figure>
+<figure class="gf gf-film"><video controls preload="none" playsinline width="720" height="1280" aria-label="{{ page.title | escape }}" poster="{{ film_src | replace: '.mp4', '-540.webp' }}" src="{{ film_src }}"></video><figcaption class="gf-cap">{% case site.active_lang %}{% when 'zh' %}这篇文章的一分钟短片。{% when 'ja' %}この文章を一分ほどにまとめた短編（英語）。{% else %}This essay as a one-minute film.{% endcase %}</figcaption></figure>
