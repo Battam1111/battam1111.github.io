@@ -139,7 +139,7 @@ en:
       tape: "After {t} seconds: {n} sums practised, {p}% of the last 500 right"
       how: "It started out unable to do a single sum. {t} seconds later it could do every one, and you were on sum {k}. Nobody told it what the plus sign means. It writes a digit and hears one word, right or wrong."
       blame_missed: "Don't blame yourself for missing it. {busy}"
-      blame_saw: "You saw it, and you went on adding. Don't blame yourself. {busy}"
+      blame_saw: "You saw it, and you did not stop. Don't blame yourself. {busy}"
       busy: { alone: "You were busy adding.", me: "You were busy racing me.", friend: "You were busy racing a friend." }
       numbers: "{n} sums practised, and these eight were never among them. There are {all} sums of two two-digit numbers, and it now gets every one right."
       wait: "You are done, and it is still practising. Give it a moment."

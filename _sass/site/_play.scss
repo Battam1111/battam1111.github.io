@@ -6,6 +6,9 @@
 @layer components {
   .env__bar.is-turn > :not(.turn__text, .turn__pads, .turn__side, .stand__names, .stand__rules) { display: none; }
   .env.is-played canvas { cursor: default; }
+  /* The line is only as high as the window lets it be, so that it stays on the first screen. A game gets the whole of its
+     stage, in a wide and low window too. */
+  @media (min-width: 760px) and (min-height: 540px) { .env.is-played > canvas { height: 268px; } }
   .turn__text:focus { outline: 0; }
   .turn__side button { white-space: nowrap; }
   .turn__side .env__acts { flex-wrap: wrap; row-gap: 2px; } /* four long buttons go on two lines, not over the words */
