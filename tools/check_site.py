@@ -1,5 +1,6 @@
-"""Stops a build whose pages carry one of four faults: a link with nothing in it, an opening quotation mark turned the
-wrong way (both have been live before), a share card that is not there, and a film whose length is not the one shown.
+"""Stops a build whose pages carry one of five faults: a link with nothing in it, an opening quotation mark turned the
+wrong way (both have been live before), a share card that is not there, a film whose length is not the one shown, and a
+Japanese title that Safari would break inside a word.
 
 1. Empty links. A template reads a handle or an address from _config.yml or _data. When the key is not there the link still
 renders, as "mailto:", "https://github.com/", "https://x.com/" or "https://scholar.google.com/citations?user=".
@@ -25,12 +26,16 @@ its card with it: without one, a link to the essay is shared with no picture and
 4. Lengths of films. A link to a film says how long it is (0:57), from _data/films.yml. A film that was replaced by a
 longer or shorter one shows here. The preview build has empty stand-ins for the films; those are passed over.
 
+5. Japanese titles. The title at the head of a Japanese essay has its places to break from _data/ja_titles.yml. A new
+essay without a line there, or a title that was changed in one of the two places only, shows here.
+
 Usage: python tools/check_site.py <built site dir>     (one line per finding; exit 1 if there is any)
 """
 import pathlib
 import re
 import struct
 import sys
+from html import unescape
 from html.parser import HTMLParser
 
 PROFILE_FRONTS = (
@@ -103,6 +108,18 @@ def seconds(film: pathlib.Path):
     return length / scale
 
 
+def unbroken_title(html: str) -> str:
+    """What is wrong with the title at the head of a Japanese essay; empty when it is right."""
+    head = re.search(r'<h1 class="?post-title"?>(.*?)</h1>', html, re.S)
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    if not head or not title:
+        return "no title at the head of the essay"
+    if "<wbr" not in head[1]:
+        return f"no places to break in {head[1].strip()!r}: give it a line in _data/ja_titles.yml"
+    shown, plain = (unescape(re.sub(r"<[^>]+>", "", t)).replace("\u00a0", " ").strip() for t in (head[1], title[1]))
+    return "" if plain.startswith(shown) else f"_data/ja_titles.yml says {shown!r}, the post says {plain!r}"
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
@@ -112,7 +129,7 @@ def main() -> int:
     if not pages:
         print(f"no pages under {root}", file=sys.stderr)
         return 2
-    links = quotes = cards = lengths = 0
+    links = quotes = cards = lengths = titles = 0
     films = {}
     for page in pages:
         html = page.read_text(encoding="utf-8", errors="replace")
@@ -136,8 +153,12 @@ def main() -> int:
         for m in WRONG_WAY_QUOTE.finditer(text):
             print(f"{name}: wrong-way quote in {text[max(0, m.start() - 10):m.end() + 20]!r}")
             quotes += 1
-    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths")
-    return 1 if links or quotes or cards or lengths else 0
+        wrong = unbroken_title(html) if re.match(r"ja/blog/\d{4}/[^/]+/", name) else ""
+        if wrong:
+            print(f"{name}: {wrong}")
+            titles += 1
+    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} Japanese titles without their breaks")
+    return 1 if links or quotes or cards or lengths or titles else 0
 
 
 if __name__ == "__main__":

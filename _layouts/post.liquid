@@ -17,7 +17,7 @@ layout: default
 <div class="post single-post">
   <header class="post-header stand" data-acts>
     {% comment %} One file per language (jekyll-polyglot), so the title is already in the language of the build. {% endcomment %}
-    <h1 class="post-title">{{ page.title }}</h1>
+    <h1 class="post-title">{% include essay-title.liquid post=page %}</h1>
     <div class="stand__ground"><canvas class="stand__line" data-line aria-hidden="true"></canvas><canvas class="stand__who" data-who="{% include essay-who.liquid post=page %}" aria-hidden="true"></canvas></div>
     <p class="stand__meta">{% include essay-date.liquid date=page.date %} · {% include essay-meta.liquid post=page %}</p>
   </header>

@@ -1,0 +1,15 @@
+# Where a Japanese title may break, one line per essay (key: the slug of the post): `|` between phrases, `_` for a space
+# that never breaks. Chrome finds the phrases itself (word-break: auto-phrase); Safari, which is every browser on an
+# iPhone, does not, and broke titles inside a word. _includes/essay-title.liquid turns the marks into <wbr> and a
+# no-break space, on the page only: the <title> and the feed keep the plain title of the post. tools/check_site.py stops
+# a build in which a Japanese essay has no line here, or one that no longer says what its title says.
+why-measurement-comes-first: "なぜ|測定が|最初なのか"
+making-the-environment-trainable: "環境を|訓練できる|ものにする"
+shortcut-never-touches-grader: "環境が|歪めば、|エージェントも|歪む"
+chinese-llms-and-rl: "中国の|大規模モデルは、|なぜ_RL_が|うまく|いかないのか"
+llm-input-coding-output: "LLM_は|入力を|統一し、|コーディングは|出力を|統一した"
+credit-assignment-outdated: "Credit Assignment_は|時代遅れなのか"
+big-bench-world-compression: "Big Bench_を|突き詰めると、|世界を|逆向きに|圧縮している"
+do-humans-need-to-learn: "人間は|まだ|学ぶ必要が|あるのか？"
+being-above-others: "人の上の人に|なることに、|まだ|意味は|あるのか？"
+is-smart-still-worth-it: "賢さには|まだ|値打ちが|あるのか？"

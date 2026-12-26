@@ -469,15 +469,16 @@
     }
   }
 
-  // Chinese titles break after punctuation or at a space, not inside a phrase. Japanese ones between phrases, which the
-  // browser finds itself; one that cannot (Safari) breaks them as any Japanese text. Kept whole between commas, a long
-  // Japanese phrase left its last letter, or a comma, alone at the start of a line.
-  :root:lang(zh) :is(.cast__title, .shelf__title, .stand h1, .cinema h2, .paper-card__film strong) {
+  // Chinese titles break after punctuation or at a space, not inside a phrase. Japanese ones between phrases: the titles
+  // of essays carry their places to break (_data/ja_titles.yml), so they are kept whole everywhere else, in Safari too,
+  // which cannot find phrases itself; the other titles leave it to the browser.
+  :root:lang(zh) :is(.cast__title, .shelf__title, .stand h1, .cinema h2, .paper-card__film strong),
+  :root:lang(ja) :is(.cast__title, .stand h1) {
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
 
-  :root:lang(ja) :is(.cast__title, .shelf__title, .stand h1, .cinema h2, .paper-card__film strong) {
+  :root:lang(ja) :is(.shelf__title, .cinema h2, .paper-card__film strong) {
     word-break: auto-phrase;
   }
 

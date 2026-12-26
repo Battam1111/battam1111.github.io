@@ -1,0 +1,3 @@
+{%- comment -%} The title of an essay as it stands on a page; a Japanese one with its places to break (_data/ja_titles.yml). {%- endcomment -%}
+{%- assign title_breaks = site.data.ja_titles[include.post.slug] -%}
+{%- if site.active_lang == 'ja' and title_breaks -%}{{ title_breaks | replace: '_', '&nbsp;' | replace: '|', '<wbr>' }}{%- else -%}{{ include.post.title }}{%- endif -%}
