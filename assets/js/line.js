@@ -266,6 +266,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   document.addEventListener('visibilitychange', () => { if (!document.hidden) next(); });
   const redo = () => { for (const s of sheets) { s.tint(); s.paint(s.live ? (performance.now() - s.t0) / 1000 : 0); } };
   new MutationObserver(redo).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.LineKit.Sheet = Sheet; // figs.js draws the figures of an essay on these
 
   // ---------- A character on its stretch of the line: <canvas data-who="crowd">. Without a name, the line alone ----------
   const ACT = 2.2;
