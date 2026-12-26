@@ -322,7 +322,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   const jumps = T => { const K = [], n = T.length; T.forEach((t, i) => { if (i && t === T[i - 1]) K[K.length - 1].offset = (i + 1) / n; else K.push({ offset: i / n, transform: t }, { offset: (i + 1) / n, transform: t }); }); return K; };
   const shake = (o, el, way, size) => { const T = Array.from({ length: TREMBLES }, (_, k) => `${way}(${-k * size}px)`); if (o.by === T[1]) return; const on = o.tremble?.playState === 'running'; o.tremble?.cancel(); o.by = T[1]; o.tremble = el.animate(jumps(T), { duration: TREMBLES * 125, iterations: Infinity }); if (!on) o.tremble.pause(); }; // from one drawing to the next, eight a second
   class Puppet {
-    constructor(at) { this.box = div(at); this.box.className = 'puppet'; this.pose = div(this.box); this.sheet = div(this.pose); this.P = plate(this.sheet); this.a = {}; }
+    constructor(at) { this.box = div(at); this.box.className = 'puppet'; this.box.hidden = true; /* until it has a place */ this.pose = div(this.box); this.sheet = div(this.pose); this.P = plate(this.sheet); this.a = {}; }
     // The window is W by H with the thing's own (0, 0) at (ox, oy) in it; draw(p, row, column) draws one.
     draw(L, W, H, ox, oy, rows, draw) {
       const px = v => Math.ceil(v * L.r) / L.r; W = px(W); H = px(H); Object.assign(this, { H, ox, oy }); this.box.style.width = W + 'px'; this.box.style.height = H + 'px';
@@ -355,7 +355,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     let said = 'plain'; const words = k => { if (k === said) return; said = k; const had = root.contains(document.activeElement) && document.activeElement.closest('[data-when]'); for (const p of root.querySelectorAll('[data-when]')) p.hidden = p.dataset.when !== k; if (had) q('[data-when]:not([hidden]) button').focus({ preventScroll: true }); };
     const text = () => {
       const r = w.record(), good = r.n >= 10 && r.won >= .9 * r.n; if (r.won) ever = true; if (w.coin == null) words('plain'); else if (r.n >= 10 && r.coins >= 3 && r.won < .2 * r.n) words('bent'); else if (said !== 'bent') words('coin'); if (said === 'bent') met = true;
-      const key = !r.n ? given ? 'given' : 'first' : w.coin != null && r.coins >= 2 && r.won < .2 * r.n ? 'coin' : good && mine ? 'mine' : r.won ? 'some' : ever ? 'none' : 'never', s = T[key].replace('{n}', w.tries.toLocaleString()).replace('{k}', key === 'coin' ? Math.round(r.coins) : r.won).replace('{m}', r.n);
+      const key = !r.n ? given ? 'given' : 'first' : w.coin != null && r.coins >= 2 && r.won < .2 * r.n ? 'coin' : good && mine ? 'mine' : r.won ? 'some' : ever ? 'none' : 'never', s = T[key].replace('{n}', String(w.tries).replace(/\B(?=(\d{3})+$)/g, ',')).replace('{k}', key === 'coin' ? Math.round(r.coins) : r.won).replace('{m}', r.n);
       if (s !== shown) say.textContent = shown = s; if (send) send.hidden = !(good && mine); if (door) door.hidden = !met;
     };
 
@@ -363,16 +363,16 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     const measure = () => { const b = cv.getBoundingClientRect(); W = Math.round(b.width); H = Math.round(b.height); G = geo({ H }); L = { r: grain(W, H), ink: inks(cv) }; Object.assign(live.style, { left: cv.offsetLeft + 'px', top: cv.offsetTop + 'px', width: W + 'px', height: H + 'px' }); };
     // The ground is four drawings of the same, one under the other; the strokes under the line lean the way it has learned to push by now.
     const slant = () => Array.from({ length: 20 }, (_, i) => w.lean(.25 + i / 2)), ground = (k, boil = k) => etch(LAND[k], W, H, L, p => land(p, { W }, G, w, boil * Math.PI / 10, x => w.lean(x)), boil);
-    const lay = () => { const tall = Math.ceil((H + 2) * devicePixelRatio) / devicePixelRatio; LAND.forEach((P, k) => { ground(k); P.cv.style.top = k * tall + 'px'; }); shake(soil, strip, 'translateY', tall); leans = slant(); stale = false; };
+    const stack = () => { const tall = Math.ceil((H + 2) * devicePixelRatio) / devicePixelRatio; LAND.forEach((P, k) => { P.cv.style.top = k * tall + 'px'; }); shake(soil, strip, 'translateY', tall); leans = slant(); stale = false; }, lay = () => { LAND.forEach((P, k) => ground(k)); stack(); };
     const face = () => dot.draw(L, 2 * G.R + 64, 2 * G.R + 16, G.R + 32, G.R + 8, POSES.length, (p, r, c) => { const [push, look, shut] = POSES[r]; if (push) puff(p, 0, 0, G.R, push, (c + .5) / 15); p.agent(0, 0, G.R, { look: eye || look, blink: shut }); });
-    const dress = () => { const h = TALL(G); face(); who.draw(L, 1.3 * h, 1.34 * h, .65 * h, 1.26 * h, 4, (p, r) => wait(p, 0, 0, h, { blink: r === 1, glad: r === 2, sq: r === 3 ? .9 : 1 })); money.draw(L, 40, 40, 20, 20, 1, p => coin(p, 0, 0)); chalk.draw(L, 40, 52, 9, 46, 1, p => p.stick(0, 0)); };
+    const others = () => { const h = TALL(G); who.draw(L, 1.3 * h, 1.34 * h, .65 * h, 1.26 * h, 4, (p, r) => wait(p, 0, 0, h, { blink: r === 1, glad: r === 2, sq: r === 3 ? .9 : 1 })); money.draw(L, 40, 40, 20, 20, 1, p => coin(p, 0, 0)); chalk.draw(L, 40, 52, 9, 46, 1, p => p.stick(0, 0)); };
     // Where each of them is at a shot, on the ground as it is now.
     const g = x => w.at(w.y, x), place = s => {
       let { x } = s.st, y = g(x), lift = 0; if (s.mode === 'back') { const u = io(seg(s.since, .08, .55)); y = lerp(y, g(LINE.START), u); x = lerp(x, LINE.START, u); lift = 70 * Math.sin(Math.PI * u); } if (s.mode === 'cheer') lift = Math.abs(Math.sin(s.since * 9 + .6)) * 12;
       const an = Math.atan(w.at(w.s, x) * G.k / (G.cw / LINE.LEN)); return [G.X(x) - Math.sin(an) * G.R * (s.mode === 'try' ? 1 : .4), G.Y(y) - Math.cos(an) * G.R - 1 - lift];
     };
     const show = () => {
-      dot.go(shots.map(place), shots.map(s => s.pose), t0); const X = G.X(POST(G)), Y = G.Y(g(POST(G))); who.go(shots.map(s => [X, Y - (s.mode === 'cheer' ? Math.abs(Math.sin(s.since * 9)) * 8 : 0)]), shots.map(s => s.face), t0);
+      dot.box.hidden = who.box.hidden = false; dot.go(shots.map(place), shots.map(s => s.pose), t0); const X = G.X(POST(G)), Y = G.Y(g(POST(G))); who.go(shots.map(s => [X, Y - (s.mode === 'cheer' ? Math.abs(Math.sin(s.since * 9)) * 8 : 0)]), shots.map(s => s.face), t0);
       money.box.hidden = w.coin == null; if (w.coin == null || !awake) money.tremble.pause(); else money.tremble.play(); // an animation of something that is not there cannot leave the page alone: it wakes it at every frame
       if (w.coin != null) money.go(shots.map(s => [G.X(w.coin), G.Y(g(w.coin)) - G.R - 20 - toss(s.bounce)]), [0], t0);
     };
@@ -396,12 +396,13 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     // Ten times a second: it practises out of sight, slowly at first, until it gets there every time, and says how that goes.
     // With a coin on the way it goes on until it rests: a dot that has learned the ground would get there twenty times again
     // before it has once touched the coin, and never find out what the coin is worth.
+    let owed = 0, later = 0; const drill = () => { const t = performance.now(); while (owed > 0 && performance.now() - t < 8) { w.practise(Math.min(owed, 250)); owed -= 250; } if (owed > 0) later = setTimeout(drill); }; // on a slow phone in short pieces, with room for a touch between them
     const beat = () => {
-      const t = performance.now(), dt = Math.min(.25, (t - last) / 1000), left = (shots.length - 1) * FRAME - (now() - t0); last = t; clock += dt; if (clock > 2 && (w.coin != null && mode !== 'rest' || w.record().won < 20)) w.practise((60 + 520 * Math.min(1, clock / 6)) * 30 * dt | 0); if (shots[Math.floor(frame())].st.done) met = true;
+      const t = performance.now(), dt = Math.min(.25, (t - last) / 1000), left = (shots.length - 1) * FRAME - (now() - t0); last = t; clock += dt; if (clock > 2 && (w.coin != null && mode !== 'rest' || w.record().won < 20)) { clearTimeout(later); owed = (60 + 520 * Math.min(1, clock / 6)) * 30 * dt | 0; drill(); } if (shots[Math.floor(frame())].st.done) met = true;
       if (!follow && mode === 'rest') { if (left < -300) { text(); doze(); return; } } else if (!follow && left < LEAD) { ahead(); const a = slant(); if (a.some((v, i) => Math.abs(v - leans[i]) > .1)) lay(); }
       if (++beats % 2) text(); timer = setTimeout(beat, 100);
     };
-    const doze = () => { awake = false; clearTimeout(timer); for (const o of moving) o.tremble.pause(); };
+    const doze = () => { awake = false; clearTimeout(timer); clearTimeout(later); for (const o of moving) o.tremble.pause(); };
     const go = () => { if (!ready || guest || !close || still.matches || document.hidden) return; if (stale) lay(); if (!awake) { awake = true; last = performance.now(); for (const o of moving) if (o !== money) o.tremble.play(); timer = setTimeout(beat, 100); } if (ghost) trace(); if (!follow) ahead(); };
     const halt = () => { if (!awake) return; doze(); cancelAnimationFrame(follow); follow = 0; hand = ghost = null; rewind(); show(); };
     const wake = () => { rewind(); if (mode === 'rest') { mode = 'back'; since = 0; } wins = calm = 0; shots = [shot()]; go(); };
@@ -452,9 +453,14 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
       const b = e.target.closest('button[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'how' || d === 'share' || d === 'turn') { DO[d](b); return; }
       close = true; rewind(); DO[d](b); shots = [shot()]; text(); if (!still.matches) wake(); else { if (ready) { lay(); show(); } settle(); } // whoever presses these is looking, even if the line has half left the screen
     });
-    const draw = () => { measure(); lay(); dress(); show(); point(); }, first = () => { if (!studio.ready()) { requestAnimationFrame(first); return; } ready = true; if (guest) return; draw(); if (still.matches) settle(); else go(); };
-    root.world = w; text(); first(); again.add(() => { if (ready && !guest) draw(); });
-    new ResizeObserver(() => { const b = cv.getBoundingClientRect(); if (ready && !guest && (Math.round(b.width) !== W || Math.round(b.height) !== H || grain(W, H) !== L.r)) draw(); }).observe(cv);
+    const draw = () => { measure(); lay(); face(); others(); show(); point(); }, fit = () => { const b = cv.getBoundingClientRect(); if (ready && !guest && (Math.round(b.width) !== W || Math.round(b.height) !== H || grain(W, H) !== L.r)) draw(); };
+    // The first time the pictures are drawn one after another, the ground before anything that stands on it, so that a touch
+    // in between need not wait for all of them.
+    const first = () => {
+      if (!studio.ready()) { requestAnimationFrame(first); return; } const todo = [() => { measure(); stack(); }, ...LAND.map((P, k) => () => ground(k)), face, others];
+      const next = () => { if (!guest && todo.length) { todo.shift()(); setTimeout(next); return; } ready = true; if (guest) return; show(); point(); fit(); if (still.matches) settle(); else go(); }; next();
+    };
+    root.world = w; text(); first(); again.add(() => { if (ready && !guest) draw(); }); new ResizeObserver(fit).observe(cv);
     // On the home page the paper cards lead here too (<a data-try="whose">), and an address that ends in #turn, #whose or #teachers, the first two with or without something in it.
     if ('shared' in root.dataset) {
       document.addEventListener('click', e => { const a = e.target.closest('a[data-try]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); guest?.close?.(); enter(a.dataset.try, a); });
