@@ -497,7 +497,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   addEventListener('pageswap', e => { if (e.activation) carry(cell(essay(e.activation.entry.url)) || stand(), e.viewTransition); });
   addEventListener('pagereveal', e => { const from = window.navigation?.activation?.from; carry(stand() || from && cell(essay(from.url)), e.viewTransition); });
 
-  const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); document.querySelectorAll('[data-game]').forEach(door); cinema(); };
+  const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.fonts?.ready.then(beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); document.querySelectorAll('[data-game]').forEach(door); cinema(); };
   // On the first page of a visit the words are painted first and the drawings come right behind them, without waiting for the
   // pictures, the type or anybody else's server; from page to page the character has to be there at once.
   if (document.referrer.startsWith(location.origin + '/')) start(); else requestAnimationFrame(() => setTimeout(start));
