@@ -381,8 +381,8 @@ badges, and the titles of the essays and the films, in up to three files each (t
 other headings), of which a page fetches only those it needs.
 
 - The whole faces are in `tools/fontsrc/` (Noto as static 600 instances of google/fonts' variable files, TrueType
-  outlines). `tools/` is not published, so without the next step the text is in the reader's own faces (Songti SC,
-  Hiragino Mincho...), never in blank boxes; a character missing from a cut falls back the same way.
+  outlines). `tools/` is not published, so without the next step the text is in the reader's own faces (Songti SC on a
+  Mac, Microsoft YaHei on Windows...), never in blank boxes; a character missing from a cut falls back the same way.
 - `tools/finish.py _site` cuts them, names each file after its content, and writes the names into the pages. The preview
   and the deploy both run it after `jekyll build`, with `fonttools==4.56.0` and `brotli==1.1.0` (pinned in `deploy.yml`).
 - A new weight, a heavier italic or a smaller optical size in the stylesheet has to be let through in `LATIN` there: what
@@ -445,6 +445,13 @@ and every further one takes a tenth of a second or more from far away.
 
 - `tools/finish.py` writes into the head of each page the part of the stylesheet its first screens need, and the part only a
   script can call for (an open film, a game) at its end. The styles of the drawings come with the first drawing.
+- The first screen is laid out alone and the rest a moment later: to set a whole Chinese page in type takes longer than
+  everything else together, a fifth of a second on a laptop. `data-first` on `<html>` says so (`head.liquid`; not for a
+  link into the page, a reload or the way back), `_base.scss` says what waits (`content-visibility`), and `site.js` lays
+  it out piece by piece once the type is there, then takes the attribute away and tells whoever has measured the page
+  (`laidout`). What a script measures at the start must not lie in a part that waits, or it is laid out then and there.
+- What stands behind our own faces until they have come is, on Windows, the one the text is set in anyway: a second and a
+  third Chinese face, opened only for a heading and a small label, cost as much again.
 - The two faces of the first screen are asked for with the page; every face is cut to the letters in use (section 13).
 - The portrait goes first (`fetchpriority`); a film shows a cover of its own size (`<name>-180.webp`, `-540.webp`): after
   adding a film run `python tools/posters.py`.

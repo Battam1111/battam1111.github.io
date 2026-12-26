@@ -9,6 +9,44 @@
     return t ? t.innerHTML : "";
   };
 
+  // What lies below the first screen waits to be laid out (_sass/site/_base.scss says what, and why). Its turn comes when the
+  // type has arrived, so that it is set only once: a few milliseconds at a time, with room for a touch in between; at once
+  // when a link on the page leads into it, or for the printer. "laidout" tells whoever has measured the page to do it again.
+  if (root.hasAttribute("data-first")) {
+    var waiting = [].slice.call(document.querySelectorAll(".home-section, .post-content #markdown-content > :nth-child(n + 10)"));
+    var placed = [];
+    var soon = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 200 }); } : function (f) { setTimeout(f, 20); };
+    var layOut = function (all) {
+      var from = performance.now();
+      if (!root.hasAttribute("data-first")) return;
+      while (waiting.length && (all === true || performance.now() - from < 8)) {
+        var piece = waiting.shift();
+        piece.style.contentVisibility = "visible";
+        piece.getBoundingClientRect();
+        placed.push(piece);
+      }
+      if (waiting.length) {
+        soon(layOut);
+        return;
+      }
+      root.removeAttribute("data-first");
+      placed.forEach(function (e) {
+        e.style.contentVisibility = "";
+        if (!e.getAttribute("style")) e.removeAttribute("style");
+      });
+      document.dispatchEvent(new Event("laidout"));
+    };
+    var begun = false;
+    var begin = function () {
+      if (!begun) soon(layOut);
+      begun = true;
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin);
+    setTimeout(begin, 1200);
+    window.addEventListener("beforeprint", function () { layOut(true); });
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) layOut(true); }, true);
+  }
+
   // Theme: system -> light -> dark -> system. data-theme is what the stylesheet reads; a "themechange" event
   // lets the Vega charts redraw in the new colours.
   var themeButton = document.getElementById("theme-toggle");

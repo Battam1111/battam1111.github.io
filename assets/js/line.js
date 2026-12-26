@@ -256,7 +256,8 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   // What is out of sight is drawn when the reader comes near it.
   const near = new IntersectionObserver(E => { for (const e of E) if (e.isIntersecting) { near.unobserve(e.target); todo.add(e.target.sheet); next(); } }, { rootMargin: '900px 0px' });
   class Sheet {
-    constructor(cv, draw) { this.cv = cv; this.g = cv.getContext('2d'); this.draw = draw; this.live = this.done = false; this.t0 = this.last = this.cost = 0; sheets.add(this); this.fit(); const b = cv.getBoundingClientRect(); if (this.H && b.top < innerHeight && b.bottom > 0) { todo.add(this); next(); } else { cv.sheet = this; near.observe(cv); } new ResizeObserver(() => { if (this.fit() && this.done) this.paint(); }).observe(cv); }
+    // One in a part of the page that waits to be laid out (site.js) is not measured now, that would lay it out: its size comes with its turn.
+    constructor(cv, draw) { this.cv = cv; this.g = cv.getContext('2d'); this.draw = draw; this.live = this.done = false; this.t0 = this.last = this.cost = 0; sheets.add(this); const waits = cv.checkVisibility?.({ contentVisibilityAuto: true }) === false; if (!waits) this.fit(); const b = waits ? null : cv.getBoundingClientRect(); if (b && this.H && b.top < innerHeight && b.bottom > 0) { todo.add(this); next(); } else { cv.sheet = this; near.observe(cv); } new ResizeObserver(() => { if (this.fit() && this.done) this.paint(); }).observe(cv); }
     fit() { const b = this.cv.getBoundingClientRect(), W = this.W = Math.round(b.width), H = this.H = Math.round(b.height); this.r = grain(W, H); const w = Math.max(1, Math.round(W * this.r)), h = Math.max(1, Math.round(H * this.r)); if (w === this.w && h === this.h) return false; this.w = this.cv.width = w; this.h = this.cv.height = h; this.tint(); return true; }
     tint() { this.ink = inks(this.cv); }
     // Time is kept here and nowhere else: t, seconds since the drawing began to move (0 when it stands still), and dt, how long
@@ -510,7 +511,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   addEventListener('pageswap', e => { if (e.activation) carry(cell(essay(e.activation.entry.url)) || stand(), e.viewTransition); });
   addEventListener('pagereveal', e => { const from = window.navigation?.activation?.from; carry(stand() || from && cell(essay(from.url)), e.viewTransition); });
 
-  const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.fonts?.ready.then(beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); document.querySelectorAll('[data-game]').forEach(door); cinema(); };
+  const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.addEventListener('laidout', beside); document.fonts?.ready.then(beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); document.querySelectorAll('[data-game]').forEach(door); cinema(); };
   // On the first page of a visit the words are painted first and the drawings come right behind them, without waiting for the
   // pictures, the type or anybody else's server; from page to page the character has to be there at once.
   if (document.referrer.startsWith(location.origin + '/')) start(); else requestAnimationFrame(() => setTimeout(start));

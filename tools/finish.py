@@ -6,8 +6,8 @@
 #   stylesheet asks for (Latin Extended only if a page has such a letter); of the Chinese and Japanese ones, the
 #   characters of the headings, the navigation, the name and the badges, which are all that is set in a face of ours.
 #   Those come in up to three files, told apart by unicode-range, and a page fetches only what it has: the name, the rest
-#   of the home page, all other headings. A character that is missing falls through to the next serif of
-#   --font-display (Songti SC, Hiragino Mincho, ...), never to a blank box. A file has a hash of itself in its name.
+#   of the home page, all other headings. A character that is missing falls through to the next face of
+#   --font-display (Songti SC, Microsoft YaHei, ...), never to a blank box. A file has a hash of itself in its name.
 #   Styles. The stylesheet is written into each page, so the first screen can be drawn from the first answer of the server,
 #   which carries about 14 KB; so each page gets only the rules it can ever need, in two parts. In the head, the rules
 #   about classes that occur in the page. At its end, before any script runs, those about classes that only a script can

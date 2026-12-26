@@ -26,6 +26,19 @@
     overflow-wrap: break-word;
   }
 
+  // The first screen is shown before the rest of the page is laid out: setting a whole Chinese page in type takes longer
+  // than everything else a page does when it opens. head.liquid says when this holds; site.js lays out the rest, piece by
+  // piece, as soon as there is time, and then takes the attribute away, so nothing of it stays.
+  :root[data-first] .home-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+
+  :root[data-first] .post-content #markdown-content > :nth-child(n + 10) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 8em;
+  }
+
   :root:lang(zh) body,
   :root:lang(ja) body {
     line-break: strict;

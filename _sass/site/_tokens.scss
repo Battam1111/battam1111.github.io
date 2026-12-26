@@ -39,11 +39,14 @@
     --ck-shell: #4f6250;
     --ck-sun: #dba545;
 
-    --font-display: "Newsreader", "Noto Serif SC Display", "Songti SC", "STSong", "Source Han Serif SC",
-      "Noto Serif CJK SC", Georgia, serif;
+    // What stands behind our own faces is seen for a moment, until they have come. On Windows it is the face the text is
+    // set in anyway: a second Chinese one, or the third that `monospace` ends in, has to be opened and read first, 12 to
+    // 18 MB each, before anything can be shown.
+    --font-display: "Newsreader", Georgia, "Noto Serif SC Display", "Songti SC", "Microsoft YaHei UI", "Source Han Serif SC",
+      "Noto Serif CJK SC", serif;
     --font-cjk-text: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC";
     --font-text: "Inter", var(--font-cjk-text), system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, var(--font-cjk-text), monospace;
 
     --step--2: 0.75rem;
     --step--1: 0.8125rem;
@@ -85,8 +88,8 @@
   }
 
   :root:lang(ja) {
-    --font-display: "Newsreader", "Noto Serif JP Display", "Hiragino Mincho ProN", "Yu Mincho", "Source Han Serif JP",
-      "Noto Serif CJK JP", Georgia, serif;
+    --font-display: "Newsreader", Georgia, "Noto Serif JP Display", "Hiragino Mincho ProN", "Yu Gothic UI", "Yu Mincho",
+      "Source Han Serif JP", "Noto Serif CJK JP", serif;
     --font-cjk-text: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans CJK JP";
   }
 

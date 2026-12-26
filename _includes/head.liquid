@@ -30,6 +30,10 @@
     };
     root.setAttribute('data-theme-setting', window.determineThemeSetting());
     root.setAttribute('data-theme', window.determineComputedTheme());
+    // The first screen before the rest of the page (_sass/site/_base.scss, site.js). Not for a reader who is taken to a
+    // place further down, by a link, a reload or the way back: it is found by the heights of everything above it.
+    var way = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (way && way.type === 'navigate' && !location.hash && window.CSS && CSS.supports('content-visibility', 'auto')) root.setAttribute('data-first', '');
   })();
 </script>
 
