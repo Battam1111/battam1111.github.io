@@ -1,6 +1,6 @@
-"""Stops a build whose pages carry one of five faults: a link with nothing in it, an opening quotation mark turned the
-wrong way (both have been live before), a share card that is not there, a film whose length is not the one shown, and a
-Japanese title that Safari would break inside a word.
+"""Stops a build whose pages carry one of six faults: a link with nothing in it, an opening quotation mark turned the
+wrong way (both have been live before), a share card that is not there, a film whose length is not the one shown, a
+Japanese title that Safari would break inside a word, and what makes a page slow.
 
 1. Empty links. A template reads a handle or an address from _config.yml or _data. When the key is not there the link still
 renders, as "mailto:", "https://github.com/", "https://x.com/" or "https://scholar.google.com/citations?user=".
@@ -29,8 +29,15 @@ longer or shorter one shows here. The preview build has empty stand-ins for the 
 5. Japanese titles. The title at the head of a Japanese essay has its places to break from _data/ja_titles.yml. A new
 essay without a line there, or a title that was changed in one of the two places only, shows here.
 
+6. What makes pages slow. Each of these was live until 2026-12-27, added a little at a time: a script from somebody else's
+server (the counter's does not answer in mainland China, and the drawings waited for it; charts of an essay may still
+bring theirs, CHARTS); an animation without an end in a stylesheet (it wakes the page at every frame for as long as it is
+open); a stylesheet that holds up the first screen (tools/finish.py writes it into the page); a film without its small
+covers (tools/posters.py makes them); a home page that needs more than HOME_KB for its first screens.
+
 Usage: python tools/check_site.py <built site dir>     (one line per finding; exit 1 if there is any)
 """
+import gzip
 import pathlib
 import re
 import struct
@@ -120,6 +127,32 @@ def unbroken_title(html: str) -> str:
     return "" if plain.startswith(shown) else f"_data/ja_titles.yml says {shown!r}, the post says {plain!r}"
 
 
+CHARTS = "https://cdn.jsdelivr.net/npm/vega"
+HOME_KB = 200
+
+
+def slow(root: pathlib.Path, name: str, html: str):
+    """What makes this page slow (the sixth fault)."""
+    for src in re.findall(r'<script[^>]*\ssrc="?(https?:)?(//[^"\s>]+)', html):
+        if not "".join(src).startswith(CHARTS):
+            yield f"a script from elsewhere: {''.join(src)}"
+    head = html.split("</head>")[0]
+    for link in re.findall(r'<link[^>]*rel="?stylesheet[^>]*>', head):
+        yield f"a stylesheet that holds up the first screen: {link}"
+    for style in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S):
+        if re.search(r"animation[\w-]*:[^;}]*\binfinite\b", style):
+            yield "an animation without an end in its styles"
+    for cover in set(re.findall(r'"?(/assets/video/[^"\s>]+-(?:180|540)\.webp)', html)):
+        if not (root / cover[1:]).is_file():
+            yield f"no small cover {cover}: run tools/posters.py"
+    if name in ("index.html", "zh/index.html", "ja/index.html"):
+        faces = re.findall(r"@font-face\{[^}]*?(/assets/fonts/[\w.-]+)", html)
+        scripts = re.findall(r'<script[^>]*\ssrc="?(/assets/js/[^"?\s>]+)', html)
+        kb = sum(len(gzip.compress(data)) for data in [html.encode(), *((root / f[1:]).read_bytes() for f in scripts + faces)]) / 1024
+        if kb > HOME_KB:
+            yield f"{kb:.0f} KB of page, type and scripts, more than {HOME_KB}"
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
@@ -129,7 +162,7 @@ def main() -> int:
     if not pages:
         print(f"no pages under {root}", file=sys.stderr)
         return 2
-    links = quotes = cards = lengths = titles = 0
+    links = quotes = cards = lengths = titles = slows = 0
     films = {}
     for page in pages:
         html = page.read_text(encoding="utf-8", errors="replace")
@@ -157,8 +190,11 @@ def main() -> int:
         if wrong:
             print(f"{name}: {wrong}")
             titles += 1
-    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} Japanese titles without their breaks")
-    return 1 if links or quotes or cards or lengths or titles else 0
+        for why in slow(root, name, html):
+            print(f"{name}: {why}")
+            slows += 1
+    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} Japanese titles without their breaks, {slows} things that make a page slow")
+    return 1 if links or quotes or cards or lengths or titles or slows else 0
 
 
 if __name__ == "__main__":
