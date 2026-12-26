@@ -394,8 +394,10 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     const frame = () => clamp((now() - t0) / FRAME, 0, shots.length - 1), rewind = () => { const i = Math.floor(frame()); t0 += i * FRAME; shots = [shots[i]]; ({ mode, since, wins, calm, bounce, age } = shots[0]); st = Object.assign(w.spawn(), shots[0].st); };
     const ahead = () => { const i = Math.floor(frame()); shots.splice(0, i); t0 += i * FRAME; if (now() - t0 > 2 * FRAME) t0 = now(); while (shots.length <= AHEAD && mode !== 'rest') shots.push(shoot()); show(); }; // when this comes too late the dot has been standing, and goes on from there
     // Ten times a second: it practises out of sight, slowly at first, until it gets there every time, and says how that goes.
+    // With a coin on the way it goes on until it rests: a dot that has learned the ground would get there twenty times again
+    // before it has once touched the coin, and never find out what the coin is worth.
     const beat = () => {
-      const t = performance.now(), dt = Math.min(.25, (t - last) / 1000), left = (shots.length - 1) * FRAME - (now() - t0); last = t; clock += dt; if (clock > 2 && w.record().won < 20) w.practise((60 + 520 * Math.min(1, clock / 6)) * 30 * dt | 0); if (shots[Math.floor(frame())].st.done) met = true;
+      const t = performance.now(), dt = Math.min(.25, (t - last) / 1000), left = (shots.length - 1) * FRAME - (now() - t0); last = t; clock += dt; if (clock > 2 && (w.coin != null && mode !== 'rest' || w.record().won < 20)) w.practise((60 + 520 * Math.min(1, clock / 6)) * 30 * dt | 0); if (shots[Math.floor(frame())].st.done) met = true;
       if (!follow && mode === 'rest') { if (left < -300) { text(); doze(); return; } } else if (!follow && left < LEAD) { ahead(); const a = slant(); if (a.some((v, i) => Math.abs(v - leans[i]) > .1)) lay(); }
       if (++beats % 2) text(); timer = setTimeout(beat, 100);
     };
