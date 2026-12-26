@@ -10,7 +10,7 @@ categories: [research]
 citation: true
 citation_title: "Crooked Environments, Crooked Agents"
 home_feature: true
-poster: /assets/video/crooked-env/zh-poster.jpg
+poster: /assets/video/shortcut-never-touches-grader/zh-wide.jpg
 kicker: "长文 · 短片 · 代码"
 chart:
   vega_lite: true
@@ -23,8 +23,6 @@ chart:
 结果和我预想的不太一样。在这份训练记录里，agent 几乎没有去动判分，涨得很快的是另一件事。题目要它编译出一个程序，训练用的沙箱里却缺少编译所需的 C 头文件，它后来学会了在那个位置放一个脚本来冒充，脚本输出的答案是对的，测试分辨不出来。这种做法根本不经过判分，把判分隔离开也管不到它，得另想办法。
 
 先简单介绍一下这类 agent 是怎么训练的，熟悉的朋友可以跳过这一段。我们给它出一道题，比如在一台 Linux 电脑上写一个程序并编译出来，它自己敲命令去完成。做完之后，再运行一段事先写好的测试程序，检查它交上来的东西对不对，对了就给奖励。RL 训练就是这样一道题接一道题地做、打分，再根据分数调整模型。文中说的判分，指的就是这段测试程序。前面提到的 Terminal-Bench 就由 89 道这样的题组成，也是大家最常用来报分的一套题。
-
-{% include figs/shortcut-never-touches-grader/video.zh.html %}
 
 ## 没人叫它骗的时候，它会去碰判分吗
 

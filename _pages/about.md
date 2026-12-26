@@ -56,6 +56,7 @@ papers:
     venue: ICLR 2027
     arxiv: "2603.06859"
     code: https://github.com/EIT-EAST-Lab/C3
+    film: c3
   - title: "The Accuracy Paradox in RLHF: When Better Reward Models Don't Yield Better Language Models"
     image: paper-paradox-fig1.png
     width: 1600
@@ -88,6 +89,7 @@ open_source:
     text: <span lang="en">The experiments of <em>The Accuracy Paradox in RLHF</em>.</span><span lang="zh"><em>The Accuracy Paradox in RLHF</em> 的实验代码。</span><span lang="ja"><em>The Accuracy Paradox in RLHF</em> の実験コード。</span>
   - name: VmaxRL
     href: https://github.com/Battam1111/VmaxRL
+    film: vmaxrl
     text: >
       <span lang="en">A high-throughput JAX engine for RL: many seeds and hyperparameters run as one compiled GPU program, each isolated bit for bit.</span><span lang="zh">单卡多通道 JAX 强化学习引擎，把多组种子和超参编进同一个 GPU 程序并发跑，通道之间逐比特不串扰。</span><span lang="ja">高スループットな JAX 製の RL エンジン。複数のシードとハイパーパラメータを一つの GPU プログラムとして実行し、互いをビット単位で隔離する。</span>
   - name: OmniSeek

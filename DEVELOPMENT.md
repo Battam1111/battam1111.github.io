@@ -221,6 +221,7 @@ counts on your website" enabled in GoatCounter site settings.
 | Homepage Writing block | the posts themselves: the one with `home_feature: true` (plus `poster`, `kicker`) comes first and is the note the "now" line points to; the latest three others follow. Nothing to write by hand for a new note |
 | News timeline | `_news/*.md` (one file per item, inline trilingual spans): milestones only (papers, positions, awards). Notes are not news |
 | Notes (blog) | `_posts/<date>-<slug>.md` (English), `_posts/zh/` and `_posts/ja/` (same file name); figures `_includes/figs/<slug>/<name>.<lang>.html`, their styles `_sass/site/_essay-figs.scss`, `_note-figs.scss` |
+| Films | `_data/films.yml` names them and says what the four files of a film are; a post in that list shows its film by itself, a paper or project links it with `film: <name>` |
 | Publications list | `_bibliography/papers.bib` (rendered by the scholar `bib.liquid` template) |
 | Nav labels, UI strings | `_includes/header.liquid`, `footer.liquid` |
 | CV text | `tools/cv/cv.html` (then rebuild the PDF) |

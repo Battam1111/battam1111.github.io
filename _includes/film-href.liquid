@@ -1,0 +1,3 @@
+{%- comment -%} The address of a film in this page's language (see film.liquid): {% raw %}{% include film-href.liquid film="c3" %}{% endraw %} {%- endcomment -%}
+{%- capture href -%}/assets/video/{{ include.film }}/{% if site.active_lang == 'zh' %}zh{% else %}en{% endif %}.mp4{%- endcapture -%}
+{{- href | strip -}}
