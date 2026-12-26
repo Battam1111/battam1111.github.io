@@ -44,7 +44,8 @@
   };
 
   var draw = function () {
-    var options = { ast: true, expr: vega.expressionInterpreter, config: config() };
+    // As SVG, so that figs.js can read the shape of each bar and line and draw it in crayon.
+    var options = { ast: true, expr: vega.expressionInterpreter, config: config(), renderer: "svg" };
     charts.forEach(function (c) {
       if (c.view) c.view.finalize();
       vegaEmbed(c.el, c.spec, options).then(function (result) {

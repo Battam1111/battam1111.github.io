@@ -1,0 +1,122 @@
+/* The figures of the essays in Wonky Crayon, the style of the films (assets/js/figs.js draws them). Two parts: the room
+   the drawings need, which holds for every figure, drawn or not; and `.ck`, set on a figure the moment it is drawn, which
+   takes away the plain boxes, bars and arrows that the crayon has replaced. Paper and a browser without the script keep
+   the plain figure. */
+.ck { position: relative; isolation: isolate; }
+:root:not([data-theme="dark"]) .ck { --ck-paper: #e2d2b0; } /* sheets and books on a light ground: a shade deeper */
+.ck > .ck-under { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; margin: 0; }
+
+/* The room. No boxes inside boxes: a pane is a part of the scene, not a card. */
+.ef-pane, .ef-bb-canvas, .ef-bb-pane { background: none; border: 0; border-radius: 0; padding: 4px 2px 6px; }
+.ef-two { gap: 34px; }
+.ef-grp { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ef-grp-n { height: 24px; }
+.ef-slot { height: 44px; }
+.ef-slot .ef-dot { width: 32px; height: 32px; }
+.ef-grp-avg { top: 68px; }
+.ef-legend .ef-dot { width: 17px; height: 17px; }
+.ef-group8 { grid-template-columns: repeat(4, 22px); gap: 12px; padding: 16px 20px; }
+.ef-group8 .ef-dot { width: 22px; height: 22px; }
+.ef-tracks { margin-top: 32px; }
+.ef-track { margin-bottom: 12px; }
+.ef-tile { background: none; border: 0; border-radius: 0; padding: 12px 0 0; }
+.ef-node { background: none; }
+.ef-lesson { gap: 16px 30px; }
+.ef-lesson .ef-node { padding: 8px 4px 10px; }
+.ef-cycle { gap: 8px; }
+.ef-cycle .ef-arr { height: 22px; }
+.ef-chain .ef-arr { height: 20px; }
+.ef-chain, .ef-lanes { gap: 8px; }
+.ef-f-output .ef-pane:first-child { justify-content: flex-start; gap: 16px; }
+.ef-lane { grid-template-columns: 1fr 2em 1fr; }
+.ef-lane .ef-node:first-child { padding-left: 30px; }
+.ef-chip { background: none; border-color: transparent; border-bottom-color: var(--rule-strong); border-radius: 0; }
+.ef-chips { gap: 14px; }
+.ef-ends { grid-template-columns: 1fr 74px auto 74px 1fr; gap: 0; }
+.ef-via { align-self: start; margin-top: -4px; }
+.ef-model { padding: 96px 4px 0; min-width: 96px; }
+.ef-ends-sub { border-top: 0; margin-top: 22px; }
+.ef-brow { margin-bottom: 12px; }
+.ef-brow .t { height: 16px; overflow: visible; background: none; }
+.ef-split .st { padding-left: 28px; min-height: 21px; display: flex; align-items: center; }
+.ef-split .dv, .ef-track { background: none; }
+.ef-f-blame .cells { gap: 4px; }
+.ef-f-blame .ef-brow2 + .ef-brow2 { margin-top: 26px; }
+.ef-f-blame .ef-brow2 + .ef-brow2 .lab { margin-bottom: 20px; }
+.ef-papers { padding-top: 10px; }
+.ef-papers .stk { width: 78%; max-width: 74px; border-radius: 0; }
+.ef-dots { gap: 6px; }
+.ef-dots .d { width: 15px; height: 15px; }
+.ef-codebox, .ef-canvas canvas { border-radius: 0; }
+.ef-bb-lab.box { background: none; border: 0; padding: 0; margin: 0 0 0 -11%; white-space: nowrap; max-width: none; }
+.gf-ladders { padding-right: 4px; }
+.sm-bars { gap: 0 2%; height: 300px; }
+.sm-b { color: var(--ink); }
+.sm-b span { margin-bottom: 34px; }
+.sm-door { border: 0; background: none; align-items: flex-start; padding-top: 34px; color: var(--ink); }
+.sm-door.on { padding-top: 40px; font-size: 1.5rem; }
+.sm-doors { padding-top: 22px; }
+.sm-ruler .hi { left: 60%; top: 6%; transform: translateX(-50%); font-size: 1.5rem; white-space: nowrap; }
+.gf-step { background: none; border-radius: 0; padding: 10px 12px; }
+.gf-replay { border-radius: 0; padding: 18px 20px; }
+
+/* Two pictures of the essay on learning: a person and the agents, three ways to keep what one learned; and who learns
+   for work, who for the joy of it. The empty elements with data-sc are the scenes. */
+.ly { display: grid; grid-template-columns: 3.4em repeat(3, minmax(0, 1fr)); gap: 26px 0; text-align: center; font-size: var(--step--1); line-height: 1.45; }
+.ly p { margin: 0; }
+.ly-c { display: flex; flex-direction: column; padding: 0 2px; }
+.ly-c > p:last-child { color: var(--ink-2); padding: 8px 8px 0; }
+.ly-h { font-weight: 600; padding: 0 4px 6px; min-height: 1.5em; }
+.ly-who { align-self: center; justify-self: start; font-size: 1.7rem; line-height: 1; }
+.ly-who.a { color: var(--accent); }
+.ly-who.a ~ .ly-c .ly-h { display: none; }
+.ly-s { display: block; height: 190px; }
+.ly-who.a ~ .ly-c .ly-s { height: 150px; }
+.ws { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; text-align: center; font-size: 0.95rem; }
+.ws p { margin: 10px 0 0; font-weight: 600; line-height: 1.45; }
+.ws-p { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.ws-s { display: block; height: 250px; }
+.ws-stamp { position: absolute; left: 4%; top: 8px; padding: 5px 14px; transform: rotate(-5.7deg); font-size: 1.2rem; line-height: 1.4; color: #9c401c; border: 3px solid currentColor; white-space: nowrap; }
+:root[data-theme="dark"] .ws-stamp { color: var(--hot); }
+.ws-back { align-self: flex-start; max-width: 19em; text-wrap: balance; margin: 0 0 4px; color: var(--accent); font-weight: 600; font-size: var(--step--1); line-height: 1.45; text-align: left; }
+
+@media (max-width: 640px) {
+  .ef-ends { grid-template-columns: 1fr; gap: 0; }
+  .ef-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; align-items: end; }
+  .ef-chip { padding: 4px 0; font-size: var(--step--2); }
+  .ef-via { align-self: center; margin: 14px 0; flex-direction: row; }
+  .ef-model { padding: 92px 4px 6px; }
+  .ef-lesson { gap: 8px; }
+  .ef-lesson .ef-node + .ef-node { margin-top: 24px; }
+  .ef-f-blame .cells { gap: 2px; }
+  .ef-slot .ef-dot { width: 28px; height: 28px; }
+  .sm-bars { height: 240px; }
+  .sm-b span { margin-bottom: 22px; }
+  .sm-door { padding-top: 22px; }
+  .sm-door.on { padding-top: 26px; font-size: 1rem; }
+  .sm-ruler .hi { font-size: 1.05rem; }
+  .ly { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 0; font-size: var(--step--2); }
+  .ly-who { grid-column: 1 / -1; font-size: 1.25rem; margin-top: 8px; }
+  .ly-s { height: 150px; }
+  .ly-who.a ~ .ly-c .ly-s { height: 116px; }
+  .ws { grid-template-columns: 1fr; gap: 28px 0; }
+}
+
+/* Drawn: the plain shapes go. Their boxes stay where they are, the crayon reads them. The class is written three times
+   so that it outweighs whatever rule gave the shape its colour. */
+.ck.ck.ck :is(.ef-dot, .ef-verdict, .ef-bar, .ef-node, .ef-chip, .ef-model, .ef-sw, .ef-bb-sw, .ef-group8, .c, .ef-dots .d, .rs, .ag, .dv i, .tk i, .sm-b i, .sm-door, .ef-codebox, .ef-brow .b, .gf-step, .gf-say, .gf-q, .ws-stamp),
+.ck.ck.ck.gf-replay { background: none; border-color: transparent; outline: 0; }
+.ck.ck.ck :is(.ef-grp-avg, .ef-dash, .ef-endline, .ef-papers, .sm-bars, .sm-doors) { border-color: transparent; }
+.ck.ck.ck :is(.ef-verdict, .ef-arr, .ef-mark) { color: transparent; }
+.ck.ck.ck .ef-node::before, .ck.ck.ck .ef-cycle::before, .ck.ck.ck .ef-cycle::after, .ck.ck.ck .ef-via::after, .ck.ck.ck .dv::before, .ck.ck.ck .sm-door::after, .ck.ck.ck .c.err::after { content: none; }
+.ck .ef-hang :is(ellipse, .hook, .w line, .w rect), .ck :is(.halo, .s, .f, .ring), .ck :is(.ef-bb-svg, .sm-svg) { opacity: 0; }
+.ck .ef-hang .w text { text-anchor: start; }
+.ck .vega-embed :is(.role-mark.mark-rect, .role-mark.mark-rule, .role-mark.mark-line, .role-mark.mark-symbol, .role-legend-symbol) { opacity: 0; }
+/* The rule goes out of the world, the model takes it back in: the words take the colours of what they are over. */
+.ck .ef-bb-dir .a { color: var(--ef-warm); }
+.ck .ef-bb-dir .w { color: var(--accent); }
+.ck .sm-ruler .hi { color: #23201c; }
+.ef-fork { --ef-warm: #9c401c; }
+:root[data-theme="dark"] .ef-fork { --ef-warm: var(--hot); }
+.ck .ef-fork .tk.hi b { background: none; color: var(--ef-warm); }
+@media print { .ck-under { display: none; } }

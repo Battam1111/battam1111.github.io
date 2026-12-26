@@ -11,3 +11,7 @@
 <!-- The crayon line, the characters and the films (no library). -->
 {% include films.liquid %}
 <script defer src="{{ '/assets/js/line.js' | relative_url | bust_file_cache }}"></script>
+{% if page.layout == 'post' %}
+  <!-- The figures of an essay in crayon, on the pen of line.js. -->
+  <script defer src="{{ '/assets/js/figs.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}
