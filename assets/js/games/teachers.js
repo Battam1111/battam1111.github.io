@@ -62,7 +62,7 @@
     const sizes = S => { const G = geo(S), sm = G.small || S.H < 246, low = S.H - (sm ? 26 : 32), gap = sm ? Math.min(57, (S.H - 80) / 2) : 78; // three lines, and the head of the highest teacher, have to fit whatever stage there is
  return { G, sm, low, gap, X: G.X, Y: i => low - (2 - i) * gap, lane: x => lerp(G.X(sm ? 1.75 : 1.35), G.X(sm ? 8.45 : 8.85), x / FAR), axis: a => lerp(G.X(.7), G.X(9.3), (a - LOW) / (1 - LOW)) }; };
     function draw(p, t, S) {
-      const dt = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; if (dt) live(dt); const C = p.C, { G, sm, low, gap, X, Y, lane, axis } = sizes(S), calm = still.matches, R = sm ? 9 : 12, h = sm ? 36 : 48, late = phase === 'hill' || phase === 'end', sink = late ? calm ? 1 : io(seg(clock, at, at + .6)) : 0;
+      if (S.dt) live(S.dt); const C = p.C, { G, sm, low, gap, X, Y, lane, axis } = sizes(S), calm = still.matches, R = sm ? 9 : 12, h = sm ? 36 : 48, late = phase === 'hill' || phase === 'end', sink = late ? calm ? 1 : io(seg(clock, at, at + .6)) : 0;
       // The ground: the line as it was, going flat; and in the end the hill.
       const flat = calm ? 1 : io(seg(clock, 0, .5)), tall = low - (sm ? 44 : 60), rise = a => { const u = (a - LOW) / (1 - LOW) * (TRIED - 1), i = Math.floor(u), f = u - i, v = j => { const q = hill[clamp(j, 0, TRIED - 1)]; return q ? q.v * (calm ? 1 : io(seg(clock, q.at, q.at + .4))) : 0; }; return u < 0 ? v(0) * clamp(1 + u / 2.2) : u > TRIED - 1 ? v(TRIED - 1) * clamp(1 - (u - TRIED + 1) / 2.2) : lerp(v(i), v(i + 1), f); }, land = a => low - rise(a) * tall;
       const P = []; if (flat < 1) { P.push([-20, lerp(G.Y(w.at(w.y, 0)), low, flat)]); for (let i = 0; i <= 120; i++) P.push([X(i / 12), lerp(G.Y(w.at(w.y, i / 12)), low, flat)]); P.push([S.W + 20, lerp(G.Y(w.at(w.y, 10)), low, flat)]); }
@@ -93,7 +93,7 @@
 
     // ---------- On it goes ----------
     root.classList.add('is-played'); fresh(); start(); if (document.activeElement !== document.body) text.focus({ preventScroll: true }); show(cv);
-    s.draw = draw; s.gap = 8; s.keen = true; s.prev = undefined; s.play(); return { close, choose, all, peek: () => ({ phase, bet, rounds, home: rows.map(r => !!r.home), x: rows.map(r => r.x), shares: SHARES, hill: hill.map(q => q.v), spent }) };
+    s.draw = draw; s.gap = 8; s.keen = true; s.play(); return { close, choose, all, peek: () => ({ phase, bet, rounds, home: rows.map(r => !!r.home), x: rows.map(r => r.x), shares: SHARES, hill: hill.map(q => q.v), spent }) };
   }
   window.LineGames = Object.assign(window.LineGames || {}, { teachers });
 })();

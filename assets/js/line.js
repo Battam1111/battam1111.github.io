@@ -256,8 +256,12 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     // At most two pixels per CSS pixel, and never more than 1.9 million in all.
     fit() { const b = this.cv.getBoundingClientRect(), W = this.W = Math.round(b.width), H = this.H = Math.round(b.height); this.r = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.9e6 / Math.max(1, W * H))); const w = Math.max(1, Math.round(W * this.r)), h = Math.max(1, Math.round(H * this.r)); if (w === this.w && h === this.h) return false; this.w = this.cv.width = w; this.h = this.cv.height = h; this.tint(); return true; }
     tint() { const s = getComputedStyle(this.cv); this.ink = Object.fromEntries(NAMES.map(n => [n, s.getPropertyValue('--ck-' + n).trim() || '#888'])); }
-    paint(t = 0) { if (!studio.ready()) { todo.add(this); next(); return; } this.done = true; if (!this.W || !this.H) return; const from = performance.now(); studio(this, p => this.draw(p, t, this), Math.floor(t * 8) % 6); this.cost = this.cost * .9 + (performance.now() - from) * .1; }
-    play() { if (!this.live) { this.live = true; this.t0 = 0; this.prev = undefined; } next(); } // the clock starts from nought, so the last moment drawn has to go with it: left behind, it makes time run backwards
+    // Time is kept here and nowhere else: t, seconds since the drawing began to move (0 when it stands still), and dt, how long
+    // since it was last drawn, never less than nothing and never more than 80 ms. A stage that grew when a game began used to
+    // be drawn once more at 0, in the middle of it: time went back forty seconds, and a number that was still bouncing came
+    // out larger than the screen.
+    paint(t = this.live && this.t0 ? (performance.now() - this.t0) / 1000 : 0) { if (!studio.ready()) { todo.add(this); next(); return; } this.done = true; if (!this.W || !this.H) return; const from = performance.now(); this.dt = this.live ? clamp(t - (this.was ?? t), 0, .08) : 0; this.was = t; studio(this, p => this.draw(p, t, this), Math.floor(t * 8) % 6); this.cost = this.cost * .9 + (performance.now() - from) * .1; }
+    play() { if (!this.live) { this.live = true; this.t0 = 0; } next(); }
     stop() { this.live = false; }
   }
   function tick(now) {
@@ -267,7 +271,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     if (todo.size || any && !document.hidden) next();
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) next(); });
-  const redo = () => { for (const s of sheets) { s.tint(); s.paint(s.live ? (performance.now() - s.t0) / 1000 : 0); } };
+  const redo = () => { for (const s of sheets) { s.tint(); s.paint(); } };
   new MutationObserver(redo).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   Object.assign(window.LineKit, { Sheet, scene, puff, tell }); // figs.js draws the figures of an essay on these, and assets/js/games the games
 
@@ -327,7 +331,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     }
 
     const s = new Sheet(cv, (p, t, S) => {
-      const q = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; if (S.live) live(q || 1 / 30);
+      if (S.live) live(S.dt || 1 / 30);
       const G = geo(S), g = x => w.at(w.y, x), R = G.R, glad = mode === 'cheer' || mode === 'rest' && st.done;
       scene(p, S, G, w, t, { lean: x => w.lean(x), glad, hop: mode === 'cheer' ? Math.abs(Math.sin(since * 9)) * 8 : 0, sq: calm && !st.done ? .9 : 1, bounce });
       // The agent. Its breath shows which way it pushes.
@@ -362,7 +366,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     // button or the link that leads to it and knows where it is; a game that shuts takes that away too.
     async function enter(name, way, link) {
       if (guest || !way) return; guest = {}; hand = ghost = hover = eye = null; cv.style.cursor = ''; let play; try { play = await fetchGame(name, way.dataset.src); } catch (e) { guest = null; return; }
-      const paint = s.draw, gap = s.gap; tell('play-' + name); guest = root.game = play({ root, cv, s, w, geo, T: T[name], lang: document.documentElement.lang, link, leave(shut) { guest = null; s.draw = paint; s.gap = gap; s.keen = false; s.prev = undefined; if (still.matches) { s.stop(); s.paint(); } else wake(); if (shut) way.remove(); else if (root.contains(way)) way.focus({ preventScroll: true }); } });
+      const paint = s.draw, gap = s.gap; tell('play-' + name); guest = root.game = play({ root, cv, s, w, geo, T: T[name], lang: document.documentElement.lang, link, leave(shut) { guest = null; s.draw = paint; s.gap = gap; s.keen = false; if (still.matches) { s.stop(); s.paint(); } else wake(); if (shut) way.remove(); else if (root.contains(way)) way.focus({ preventScroll: true }); } });
     }
     root.addEventListener('click', e => {
       const b = e.target.closest('button[data-do]'); if (!b) return; const d = b.dataset.do; DO[d](b); if (d === 'how' || d === 'share' || d === 'turn') return; if (still.matches) settle(); else { text(); wake(); }
@@ -374,7 +378,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
       const ask = /[#&](turn|whose|teachers)(?:=([\w-]+))?/.exec(location.hash); if (ask) enter(ask[1], ask[1] === 'turn' ? door : document.querySelector(`a[data-try="${ask[1]}"]`), ask[2]);
     }
     // It lives while it is in view; back in view after a rest, it has another go.
-    let seen = false; new IntersectionObserver(e => { if (!e[0].isIntersecting) { s.stop(); return; } if (still.matches && !guest) return; if (seen && mode === 'rest') { mode = 'back'; since = 0; wins = calm = 0; } seen = true; s.prev = undefined; s.play(); }, { threshold: .35 }).observe(cv);
+    let seen = false; new IntersectionObserver(e => { if (!e[0].isIntersecting) { s.stop(); return; } if (still.matches && !guest) return; if (seen && mode === 'rest') { mode = 'back'; since = 0; wins = calm = 0; } seen = true; s.play(); }, { threshold: .35 }).observe(cv);
   }
 
   // ---------- The character at the head of an essay may be the way into a game (_data/games.yml): <button data-game="treat"> over it ----------
