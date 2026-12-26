@@ -288,6 +288,7 @@ filtered_bibtex_keywords:
     code,
     dimensions,
     eprint,
+    film,
     google_scholar_id,
     hal,
     html,

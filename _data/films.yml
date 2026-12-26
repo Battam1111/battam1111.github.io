@@ -1,0 +1,14 @@
+# The one-minute films (made by the self-media window, SelfMedia/03_content/<essay>/film/). A film is four files,
+# assets/video/<name>/{zh,en}.{mp4,jpg}: portrait 720x1280 with the subtitles in the picture, and its cover.
+# Named after a post's slug, it is placed in that post, in all three languages, right before the first section heading
+# (_layouts/post.liquid). The others are linked from the paper or project they belong to (about.md `film`, papers.bib `film`).
+- shortcut-never-touches-grader
+- llm-input-coding-output
+- chinese-llms-and-rl
+- credit-assignment-outdated
+- big-bench-world-compression
+- do-humans-need-to-learn
+- is-smart-still-worth-it
+- being-above-others
+- c3
+- vmaxrl

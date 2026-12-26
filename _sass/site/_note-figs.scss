@@ -30,7 +30,9 @@ html[data-theme=dark] { --gf-mute:#a0a6ae; --gf-line:#34373d; --gf-acc:#8FB3C9; 
 .gf-nav { display:flex; align-items:center; justify-content:space-between; margin-top:12px; font-size:13px; color:var(--gf-mute); }
 .gf-nav button { font:inherit; font-size:14px; padding:4px 12px; background:var(--gf-panel); color:var(--gf-fg); border:1px solid var(--gf-line); border-radius:4px; cursor:pointer; }
 .gf-nav button:disabled { opacity:.4; cursor:default; }
-.gf-video video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#0D1B2A; border-radius:6px; }
+/* The one-minute films of the notes (_includes/film.liquid): portrait 9:16, never taller than the screen under the bar. */
+.gf-film video { display:block; width:min(360px, 100%, calc((100svh - 7rem) * 9 / 16)); height:auto; aspect-ratio:9/16; margin:0 auto; background:#1f1c19; border-radius:10px; }
+.gf-film .gf-cap { text-align:center; }
 @media (max-width:560px) {
   .gf-ladders { grid-template-columns:1fr; }
   .gf-step { margin-left:0 !important; }

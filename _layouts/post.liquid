@@ -64,7 +64,13 @@ layout: default
 
   <article class="post-content">
     <div id="markdown-content">
-      {{ content }}
+      {% comment %} A post with a film (_data/films.yml) shows it after its opening paragraphs, before the first section. {% endcomment %}
+      {% if site.data.films contains page.slug %}
+        {% capture film_then_section %}{% include film.liquid %}<h2{% endcapture %}
+        {{ content | replace_first: '<h2', film_then_section }}
+      {% else %}
+        {{ content }}
+      {% endif %}
     </div>
   </article>
 

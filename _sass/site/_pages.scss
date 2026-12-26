@@ -359,8 +359,7 @@
   .paper-card__links {
     display: flex;
     gap: var(--space-4);
-    margin-top: auto;
-    padding-top: var(--space-3);
+    margin-top: var(--space-3);
     font-size: 0.875rem;
   }
 
@@ -830,6 +829,16 @@
     margin: 0 0 1.1em;
   }
 
+  // A heading belongs to what follows it: far from the paragraph above, close to its own. Said here because the rule
+  // for every child just above outranks the heading margins of .post-content below.
+  .post-content #markdown-content > :is(h2, h3, h4) {
+    margin: var(--space-6) 0 0.45em;
+  }
+
+  .post-content #markdown-content > h2 {
+    margin-top: var(--space-7);
+  }
+
   .post-content #markdown-content > .gf {
     grid-column: full;
     justify-self: center;
@@ -844,18 +853,6 @@
   }
 
   .post-content {
-    :is(h2, h3) {
-      margin-top: var(--space-6);
-    }
-
-    h2 {
-      margin-bottom: 0.4em;
-    }
-
-    h4 {
-      margin-top: var(--space-5);
-    }
-
     li + li {
       margin-top: 0.35em;
     }

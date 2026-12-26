@@ -1,0 +1,8 @@
+{%- comment -%}
+  The one-minute film of a note; _layouts/post.liquid places it for every post named in _data/films.yml (the files and
+  their format are described there). Chinese pages play the Chinese film, English and Japanese pages the English one.
+  Styles: .gf-film in _sass/site/_note-figs.scss.
+{%- endcomment -%}
+{%- assign film_lang = 'en' -%}{%- if site.active_lang == 'zh' -%}{%- assign film_lang = 'zh' -%}{%- endif -%}
+{%- capture film_base -%}/assets/video/{{ page.slug }}/{{ film_lang }}{%- endcapture -%}
+<figure class="gf gf-film"><video controls preload="metadata" playsinline width="720" height="1280" aria-label="{{ page.title | escape }}" poster="{{ film_base }}.jpg" src="{{ film_base }}.mp4"></video><figcaption class="gf-cap">{% case site.active_lang %}{% when 'zh' %}这篇文章的一分钟短片。{% when 'ja' %}この文章を一分ほどにまとめた短編（英語）。{% else %}This note as a one-minute film.{% endcase %}</figcaption></figure>

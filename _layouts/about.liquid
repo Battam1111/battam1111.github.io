@@ -108,6 +108,7 @@ layout: default
               <p class="paper-card__links">
                 <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">arXiv</a>
                 {% if paper.code %}<a href="{{ paper.code }}" rel="external nofollow noopener" target="_blank"><span lang="en">Code</span><span lang="zh">代码</span><span lang="ja">コード</span></a>{% endif %}
+                {% if paper.film %}<a href="{% include film-href.liquid film=paper.film %}" target="_blank"><span lang="en">Film</span><span lang="zh">短片</span><span lang="ja">短編</span></a>{% endif %}
               </p>
             </article>
           {% endfor %}
@@ -177,7 +178,7 @@ layout: default
           {% for item in page.open_source %}
             <li>
               <a class="label-rows__label" href="{{ item.href }}" rel="external nofollow noopener" target="_blank">{{ item.name }}</a>
-              <span>{{ item.text }}</span>
+              <span>{{ item.text }}{% if item.film %} <a href="{% include film-href.liquid film=item.film %}" target="_blank"><span lang="en">Film</span><span lang="zh">短片</span><span lang="ja">短編</span></a>{% endif %}</span>
             </li>
           {% endfor %}
         </ul>

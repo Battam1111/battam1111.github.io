@@ -13,7 +13,7 @@ pagination:
   enabled: true
   collection: posts
   permalink: /page/:num/
-  per_page: 5
+  per_page: 30 # one page: a title and a line each, ten notes at the end of 2026
   sort_field: date
   sort_reverse: true
   trail:
