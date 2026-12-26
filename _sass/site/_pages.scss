@@ -396,7 +396,7 @@
     }
 
     .timeline__item {
-      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-columns: 7.5rem minmax(0, 1fr);
       column-gap: var(--space-4);
     }
 
@@ -532,7 +532,7 @@
     column-gap: var(--space-8);
 
     .timeline__item {
-      grid-template-columns: 6.5rem minmax(0, 1fr);
+      grid-template-columns: 7.5rem minmax(0, 1fr);
       column-gap: var(--space-4);
       padding-block: 6px;
     }
