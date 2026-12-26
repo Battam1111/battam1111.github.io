@@ -3,3 +3,4 @@
 # The address of the essay followed by #<name> opens it at once. The game on the line of the home page is not listed here:
 # its way in is in _includes/line.liquid.
 credit-assignment-outdated: treat
+shortcut-never-touches-grader: rules

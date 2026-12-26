@@ -22,7 +22,7 @@
   const WIDE = { 1: .5, ',': .24, '−': .68, '+': .68 }, soft = new Map();
   const round = k => { if (k.length < 4) return k; if (!soft.has(k)) { let P = k; for (let n = 0; n < 2; n++) P = [P[0], ...P.slice(1).flatMap((b, i) => { const a = P[i]; return [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]]; }), P[P.length - 1]]; soft.set(k, P); } return soft.get(k); };
   // The string s, centred at x, its foot at y, h high.
-  const write = (p, s, x, y, h, col) => { const step = c => (WIDE[c] || .76) * h; x -= ([...s].reduce((n, c) => n + step(c), 0) - .18 * h) / 2; for (const c of s) { for (const k of FIG[c] || []) p.path(round(k).map(q => [x + q[0] * h, y + (q[1] - 1) * h]), h * .14, col, h < 24 ? p.B : p.A); x += step(c); } };
+  const write = (p, s, x, y, h, col, on = h < 24 ? p.B : p.A) => { const step = c => (WIDE[c] || .76) * h; x -= ([...s].reduce((n, c) => n + step(c), 0) - .18 * h) / 2; for (const c of s) { for (const k of FIG[c] || []) p.path(round(k).map(q => [x + q[0] * h, y + (q[1] - 1) * h]), h * .14, col, on); x += step(c); } };
   const arrow = (p, x, y, d, z, w, col) => { p.bar([x - d * z, y], [x + d * z * .8, y], w, col, { on: p.B, seed: 3 }); for (const k of [-1, 1]) p.bar([x + d * z * .16, y + k * z * .72], [x + d * z, y], w, col, { on: p.B, seed: k + 5 }); };
   const box = (p, x0, y0, x1, y1, w, col) => { const P = [[x0, y0 + 1], [x1 - 1, y0], [x1, y1 - 1], [x0 + 1, y1], [x0, y0 + 1]]; for (let i = 0; i < 4; i++) p.bar(P[i], P[i + 1], w, col, { on: p.B, seed: i + 2 }); };
 

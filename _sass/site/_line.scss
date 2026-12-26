@@ -259,7 +259,7 @@
     position: absolute;
     bottom: 3px;
     left: calc(50% + var(--col) / 2 + 52px + min(264px, 50vw - var(--col) / 2 - 84px) / 2);
-    width: 264px;
+    width: min(264px, 100vw - var(--col) - 104px - min(264px, 50vw - var(--col) / 2 - 84px)); // as far as the window goes
     height: 178px;
     translate: -50% 0;
   }

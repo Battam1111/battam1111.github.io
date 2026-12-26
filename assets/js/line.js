@@ -274,12 +274,13 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   // ---------- A character on its stretch of the line: <canvas data-who="crowd">. Without a name, the line alone ----------
   const ACT = 2.2;
   function cast(cv) {
-    const who = CAST[cv.dataset.who], owner = cv.closest('[data-acts]') || cv; let act = false;
+    const who = CAST[cv.dataset.who], owner = cv.closest('[data-acts]') || cv; let act = false, from = 0, to = 1, rest = 0, now = 0; // the act runs from 0 to 1 and rests at 0; a game may stop it half way (hold) and let it go on later
     const s = new Sheet(cv, (p, t, S) => {
-      const k = Math.min(S.H / 142, S.W / 150), y = who ? S.H - 20 * k : S.H / 2, u = act && S.live ? clamp(t / ACT, 1e-4, 1) : 0; if (!who || !who.own) p.flat(0, S.W, y); if (!who) return;
-      for (const g of [p.A, p.B]) { g.translate(S.W / 2, y - 1.5); g.scale(k, k); } who(p, u < 1 ? u : 0, Math.floor(t * 15) / 15, S.W / 2 / k); if (u >= 1) { act = false; S.stop(); }
+      const k = Math.min(S.H / 142, S.W / 150), y = who ? S.H - 20 * k : S.H / 2, u = now = act && S.live ? clamp(from + t / ACT, 1e-4, to) : rest; if (!who || !who.own) p.flat(0, S.W, y); if (!who) return;
+      for (const g of [p.A, p.B]) { g.translate(S.W / 2, y - 1.5); g.scale(k, k); } who(p, u < 1 ? u : 0, Math.floor(t * 15) / 15, S.W / 2 / k); if (act && u >= to) { act = false; rest = to < 1 ? to : 0; S.stop(); }
     });
-    if (!who) return; const go = cv.act = () => { if (!act && !still.matches) { act = true; s.play(); } }; owner.addEventListener('pointerenter', go); owner.addEventListener('focusin', go);
+    if (!who) return; const run = (a, b) => { from = a; to = b; if (still.matches) { rest = b < 1 ? b : 0; s.paint(); } else { act = true; s.stop(); s.play(); } };
+    cv.hold = v => { if (v !== (act && to < 1 ? to : rest)) run(v ? Math.min(now, v) : now, v || 1); }; const go = cv.act = e => { if (!act && !rest && !still.matches && !(e && owner.classList.contains('is-played'))) run(0, 1); }; owner.addEventListener('pointerenter', go); owner.addEventListener('focusin', go); // while a game is on beside it, it only acts when the game says so
     if (!('quiet' in cv.dataset)) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(go, 200 + 160 * (+cv.dataset.turn || 0)); } }, { threshold: .9 }).observe(cv);
   }
 
