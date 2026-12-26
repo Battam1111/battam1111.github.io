@@ -180,6 +180,7 @@ made the environment what it is ("Don't blame the dot. You put that coin there."
 |---|---|---|---|
 | `turn` Your turn | the line of the home page, and the small line in Crooked Environments | "Your turn" beside the status once the reader has seen the dot reach the flag; or a press on the dot | `/#turn` |
 | `whose` Whose fault | the same line, flat | "Try It" on the card of The Trace Is the State (`try: whose` in `about.md`) | `/#whose` |
+| `teachers` Three teachers | the same line, three of them, and in the end a hill | "Try It" on the card of The Accuracy Paradox (`try: teachers`) | `/#teachers` |
 | `treat` Treat | the head of Is Credit Assignment Outdated? | the character beside the title | `<essay>#treat` |
 | `rules` Set the rules | the head of Crooked Environments, Crooked Agents | the character beside the title | `<essay>#rules` |
 

@@ -8,6 +8,7 @@
   .env.is-played canvas { cursor: default; }
   .turn__text:focus { outline: 0; }
   .turn__side button { white-space: nowrap; }
+  .turn__side .env__acts { flex-wrap: wrap; row-gap: 2px; } /* four long buttons go on two lines, not over the words */
 
   /* A sentence stays in one piece; the second one waits a moment, because it is the point. */
   .turn__bit { display: inline-block; }

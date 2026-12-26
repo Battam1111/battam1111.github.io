@@ -86,6 +86,7 @@ papers:
     venue: EMNLP 2024
     arxiv: "2410.06554"
     code: https://github.com/EIT-NLP/AccuracyParadox-RLHF
+    try: teachers
     finding: >
       <span lang="en">The reward model is the scorer in the environment, and the most accurate scorer is not the best teacher. Moderately accurate ones trained better language models than highly accurate ones did.</span><span lang="zh">环境里负责打分的是 reward model，可它不是越准越好。准确率中等的，训出来的语言模型反而更好。</span><span lang="ja">環境の中で採点を受け持つのが reward model ですが、正確なほど良いとは限りません。正確さがほどほどのもので訓練した言語モデルのほうが、良い結果になりました。</span>
     note: >

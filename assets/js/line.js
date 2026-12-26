@@ -367,10 +367,10 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
       const b = e.target.closest('button[data-do]'); if (!b) return; const d = b.dataset.do; DO[d](b); if (d === 'how' || d === 'share' || d === 'turn') return; if (still.matches) settle(); else { text(); wake(); }
     });
     root.world = w; if (still.matches) settle(); else text();
-    // On the home page the paper cards lead here too (<a data-try="whose">), and an address that ends in #turn or #whose, with or without something in it.
+    // On the home page the paper cards lead here too (<a data-try="whose">), and an address that ends in #turn, #whose or #teachers, the first two with or without something in it.
     if ('shared' in root.dataset) {
       document.addEventListener('click', e => { const a = e.target.closest('a[data-try]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); guest?.close?.(); enter(a.dataset.try, a); });
-      const ask = /[#&](turn|whose)(?:=([\w-]+))?/.exec(location.hash); if (ask) enter(ask[1], ask[1] === 'turn' ? door : document.querySelector(`a[data-try="${ask[1]}"]`), ask[2]);
+      const ask = /[#&](turn|whose|teachers)(?:=([\w-]+))?/.exec(location.hash); if (ask) enter(ask[1], ask[1] === 'turn' ? door : document.querySelector(`a[data-try="${ask[1]}"]`), ask[2]);
     }
     // It lives while it is in view; back in view after a rest, it has another go.
     let seen = false; new IntersectionObserver(e => { if (!e[0].isIntersecting) { s.stop(); return; } if (still.matches && !guest) return; if (seen && mode === 'rest') { mode = 'back'; since = 0; wins = calm = 0; } seen = true; s.prev = undefined; s.play(); }, { threshold: .35 }).observe(cv);
