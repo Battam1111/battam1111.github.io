@@ -38,8 +38,9 @@ preview, commit the lock.
 push to main
   -> .github/workflows/deploy.yml
   -> ubuntu runner: bundle install + ImageMagick + `bundle exec jekyll build` (JEKYLL_ENV=production)
-  -> tools/fonts/subset_cjk.py cuts the CJK heading fonts into _site (section 13)
-  -> tools/check_site.py fails the build on an empty link or a wrong-way opening quote (both have been live before)
+  -> tools/finish.py cuts the fonts to what the pages use and writes the stylesheet into each page (sections 13 and 16)
+  -> tools/check_site.py fails the build on what has been live before: an empty link, a wrong-way opening quote, what
+     makes a page slow, and three more (they are listed at its top)
   -> JamesIves/github-pages-deploy-action publishes _site/ to the gh-pages branch
   -> GitHub Pages serves gh-pages at https://battam1111.github.io
 ```
@@ -49,9 +50,9 @@ GitHub Pages auth hiccup; re-run with `gh run rerun <id> --failed`. Push over HT
 (SSH is flaky here): `git push https://github.com/Battam1111/battam1111.github.io.git main`.
 
 The live `/` URL is **Fastly-cached**; to confirm a fresh deploy, fetch `/index.html` (bypasses
-the `/` edge cache) or append a cache-buster query. The site is live once its stylesheet link reads
-`main.css?v=<first 8 characters of the commit>` (about 80 s after the push); the run's last step, IndexNow, waits
-for that same link and then tells the search engines, so do not wait for the run to finish.
+the `/` edge cache) or append a cache-buster query. The site is live once its page says
+`<meta name="version" content="<first 8 characters of the commit>">` (about 80 s after the push); the run's last step,
+IndexNow, waits for that same mark and then tells the search engines, so do not wait for the run to finish.
 
 The empty-link check is there because of what happened: from 2026-11-25 to 2026-12-07 the four first-screen links
 (email, Scholar, GitHub, X) were live as `mailto:`, `https://github.com/` and so on, because the template read keys
@@ -62,16 +63,18 @@ before it, and after Chinese or Japanese text it chooses the closing mark: `，"
 Chinese and Japanese versions of one note, live from 2026-11-04 to 2026-12-10. In a Chinese or Japanese note, type
 the curly marks (“ ”) yourself around a quotation in Latin letters.
 
-## 3. Cache-bust (automatic)
+## 3. Versions (automatic)
 
-al-folio's `bust_css_cache` filter is broken in this setup (it hashes the pre-Sass source and always emits an
-empty MD5), so the stylesheet gets its version from the build instead:
+Nothing to bump by hand. GitHub Pages lets a browser keep a file for ten minutes, so whatever is loaded beside a page has
+its content in its address:
 
-- `.github/workflows/deploy.yml` writes `asset_version: <commit id>` into `_version.yml` and builds with
-  `--config _config.yml,_version.yml`.
-- `_includes/head.liquid` loads `main.css?v={{ site.asset_version }}`.
+- scripts and pictures: `bust_file_cache` (a hash of the file);
+- the fonts: a hash of the cut file in its name, `figs.css`: a hash of it in its link, both from `tools/finish.py`;
+- the stylesheet is inside the page.
 
-Nothing to bump by hand: every deploy gets a new version. Other assets use `bust_file_cache` (a hash of the file).
+`.github/workflows/deploy.yml` writes `asset_version: <commit id>` into `_version.yml` and builds with
+`--config _config.yml,_version.yml`; `head.liquid` puts it into `<meta name="version">`, which says which build is live.
+(al-folio's own `bust_css_cache` is broken in this setup: it hashes the pre-Sass source and always emits an empty MD5.)
 
 ## 4. The custom layer (hand-built; never treat as al-folio cruft)
 
@@ -80,14 +83,17 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | File | What it is |
 |------|-----------|
 | `_sass/site/*.scss` | The whole stylesheet, in cascade layers (section 5): design tokens (colour, type, spacing, motion), base typography, the header and phone menu, the components (dated rows, publication entries, filter, copy and back-to-top buttons, footer), the pages (home, publications, an essay), the crayon line and what stands on it (`_line.scss`: the line of the home page, the characters, the list of essays, the head and foot of an essay, the screening room, the 404 page), the two instruments (`_viz.scss`) and all motion (`_motion.scss`). |
-| `assets/js/site.js` | Every behaviour of the site, no library: theme button (system / light / dark, with the circular reveal), phone menu, publication panels (Abs / Bib) and "N more authors", copy buttons, back to top, the contents rail of a post, footer visit counter. Theme detection itself is the inline script in `head.liquid` (runs before the CSS, so no flash); the same script marks the first page of a visit (`intro`). |
+| `assets/js/site.js` | Every behaviour of the site, no library: theme button (system / light / dark, with the circular reveal), phone menu, publication panels (Abs / Bib) and "N more authors", copy buttons, back to top, the contents rail of a post, footer visit counter (asked for only when the reader comes near the foot). Theme detection itself is the inline script in `head.liquid` (runs before the CSS, so no flash). |
 | `assets/js/line.js`, `_includes/line.liquid`, `films.liquid`, `_data/words.yml`, `_data/films.yml` | The crayon line that runs through the site, no library: the dot under the first screen that learns in the reader's browser, one character per essay, the films opened in place (section 5, "The crayon line"). |
-| `assets/js/bibsearch.js`, `assets/js/vega-setup.js` | The Publications filter and the year chart built from the entries on the page; the Vega-Lite charts of a post (redrawn on a theme change, axes and lettering from the design tokens). |
+| `assets/js/figs.js`, `_includes/figs/` | The figures of the essays. A figure is ordinary HTML with its words and its data in it, laid out by the browser; `figs.js` goes over its shapes in crayon. A chart is no exception (`.ch` in `_note-figs.scss`): places are written in the units of the chart and the stylesheet makes percentages of them, so it needs no library and no redrawing (until 2026-12-27 two charts loaded 835 KB of Vega). |
+| `assets/js/bibsearch.js` | The Publications filter and the year chart built from the entries on the page. |
+| `assets/js/count.js` | GoatCounter's own script, unchanged, served from here (section 8). |
+| `tools/finish.py`, `tools/posters.py` | What is done to the built site so that it opens quickly: the fonts and the styles of each page (sections 13 and 16), at every build; the small covers of the films, by hand after a new film. |
 | `_includes/icons/*.svg`, `_plugins/icons.rb` | Inline SVG icons. Templates include them directly; the plugin swaps the `<i class="fa-...">` / `<i class="ai ai-...">` markup that the content files and jekyll-socials still write for the same SVGs. A new icon class needs a line in `SiteIcons::ICONS`. |
-| `assets/fonts/`, `tools/fonts/subset_cjk.py`, `tools/fontsrc/` | Self-hosted fonts (section 13). Licences in `assets/LICENSES.md`. |
+| `tools/fontsrc/` | The fonts, whole; each build cuts its own from them into `assets/fonts/` (section 13). Licences in `assets/LICENSES.md`. |
 | `_layouts/about.liquid` | Custom homepage (v30, the line since v31). First screen: two columns, the words at the left (name, role, thesis, "now") and the portrait at the right (280px on a wide screen, 256px on a low one); under both, across the full width, the links and then the affiliation as small print; under those the crayon line, all of it on one laptop screen. Below 880px the portrait stands beside the name alone (40% of the screen, up to 220px) and the rest runs under them. Then Selected papers (first-author papers only, each with the paper's own Figure 1, never a redrawn one, a plain sentence on what it found and the evidence under it), the co-authored list and the acknowledgement (no paragraph ties the papers together: the owner chose on 2026-11-25 to let the cards stand on their own), Essays (those with a film, each by its character, straight from the posts), News (milestones from `_news`) beside Open source, **Teaching & Service**, contact. Every word comes from `_pages/about.md`. Not the stock al-folio about layout. |
 | `_layouts/page.liquid`, `_layouts/post.liquid` | A page with a trilingual `<h1>`; an essay: its title and its character standing on the line, the text, two more essays to read and who wrote it (`essay-*.liquid`, `cast-cell.liquid`). The `single-post` class keeps the essay's styles off the homepage. |
-| `_includes/head.liquid` | Per-language canonical and hreflang links, manual cache-bust, GoatCounter snippet, dark-mode FOUC fix, font preconnects. |
+| `_includes/head.liquid` | The content security policy, the theme before anything is drawn, the version of the build, the rules by which the next page is made ready (section 16), per-language canonical and hreflang links. |
 | `_includes/header.liquid` | Navbar with always-render brand (mobile drawer fix) + trilingual nav + the EN/中/日 language pill (links to this page in each language). |
 | `_includes/footer.liquid` | Trilingual footer + the GoatCounter visit counter (the number is fetched by `site.js`). |
 | `_includes/metadata.liquid` | SEO: absolute-URL OpenGraph, `summary_large_image` Twitter card, a share card found by the page's name (`assets/og/<slug>.<lang>.jpg`), homepage **Person** JSON-LD (affiliation/alumniOf/jobTitle/knowsAbout/sameAs), per-page and per-language titles and descriptions. |
@@ -101,13 +107,14 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 
 ## 5. The stylesheet
 
-`assets/css/main.scss` is the **only** SCSS file with Jekyll front matter, so it is the only one Jekyll compiles.
-It `@use`s the partials of `_sass/site/`; `_order.scss` comes first and fixes the order of the CSS cascade layers:
+Two SCSS files have Jekyll front matter, so Jekyll compiles those two: `assets/css/main.scss`, which after the build is
+written into every page (section 16), and `assets/css/figs.scss`, the drawings of the essays, which only an essay loads.
+`main.scss` `@use`s the partials of `_sass/site/`; `_order.scss` comes first and fixes the order of the CSS cascade layers:
 `@layer reset, tokens, base, layout, components, pages, motion, utilities;` Each partial wraps its rules in one of them, so
 a later layer wins regardless of selector weight, and nothing needs `!important` (the print and reduced-motion
-blocks are the only exceptions). Styles that are not in a layer (the figure styles `_essay-figs.scss` and
-`_note-figs.scss`, a page's `_styles`, Vega's injected styles) beat every layer: that is how the figures of the notes
-keep their own look.
+blocks are the only exceptions). Styles that are not in a layer (all of `figs.scss`: `_note-figs.scss`,
+`_essay-figs.scss`, `_crayon-figs.scss`; and `_frame-figs.scss`, what a figure is set in) beat every layer: that is how the
+figures of the essays keep their own look.
 
 - Colours, fonts, sizes and spacing are custom properties in `_tokens.scss` (light on `:root`, dark on
   `:root[data-theme="dark"]`); components use only the variables. Light is paper, dark is the blackboard of the films;
@@ -124,34 +131,31 @@ keep their own look.
   around `+`; Sass's `style: compressed` already minifies.
 - The home page's one-paragraph thesis is the `thesis` field of the front matter of `_pages/about.md` (three
   languages in one string): set in the display face, its bold words in `--hot`, its pieces (`thesis-line`) kept whole where the line wraps. Its Chinese and Japanese characters come
-  from the heading subset, so `thesis` is in the class list of `tools/fonts/subset_cjk.py`.
+  from the heading subset, so `thesis` is in the class list of `tools/finish.py`.
 - Lines are few on purpose: a hairline opens each section of the home page and each year of the Publications
   page; rows and entries inside are separated by space alone.
 
 ### Motion (`_sass/site/_motion.scss`)
 
 Everything that moves is an addition: an older browser, "reduce motion" and print get the same page standing
-still. Only the theme reveal and the first-visit entrance involve a script.
+still. Only the theme reveal involves a script. Words never fade in: until 2026-12-27 the first screen and each section
+did, which hid what had already come and kept a layer of its own for every section (section 16).
 
 - Between pages and between languages: the browser's cross-document view transition (`@view-transition`). The page
-  body (`.site-main`) is its own layer, leaving before the new one arrives; the top bar belongs to the root layer
-  and looks still. Do not give the top bar a `view-transition-name`: a named element becomes a backdrop root and
-  the bar's frosted backing stops blurring the page behind it.
+  body (`.site-main`) is its own layer, leaving before the new one arrives, both of them quickly; the top bar belongs to
+  the root layer and looks still.
 - Theme button: when the colours really change, `site.js` starts a same-document view transition and the new theme
   opens as a circle from the button (`data-theme-switch` on `<html>` while it runs).
-- First page of a visit (`intro` class, set once per session in `head.liquid`): the heading block and the columns
-  arrive in sequence. Later pages arrive through the view transition instead.
-- On scroll (`animation-timeline: view()` / `scroll()`, inside `@supports`): home sections, Publications entries,
-  and a post's figures arrive as they enter; a Vega chart is drawn in from the left and is whole once
-  it is fully on screen; the top bar is bare at the top of a page and gains its backing and hairline over the
-  first 72px; a post shows reading progress along the bar's lower edge.
+- On scroll (`animation-timeline: scroll()`, inside `@supports`): the top bar is bare at the top of a page and gains its
+  backing and hairline over the first 72px; a post shows reading progress along the bar's lower edge.
 - The character of an essay glides from the list to the head of the essay and back (`line.js` names the canvas `who` for
-  the length of the transition). The drawings move by themselves only once, when they come into view, and again when
-  they are pointed at; the dot of the home page lives while it is in view and rests when it has learned.
+  the length of the transition). The drawings move by themselves only once, when they have come into view and the
+  scrolling has stopped, and again when they are pointed at; the dot of the home page lives while it is in view and
+  rests when it has learned. The mark in the top bar blinks five times and then only when it is pointed at.
 - Keyframes name only a "from" state and fill backwards, so nothing keeps a transform (and with it a stacking
   context) after it has arrived.
-- A full-page screenshot does not scroll, so anything arriving on scroll is caught before it arrives: take such
-  screenshots with "reduce motion" on.
+- A drawing far down the page is drawn when the reader comes near it: scroll through a page before taking a full-page
+  screenshot of it.
 
 ### The crayon line (`assets/js/line.js`, `_sass/site/_line.scss`)
 
@@ -161,6 +165,16 @@ One line of crayon runs through the site: the line is the environment, and every
   with tile coding, the mountain car of Sutton and Barto on any ground), the crayon and the characters (2D shapes turned
   into crayon by one WebGL shader; without WebGL they are shown flat), and what they do on a page. It looks for its own
   markup (`data-env`, `data-who`, `data-line`, `data-film`) and does nothing without it.
+- **The line plays by itself.** Everything on it is drawn once: the ground in four trembles, the dot in seven poses, the
+  person at the flag, the coin, the crayon, each a small picture. The way of the dot is worked out two seconds ahead, one
+  position every 1/30 s (`shots`), and handed to the browser as an animation of `transform`, which its compositor plays
+  whatever the page is busy with. The script wakes ten times a second to add to it, to learn a little and to change the
+  words, and sleeps once the dot has learned (the last 20 tries all got there). Only a ground being redrawn and a hand
+  on the crayon are drawn frame by frame (`follow`). A game takes the canvas under it, and `.env__live`, the layer with
+  the pictures, is put away for as long.
+- Three things that bring the work back to the main thread, each found the hard way: an animation on an element that is
+  not shown, one on a shape inside an SVG, and two at once on the same property of one element. If the saving is gone,
+  record a trace with `blink.animations` and read `compositeFailed`.
 - An essay gets its character from its film (`who` in `_data/films.yml`), or from `character:` in its front matter when
   it has no film. The characters are in `CAST`; a new essay needs a new one.
 - The words under the line and the line's status are in `_data/words.yml`; the line can be put into an essay as a figure
@@ -199,6 +213,8 @@ made the environment what it is ("Don't blame the dot. You put that coin there."
 - Counted as GoatCounter events, once per page view: `play-<game>`, and a few more per game (`tell(` in its file). Nothing
   about the player is recorded.
 - A browser with "reduce motion" plays them too: the hops go, the moves stay.
+- Nothing runs before it has been read: a game that starts a clock waits for its "Begin", the second sentence of a pair
+  comes a moment after the first, and the buttons at the end sleep for 1.8 s after a last tap on the pads.
 
 ### The two instruments (`_sass/site/_viz.scss`)
 
@@ -257,8 +273,11 @@ pipeline under `tools/cv/`:
 ## 8. Analytics — GoatCounter
 
 Privacy-friendly, cookieless. `_config.yml` -> `goatcounter_username: battam1111` enables the
-tracking snippet (`_includes/head.liquid`) and the footer counter
-(`goatcounter_show_counter: true`, rendered in `_includes/footer.liquid`, filled in by `assets/js/site.js`). The footer number is
+counting script (`_includes/scripts.liquid`) and the footer counter
+(`goatcounter_show_counter: true`, rendered in `_includes/footer.liquid`, filled in by `assets/js/site.js`). The script is
+GoatCounter's own, unchanged, served from here (`assets/js/count.js`): the address it usually comes from, `gc.zgo.at`,
+answered 4 of 34 probes in mainland China on 2026-12-26, and a page does not count as loaded until every script on it has
+come. The receiving end stays compatible with it (https://www.goatcounter.com/help/countjs-host). The footer number is
 fetched client-side from `https://battam1111.goatcounter.com/counter/TOTAL.json` and inlined as
 plain text (no widget border). Dashboard: https://battam1111.goatcounter.com/ . The counter is
 **unique sessions** (same IP+UA within 8h = 1), not raw pageviews. Requires "Allow adding visitor
@@ -295,8 +314,8 @@ the crayon line and the films (section 5): GoatCounter adds every path up, event
 - **`figure.liquid` is build-critical**: it renders the homepage headshot and every bibliography thumbnail.
 - **Never put a `lang` attribute on anything that must show in all three languages** (section 6); the icons, the
   language links and the theme button carry none.
-- **Header CSP** (`head.liquid`): `'self'`, GoatCounter, and jsDelivr only on a page with `chart: vega_lite:`. A new
-  third-party script, style, image or font needs its origin added there, or the browser blocks it.
+- **Header CSP** (`head.liquid`): `'self'`, and GoatCounter for the count and the footer number. Nothing else is loaded
+  from anywhere else, and `tools/check_site.py` stops a build whose pages ask for a script of somebody else's server.
 - **Publication badges** (Altmetric, Dimensions, Scholar and InspireHEP counts) are no longer rendered or loaded:
   no entry of `papers.bib` uses them, and their scripts and images would need CSP exceptions.
 - **CRLF**: `.gitattributes` normalizes text to LF (`* text=auto eol=lf`). The repo is canonical-LF
@@ -326,6 +345,11 @@ Chinese and Japanese heading ids.
 featured-note card and the dated list of notes on the home page, the byline with year and tags at the head of a post,
 the per-post `og_image`, `poster` and `kicker` keys, the old share card and its source, the timed redirect of the 404 page.
 
+**v32 (2026-12-27)**: a site that does not stutter and opens at once (section 16). Out went Vega and its three companions
+with `vega-setup.js`, the `third_party_libraries` of `_config.yml` and the CSP exception for them, `tools/fonts/`
+(`tools/finish.py` does its work and more), the entrance of the first screen, the sections that arrived on scroll, and
+the frosted glass of the top bar.
+
 ## 12. v24 cleanup (what was removed, what was deliberately kept)
 
 A structural cleanup removed verified-dead al-folio demo material. Removed: the in-page CV
@@ -344,20 +368,21 @@ deliberate placeholder.
 
 ## 13. Fonts
 
-Self-hosted, no Google Fonts connection. Latin: Inter (variable 400 to 700, upright and italic), Newsreader (weight
-600 with its optical-size axis; headings), JetBrains Mono (code), each as a Latin and a Latin Extended WOFF2 with
-`unicode-range`; the two the first screen needs are preloaded in `head.liquid`. Chinese and Japanese body text uses
-the reader's system fonts. Chinese and Japanese **headings** use Noto Serif SC / JP at 600, cut per build to the
-characters the headings, navigation, name, badges, and the titles of the essays and the films use:
+Self-hosted, no Google Fonts connection, and cut at every build to what the built pages really use (247 KB for the English
+home page before, about 65 after). Latin: Inter (upright 400 to 650, italic 400), Newsreader (weight 600, optical sizes 18
+to 60; headings), JetBrains Mono (code, without its ligatures), each with a second file for letters outside Latin-1, which
+is only made when a page has such a letter. Chinese and Japanese body text uses the reader's system fonts. Chinese and
+Japanese **headings** use Noto Serif SC / JP at 600, cut to the characters of the headings, the navigation, the name, the
+badges, and the titles of the essays and the films, in up to three files each (the name; the rest of the home page; all
+other headings), of which a page fetches only those it needs.
 
-- Sources: `tools/fontsrc/NotoSerifSC-SemiBold.ttf`, `NotoSerifJP-SemiBold.ttf` (static 600 instances of google/fonts'
-  variable files, TrueType outlines). `tools/` is not published.
-- `tools/fonts/subset_cjk.py _site` writes `_site/assets/fonts/noto-serif-sc-display.woff2` and
-  `noto-serif-jp-display.woff2` (about 55 KB each). The deploy runs it after `jekyll build`, with
-  `fonttools==4.56.0` and `brotli==1.1.0` (pinned in `deploy.yml`; the preview build cuts with the same versions).
-- The preview build runs the same step. By hand: `pip install fonttools==4.56.0 brotli==1.1.0` once, then
-  `python tools/fonts/subset_cjk.py <built site dir>`. Without this step the headings fall back to the system serif
-  (Songti SC, Hiragino Mincho...), never to blank boxes; a character missing from the subset falls back the same way.
+- The whole faces are in `tools/fontsrc/` (Noto as static 600 instances of google/fonts' variable files, TrueType
+  outlines). `tools/` is not published, so without the next step the text is in the reader's own faces (Songti SC,
+  Hiragino Mincho...), never in blank boxes; a character missing from a cut falls back the same way.
+- `tools/finish.py _site` cuts them, names each file after its content, and writes the names into the pages. The preview
+  and the deploy both run it after `jekyll build`, with `fonttools==4.56.0` and `brotli==1.1.0` (pinned in `deploy.yml`).
+- A new weight, a heavier italic or a smaller optical size in the stylesheet has to be let through in `LATIN` there: what
+  is not kept is shown at the nearest one that is.
 
 ## 14. Private material
 
@@ -388,9 +413,40 @@ What is ours to name is `tools/`, which is not published: lower-case words joine
 job, no version numbers in a name (the history is in git).
 
 - `tools/cv/`: the CV sources, its build and its check (section 7).
-- `tools/fonts/`: the fonts the tools themselves load, and `subset_cjk.py`, which cuts the heading fonts (section 13).
-- `tools/fontsrc/`: the font sources `subset_cjk.py` reads.
-- `tools/check_site.py`: at the top of `tools/`, because the deploy runs it on the whole built site.
+- `tools/fonts/`: the fonts the CV is set in.
+- `tools/fontsrc/`: the whole faces of the site, which `finish.py` cuts (section 13).
+- `tools/finish.py`, `tools/check_site.py`: at the top of `tools/`, because the deploy runs them on the whole built site.
+- `tools/posters.py`: the small covers of the films (section 16).
 
 A new program goes into the folder of the job it does, or into a new folder named for a new job. Dated working
 material, drafts, screenshots and anything with contact details do not come into this repo at all (section 14).
+
+## 16. Speed
+
+By 2026-12-26 the home page had become a little sluggish. What was found, what is done about it, and what keeps it so.
+`tools/check_site.py` (its sixth fault) stops a build that brings most of it back.
+
+**While it is open.** A page that rests should cost nothing, and what moves should not need the page.
+
+- What moves on and on is an animation of `transform` or `opacity` that the browser's compositor plays by itself (section
+  5, "The crayon line"). It does not stop when the page is busy, and it goes at the pace of the screen.
+- No animation without an end in a stylesheet: a mark of 22 pixels blinking in the top bar cost every page a tenth of a
+  processor for as long as it was open.
+- Nothing is tied to the scroll that has to be worked out again for every frame: no blur of what lies behind, no arrival
+  of sections. While the page scrolls the drawings hold still.
+- A drawing more than 900px away from the window is not drawn yet.
+
+**When it opens.** The first answer of a server carries about 14 KB; what is in it is on the screen after one round trip,
+and every further one takes a tenth of a second or more from far away.
+
+- `tools/finish.py` writes into the head of each page the part of the stylesheet its first screens need, and the part only a
+  script can call for (an open film, a game) at its end. The styles of the drawings come with the first drawing.
+- The two faces of the first screen are asked for with the page; every face is cut to the letters in use (section 13).
+- The portrait goes first (`fetchpriority`); a film shows a cover of its own size (`<name>-180.webp`, `-540.webp`): after
+  adding a film run `python tools/posters.py`.
+- No script holds up anything, none comes from elsewhere, and the line starts as soon as its first strokes are done.
+- The page behind a link is made ready while the pointer rests on it or the finger goes down (`speculationrules`).
+
+**Measuring.** On a laptop with an integrated graphics chip, at the width people use, old and new taking turns: one reading
+alone says nothing, the machine is never idle. Read the processor time of the browser's processes only without the
+slow-down switch of the developer tools, which uses a core by itself, and take a page with nothing on it as the floor.

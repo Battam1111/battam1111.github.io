@@ -2,15 +2,13 @@
 {% include metadata.liquid %}
 
 {% comment %}
-  Content Security Policy: only this site, GoatCounter (the count and the footer counter; its script is served from
-  here) and, on a page with Vega-Lite charts, jsDelivr for the Vega scripts. 'unsafe-inline' stays for the theme script below, the inline
-  scripts of a post's figures and their inline styles. The site's CSP has no 'unsafe-eval' (see vega-setup.js).
+  Content Security Policy: only this site, and GoatCounter for the count and the footer counter (its script is served
+  from here). 'unsafe-inline' stays for the theme script below, the inline scripts of a post's figures and their inline
+  styles.
 {% endcomment %}
-{% assign vega_page = false %}
-{% if page.chart and page.chart.vega_lite %}{% assign vega_page = true %}{% endif %}
 <meta
   http-equiv="Content-Security-Policy"
-  content="default-src 'self'; script-src 'self' 'unsafe-inline'{% if vega_page %} https://cdn.jsdelivr.net{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://{{ site.goatcounter_username }}.goatcounter.com; font-src 'self'; media-src 'self'; connect-src 'self' https://{{ site.goatcounter_username }}.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://{{ site.goatcounter_username }}.goatcounter.com; font-src 'self'; media-src 'self'; connect-src 'self' https://{{ site.goatcounter_username }}.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'"
 >
 
 <!-- Theme before any CSS loads, so a dark page never flashes light: the setting is system, light or dark

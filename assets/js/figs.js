@@ -170,13 +170,14 @@
     ['.ef-canvas canvas', (p, b) => frame(p, b, p.C.paper, 7)],
     ['.ef-codebox', (p, b) => frame(p, b, p.C.line, 4)],
 
-    // Data charts (Vega draws the axes and the words): bars, lines, rules and points. The first series is the one the figure
-    // is about: orange, with the agent on it at the step the slider is at. The second is plain, the third grey.
-    ['.vega-embed .role-mark.mark-rect path', (p, b) => { if (b.h > 90) for (let x = b.x + 8; x < b.x + b.w - 10; x += 15) p.bar([x, b.y + b.h - 4], [x + 12, b.y + b.h - 22], 2, p.C.faint, { seed: x }); else if (b.w > 1) block(p, b, p.C.paper, p.A, 1.6); }],
-    ['.vega-embed .role-mark.mark-rule line', (p, b, e) => dashed(p, [b.x, b.y], [b.x + b.w, b.y + b.h], e.getAttribute('stroke') === '#8A9099' ? p.C.line : p.C.hot, 2.8, p.B)],
-    ['.vega-embed .role-mark.mark-line path', (p, b, e, F) => p.path(trace(F, e, 4), 4.4, p.C[SERIES[nth(e, F, '.role-mark.mark-line path')]])],
-    ['.vega-embed .role-legend-symbol path', (p, b, e, F) => p.bar([b.cx - 9, b.cy], [b.cx + 5, b.cy], 4.4, p.C[SERIES[nth(e, F, '.role-legend-symbol path')]], { on: p.B })],
-    ['.vega-embed .role-mark.mark-symbol path', (p, b, e, F) => { const i = nth(e, F, '.role-mark.mark-symbol path'); i ? p.dot(b.cx, b.cy, 5, p.C[SERIES[i]], p.B) : face(p, b.cx, b.cy, 9.5, p.C.agent, { look: [.5, 0] }); }],
+    // Charts (.ch, _note-figs.scss): a stretch of the axis, bars, lines, lines across, marks. The first line is the one the
+    // figure is about: orange, with the agent on it at the step the slider is at. The second is plain, the third grey.
+    ['.ch-late', (p, b) => { for (let x = b.x + 8; x < b.x + b.w - 10; x += 15) p.bar([x, b.y + b.h - 4], [x + 12, b.y + b.h - 22], 2, p.C.faint, { seed: x }); }],
+    ['.ch-bar', (p, b) => block(p, b, p.C.paper, p.A, 1.6)],
+    ['.ch-rule', (p, b, e) => dashed(p, [b.cx, b.y], [b.cx, b.y + b.h], e.classList.contains('now') ? p.C.hot : p.C.line, 2.8, p.B)],
+    ['.ch polyline', (p, b, e, F) => { const m = e.getScreenCTM(); p.path([...e.points].map(q => [m.a * q.x + m.e - F.x, m.d * q.y + m.f - F.y]), 4.4, p.C[SERIES[nth(e, F, '.ch polyline')]]); }],
+    ['.ch-key i', (p, b, e, F) => p.bar([b.x - 2, b.cy], [b.x + b.w, b.cy], 4.4, p.C[SERIES[nth(e, F, '.ch-key i')]], { on: p.B })],
+    ['.ch-dot', (p, b, e, F) => { const i = nth(e, F, '.ch-dot'); i ? p.dot(b.cx, b.cy, 5, p.C[SERIES[i]], p.B) : face(p, b.cx, b.cy, 9.5, p.C.agent, { look: [.5, 0] }); }],
   ];
   const SERIES = ['hot', 'body', 'line'], nth = (e, F, q) => [...F.host.querySelectorAll(q)].indexOf(e) % 3;
   const trace2 = P => { const o = []; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)); for (let j = i > 1 ? 1 : 0; j <= n; j++) o.push([lerp(a[0], b[0], j / n), lerp(a[1], b[1], j / n)]); } return o; };

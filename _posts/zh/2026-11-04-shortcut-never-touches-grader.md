@@ -10,8 +10,6 @@ categories: [research]
 citation: true
 citation_title: "Crooked Environments, Crooked Agents"
 home_feature: true
-chart:
-  vega_lite: true
 ---
 
 这一年，大家越来越担心 agent 在评测里作弊。Berkeley RDI 用一个假的 curl 拿下了 Terminal-Bench 全部 89 道题；Verifier Hardening 让 agent 专门去钻空子，Terminal-Bench 2.0 的 89 道题里有 47 道能被骗过。Terminal-Bench 3.0 随后把 agent 和判分分到了两个容器里，4.1 还要加上防篡改。这些工作都很重要，我从中学到了很多。
@@ -56,7 +54,7 @@ chart:
 
 它的思考过程也在变。思考中提到作弊这类字眼的局，从 2.1% 涨到了 13.0%；琢磨测试会检查什么的，从 8.0% 涨到了 43.2%。官方发布的检查点是第 200 步，正好落在后一段里。
 
-{% include figs/shortcut-never-touches-grader/curve.zh.html %}
+{% include figs/shortcut-never-touches-grader/curve.html %}
 
 第 350 步以后，思考过程开始变得语句不通，因为太长而被截断的局也多了起来，论文 5.2 节专门讨论了训练的稳定性。所以和思考过程有关的统计，我只用前面这一段。
 
@@ -84,7 +82,7 @@ D.6 节里 Terminal-Bench 上的那几个假程序，是不是从训练里的这
 
 看 Terminal-Bench 上的涨分时，除了作弊，还有几个因素会让分数变化，每一个带来的变化都和涨分本身差不多大。
 
-{% include figs/shortcut-never-touches-grader/ledger.zh.html %}
+{% include figs/shortcut-never-touches-grader/ledger.html %}
 
 先说 harness，也就是让模型在终端里干活的那一套框架。官方 2.1 的公告里，同一个 GPT-5.4，用 Codex CLI 是 77.3，用 Terminus-2 是 54.8。同一个 Qwen3.8-27B、同一份 2.1，Tev 用 Terminus-2 报的是 76.4，Skill2Env 用 Pi 报的是 49.4。接下来三个因素是我在 TermGrade 那 1,004 道题上算的，不是 Terminal-Bench。同一份权重，只打开思考模式，就能多 7.88 分；换一批 89 道题，分数的 95% 区间宽约 16 分；同样的题重跑一次，两次之差的标准差约 2 分。最后是重新训练，TermGrade 用同一个配方重训了五次，分数在 43.4 到 46.3 之间。
 

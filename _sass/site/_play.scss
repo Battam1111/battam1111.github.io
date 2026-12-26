@@ -6,6 +6,7 @@
 @layer components {
   .env__bar.is-turn > :not(.turn__text, .turn__pads, .turn__side, .stand__names, .stand__rules) { display: none; }
   .env.is-played canvas { cursor: default; }
+  .env.is-played .env__live { display: none; } /* what lives on the line has gone home: the stage is the game's */
   /* The line is only as high as the window lets it be, so that it stays on the first screen. A game gets the whole of its
      stage, in a wide and low window too. */
   @media (min-width: 760px) and (min-height: 540px) { .env.is-played > canvas { height: 268px; } }

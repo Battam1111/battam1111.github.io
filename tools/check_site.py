@@ -30,10 +30,10 @@ longer or shorter one shows here. The preview build has empty stand-ins for the 
 essay without a line there, or a title that was changed in one of the two places only, shows here.
 
 6. What makes pages slow. Each of these was live until 2026-12-27, added a little at a time: a script from somebody else's
-server (the counter's does not answer in mainland China, and the drawings waited for it; charts of an essay may still
-bring theirs, CHARTS); an animation without an end in a stylesheet (it wakes the page at every frame for as long as it is
-open); a stylesheet that holds up the first screen (tools/finish.py writes it into the page); a film without its small
-covers (tools/posters.py makes them); a home page that needs more than HOME_KB for its first screens.
+server (the counter's does not answer in mainland China, and the drawings waited for it; two charts took 835 KB of
+libraries); an animation without an end in a stylesheet (it wakes the page at every frame for as long as it is open); a
+stylesheet that holds up the first screen (tools/finish.py writes it into the page); a film without its small covers
+(tools/posters.py makes them); a home page that needs more than HOME_KB for its first screens.
 
 Usage: python tools/check_site.py <built site dir>     (one line per finding; exit 1 if there is any)
 """
@@ -127,15 +127,13 @@ def unbroken_title(html: str) -> str:
     return "" if plain.startswith(shown) else f"_data/ja_titles.yml says {shown!r}, the post says {plain!r}"
 
 
-CHARTS = "https://cdn.jsdelivr.net/npm/vega"
 HOME_KB = 200
 
 
 def slow(root: pathlib.Path, name: str, html: str):
     """What makes this page slow (the sixth fault)."""
-    for src in re.findall(r'<script[^>]*\ssrc="?(https?:)?(//[^"\s>]+)', html):
-        if not "".join(src).startswith(CHARTS):
-            yield f"a script from elsewhere: {''.join(src)}"
+    for src in re.findall(r'<script[^>]*\ssrc="?((?:https?:)?//[^"\s>]+)', html):
+        yield f"a script from elsewhere: {src}"
     head = html.split("</head>")[0]
     for link in re.findall(r'<link[^>]*rel="?stylesheet[^>]*>', head):
         yield f"a stylesheet that holds up the first screen: {link}"

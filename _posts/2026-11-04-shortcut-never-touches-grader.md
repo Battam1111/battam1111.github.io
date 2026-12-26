@@ -10,8 +10,6 @@ categories: [research]
 citation: true
 # The essay the home page puts first.
 home_feature: true
-chart:
-  vega_lite: true
 ---
 
 The field has spent this year worrying that agents cheat on benchmarks, with good reason. Berkeley RDI took all 89 Terminal-Bench tasks with a fake curl. Verifier Hardening told agents to cheat and got through 47 of the 89 tasks in Terminal-Bench 2.0. Terminal-Bench 3.0 moved the agent and the grader into separate containers, and 4.1 is slated for tamper-resistant verifiers.
@@ -56,7 +54,7 @@ To check that this is not noise, I split each step's 8 tasks into odd and even n
 
 The reasoning shifts too. Attempts mentioning cheating went from 2.1% to 13.0%, and attempts working out what the tests will check went from 8.0% to 43.2%. The released checkpoint is step 200, inside the later stretch.
 
-{% include figs/shortcut-never-touches-grader/curve.en.html %}
+{% include figs/shortcut-never-touches-grader/curve.html %}
 
 After step 350 the reasoning stops forming sentences and more attempts are cut off for length; the paper's section 5.2 discusses training stability. So I read reasoning only from the earlier stretch.
 
@@ -84,7 +82,7 @@ Passing off a script is a different problem. The test file is untouched, the gra
 
 When reading Terminal-Bench gains, several things besides cheating move the score, each by about as much as the gains themselves.
 
-{% include figs/shortcut-never-touches-grader/ledger.en.html %}
+{% include figs/shortcut-never-touches-grader/ledger.html %}
 
 Start with the harness, the framework that runs the model in the terminal. In the official 2.1 notice, the same GPT-5.4 scores 77.3 on Codex CLI and 54.8 on Terminus-2. The same Qwen3.8-27B on the same 2.1 scores 76.4 in Tev, run on Terminus-2, and 49.4 in Skill2Env, run on Pi. The next three I computed on TermGrade's 1,004 tasks, which are not Terminal-Bench. Turning on thinking for the same weights adds 7.88 points; swapping in a different 89 tasks gives a 95% range about 16 points wide; rerunning the same tasks gives a difference with a standard deviation of about 2. Then there is retraining: TermGrade retrained one recipe five times and landed between 43.4 and 46.3.
 

@@ -1,11 +1,3 @@
-{% if page.chart and page.chart.vega_lite %}
-  <!-- Vega-Lite. The site's CSP forbids eval, so expressions go through vega-interpreter (see vega-setup.js). -->
-  <script defer src="{{ site.third_party_libraries.vega.url.js }}" integrity="{{ site.third_party_libraries.vega.integrity.js }}" crossorigin="anonymous"></script>
-  <script defer src="{{ site.third_party_libraries.vega-interpreter.url.js }}" integrity="{{ site.third_party_libraries.vega-interpreter.integrity.js }}" crossorigin="anonymous"></script>
-  <script defer src="{{ site.third_party_libraries.vega-lite.url.js }}" integrity="{{ site.third_party_libraries.vega-lite.integrity.js }}" crossorigin="anonymous"></script>
-  <script defer src="{{ site.third_party_libraries.vega-embed.url.js }}" integrity="{{ site.third_party_libraries.vega-embed.integrity.js }}" crossorigin="anonymous"></script>
-  <script defer src="{{ '/assets/js/vega-setup.js' | relative_url | bust_file_cache }}"></script>
-{% endif %}
 {% if site.goatcounter_username and site.goatcounter_username != "" %}
   <!-- GoatCounter: privacy-friendly, cookieless analytics (no PII). Its script comes from here: its own address does not
        answer in mainland China, and a page is not whole until every script in it has come. -->

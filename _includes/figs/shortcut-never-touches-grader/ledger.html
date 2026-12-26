@@ -1,0 +1,33 @@
+{%- comment -%}
+  How far a score can move ("Crooked Environments, Crooked Agents"), in the language of the page. The numbers are here
+  once; a length is written as the number it shows (--x, in points out of 30), and the stylesheet (_note-figs.scss, .ch)
+  makes the bar or the place of a line from it. figs.js goes over the shapes in crayon.
+{%- endcomment -%}
+{%- assign points = "27|22.5|16|7.88|4|2.9" | split: "|" -%}
+{%- case page.lang -%}
+  {%- when "zh" -%}
+    {%- assign rows = "同模型换 harness<br>Tev 对 Skill2Env|同模型换 harness<br>官方 2.1 公告|换一批 89 道题<br>95% 区间 *|同一权重<br>只开思考 *|同样的题重跑<br>两次之差 95% 区间 *|同配方重训五次<br>的极差" | split: "|" -%}
+    {%- assign along = "分数变化（百分点）" -%}
+    {%- assign caption = "分数能动多少，单位是 Terminal-Bench 式的百分制分数。两条虚线是拿来作参照的两个涨幅，一条是 TermGrade 的 3.1，一条是已核到的 2.1 上最大的涨幅 18.7。标 * 的三项是在 TermGrade 的非 Terminal-Bench 题上算的。" -%}
+  {%- when "ja" -%}
+    {%- assign rows = "同じモデル、別の harness<br>Tev と Skill2Env|同じモデル、別の harness<br>公式 2.1 のお知らせ|別の 89 題<br>95% 区間 *|同じ重み<br>思考モードを有効に *|同じ課題を再実行<br>二回の差の 95% 区間 *|同じレシピで五回再訓練<br>の範囲" | split: "|" -%}
+    {%- assign along = "スコアの変化（ポイント）" -%}
+    {%- assign caption = "スコアがどれだけ動くか。単位は Terminal-Bench 式の百点満点のスコアです。二本の破線は参照用の二つの伸び幅で、一本は TermGrade の 3.1、もう一本は確認できた 2.1 での最大の伸び幅 18.7 です。* の付いた三項目は、TermGrade の Terminal-Bench 以外の課題で計算しました。" -%}
+  {%- else -%}
+    {%- assign rows = "Same model, other harness<br>Tev vs Skill2Env|Same model, other harness<br>official 2.1 notice|A different 89 tasks<br>95% range *|Same weights<br>thinking on *|Same tasks rerun<br>95% range of the difference *|Five retrainings<br>of one recipe, range" | split: "|" -%}
+    {%- assign along = "score change, points" -%}
+    {%- assign caption = "How far a score can move, in Terminal-Bench-style percentage points. The two dashed lines are gains for reference: TermGrade's 3.1 and the largest 2.1 gain checked, 18.7. Items marked * were computed on TermGrade's non-Terminal-Bench tasks." -%}
+{%- endcase -%}
+<div class="gf gf-ledger">
+<div class="ch ch-bars" style="--of:30;--rows:{{ rows.size }}">
+<div class="ch-plot">
+<svg viewBox="0 0 30 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V1M10 0V1M20 0V1M30 0V1M0 1H30"></path></svg>
+<i class="ch-rule now" style="--x:3.1"></i><small style="--x:3.1">3.1</small>
+<i class="ch-rule now" style="--x:18.7"></i><small style="--x:18.7">18.7</small>
+</div>
+{% for row in rows %}<span class="ch-name">{{ row }}</span><div class="ch-row"><i class="ch-bar" style="--x:{{ points[forloop.index0] }}"></i><b>{{ points[forloop.index0] }}</b></div>
+{% endfor %}<div class="ch-xs"><span>0</span><span>10</span><span>20</span><span>30</span></div>
+<b class="ch-foot">{{ along }}</b>
+</div>
+<p class="gf-cap">{{ caption }}</p>
+</div>

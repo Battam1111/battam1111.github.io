@@ -111,7 +111,7 @@
 .ck.ck.ck .ef-node::before, .ck.ck.ck .ef-cycle::before, .ck.ck.ck .ef-cycle::after, .ck.ck.ck .ef-via::after, .ck.ck.ck .dv::before, .ck.ck.ck .sm-door::after, .ck.ck.ck .c.err::after { content: none; }
 .ck .ef-hang :is(ellipse, .hook, .w line, .w rect), .ck :is(.halo, .s, .f, .ring), .ck :is(.ef-bb-svg, .sm-svg) { opacity: 0; }
 .ck .ef-hang .w text { text-anchor: start; }
-.ck .vega-embed :is(.role-mark.mark-rect, .role-mark.mark-rule, .role-mark.mark-line, .role-mark.mark-symbol, .role-legend-symbol) { opacity: 0; }
+.ck :is(.ch-late, .ch-rule, .ch-dot, .ch-bar, .ch-key i, .ch polyline) { opacity: 0; }
 /* One meaning per colour, as in the films (06_tools/film/STYLE.md of the films): blue is the model and what it does, and
    nothing else; orange is the one to look at; the rest is plain. The words follow the drawing. A slider and a button keep
    the accent of the site: they are to be touched. */

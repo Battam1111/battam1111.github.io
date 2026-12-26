@@ -54,8 +54,6 @@ GEM
       time (< 1.0)
     csl-styles (2.1.0)
       csl (~> 2.0)
-    css_parser (1.22.0)
-      addressable
     cssminify2 (2.1.0)
     csv (3.3.7)
     date (3.6.0)
@@ -101,10 +99,6 @@ GEM
     http_parser.rb (0.8.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    jekyll-3rd-party-libraries (0.0.1)
-      css_parser (>= 1.6, < 2.0)
-      jekyll (>= 3.6, < 5.0)
-      nokogiri (>= 1.8, < 2.0)
     jekyll (4.4.1)
       addressable (~> 2.4)
       base64 (~> 0.2)
@@ -256,7 +250,6 @@ PLATFORMS
 
 DEPENDENCIES
   jekyll
-  jekyll-3rd-party-libraries
   jekyll-archives-v2
   jekyll-cache-bust
   jekyll-email-protect
@@ -270,6 +263,7 @@ DEPENDENCIES
   jekyll-scholar
   jekyll-socials
   jekyll-terser!
+  nokogiri
   observer
 
 BUNDLED WITH

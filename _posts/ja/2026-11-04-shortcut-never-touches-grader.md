@@ -10,8 +10,6 @@ categories: [research]
 citation: true
 citation_title: "Crooked Environments, Crooked Agents"
 home_feature: true
-chart:
-  vega_lite: true
 ---
 
 この一年、エージェントが評価で不正をするのではないかという心配が、ますます大きくなってきました。Berkeley RDI は偽の curl ひとつで Terminal-Bench の 89 題すべてを突破し、Verifier Hardening はエージェントにわざと抜け穴を突かせて、Terminal-Bench 2.0 の 89 題のうち 47 題をだませることを示しました。その後 Terminal-Bench 3.0 はエージェントと採点を別々のコンテナに分け、4.1 では改ざんに強い採点も加える予定です。どれも大切な仕事で、私も多くを学びました。
@@ -56,7 +54,7 @@ chart:
 
 思考の中身も変わっていきます。思考の中で不正に関わる言葉に触れた試行は 2.1% から 13.0% に、テストが何を確かめるのかを考えていた試行は 8.0% から 43.2% に増えました。公式に公開されたチェックポイントは 200 ステップ目で、ちょうど後半の区間に入っています。
 
-{% include figs/shortcut-never-touches-grader/curve.ja.html %}
+{% include figs/shortcut-never-touches-grader/curve.html %}
 
 350 ステップ目以降は、思考が文の形をなさなくなり、長すぎて打ち切られる試行も増えていきます。論文の 5.2 節では、訓練の安定性を詳しく論じています。そのため、思考に関する集計には前半の区間だけを使いました。
 
@@ -84,7 +82,7 @@ D.6 節で Terminal-Bench 上に現れたいくつかの偽のプログラムが
 
 Terminal-Bench でのスコアの伸びを見るとき、不正のほかにもスコアを動かす要因がいくつかあり、どれも伸びそのものと同じくらいの大きさで効いてきます。
 
-{% include figs/shortcut-never-touches-grader/ledger.ja.html %}
+{% include figs/shortcut-never-touches-grader/ledger.html %}
 
 まず harness、つまりモデルに端末で作業させるための枠組みです。公式の 2.1 のお知らせでは、同じ GPT-5.4 が、Codex CLI では 77.3、Terminus-2 では 54.8 でした。同じ Qwen3.8-27B、同じ 2.1 でも、Terminus-2 を使った Tev は 76.4、Pi を使った Skill2Env は 49.4 と報告しています。次の三つの要因は、私が TermGrade の 1,004 題で計算したもので、Terminal-Bench ではありません。同じ重みで思考モードを有効にするだけで 7.88 点上がります。別の 89 題に入れ替えると、スコアの 95% 区間の幅は約 16 点になります。同じ課題をもう一度走らせると、二回の差の標準偏差は約 2 点です。最後に再訓練です。TermGrade は同じレシピで五回訓練し直し、スコアは 43.4 から 46.3 の間でした。
 

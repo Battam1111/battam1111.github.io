@@ -820,12 +820,6 @@
     li + li {
       margin-top: 0.35em;
     }
-
-    // The JSON of a Vega-Lite chart stays in the page for the chart script; it is never shown.
-    pre:has(> code.language-vega_lite),
-    pre.unloaded {
-      display: none;
-    }
   }
 
   // The citation block that closes a post (citation: true).
