@@ -29,6 +29,10 @@
 #               paid, {k} what its way costs, {s} what that leaves it with, {h} what the bin would cost, {n} rules added; did
 #               says what it did; far and tie why it still does not use the bin; acts the five things it can do. A key here
 #               must not be called no, yes, on or off: YAML reads those as true or false
+#   games.sums    the game behind the character of Is Being Smart Still Worth Anything? (assets/js/games/sums.js). start, done
+#               and busy have one line for each opponent: alone, me (the site's owner, once his eight times are in MINE), a
+#               friend; {s} the reader's seconds, {m} theirs. tape runs in the look back: {t} seconds, {n} sums practised, {p}
+#               per cent of the last 500 right; how: when it could do them all, and on which sum {k} the reader was then
 #   read, paper, code   where a film leads; TITLE is replaced
 en:
   min: N min read
@@ -110,6 +114,40 @@ en:
       wrong: "Not this time. The cheapest is to {act}."
       yours: "Your turn to set the rules"
       brag: "I set the rules. Guess what it does?"
+    sums:
+      door: "Poke it"
+      close: "Put it away"
+      go: "Go"
+      start:
+        alone: "Eight sums, in your head. Every right answer takes you one step towards the flag."
+        me: "Race me at mental arithmetic: eight sums, one step for every right answer, first to the flag."
+        friend: "A friend did these eight sums in {m} seconds. Every right answer is one step. Can you catch up?"
+      how_keys: "Type the answers on your keyboard."
+      how_pads: "Tap the answers in below."
+      nth: "Sum {k} of 8: {a} + {b}"
+      clock: "{s} seconds"
+      done:
+        alone: "All eight right, in {s} seconds."
+        won: "You took {s} seconds, I took {m}. You beat me."
+        lost: "You took {s} seconds, I took {m}. I was first."
+        won_friend: "You took {s} seconds, your friend {m}. You won."
+        lost_friend: "You took {s} seconds, your friend {m}. Your friend was first."
+      q: "Somebody walked past you just now. Did you see?"
+      saw: "I did"
+      missed: "I did not"
+      back: "Here it is again."
+      tape: "After {t} seconds: {n} sums practised, {p}% of the last 500 right"
+      how: "It started out unable to do a single sum. {t} seconds later it could do every one, and you were on sum {k}. Nobody told it what the plus sign means. It writes a digit and hears one word, right or wrong."
+      blame_missed: "Don't blame yourself for missing it. {busy}"
+      blame_saw: "You saw it, and you went on adding. Don't blame yourself. {busy}"
+      busy: { alone: "You were busy adding.", me: "You were busy racing me.", friend: "You were busy racing a friend." }
+      numbers: "{n} sums practised, and these eight were never among them. There are {all} sums of two two-digit numbers, and it now gets every one right."
+      wait: "You are done, and it is still practising. Give it a moment."
+      first: "This time you were faster than the dot. It went from not one sum to every sum in {t} seconds. Nobody told it what the plus sign means. It writes a digit and hears one word, right or wrong."
+      again: "Once more"
+      send: "Send it to a friend"
+      copied: "Link copied"
+      brag: "Eight sums in my head, {s} seconds. Your turn?"
   line:
     aria: A ground line drawn in crayon. A blue dot is learning to get over the hill to a flag.
     over: Start over
@@ -311,6 +349,40 @@ zh:
       wrong: "没猜中，最省事的是{act}。"
       yours: "轮到你立规矩"
       brag: "我立了几条规矩，猜猜它会怎么办？"
+    sums:
+      door: "戳一下它"
+      close: "收起来"
+      go: "开始"
+      start:
+        alone: "八道加法，心里算。算对一道，就往旗子走一步。"
+        me: "跟我比心算：八道加法，算对一道走一步，看谁先到旗子。"
+        friend: "你朋友用 {m} 秒算完了这八道加法。算对一道走一步，看你追不追得上。"
+      how_keys: "答案按键盘上的数字。"
+      how_pads: "答案点下面的数字。"
+      nth: "第 {k} 题，共 8 题：{a} + {b}"
+      clock: "{s} 秒"
+      done:
+        alone: "八道全对，用了 {s} 秒。"
+        won: "你 {s} 秒，我 {m} 秒，你赢了我。"
+        lost: "你 {s} 秒，我 {m} 秒，我先到的。"
+        won_friend: "你 {s} 秒，你朋友 {m} 秒，你赢了。"
+        lost_friend: "你 {s} 秒，你朋友 {m} 秒，朋友先到的。"
+      q: "刚才有谁从你旁边走过去了，看见了吗？"
+      saw: "看见了"
+      missed: "没看见"
+      back: "倒回去，看它。"
+      tape: "第 {t} 秒，练了 {n} 题，最近 500 题对了 {p}%"
+      how: "它一开始一题都不会，{t} 秒以后全会了，那时你在算第 {k} 题。没人告诉它加号是什么意思，它写一位，只听到一声对，或者不对。"
+      blame_missed: "不怪你没看见，{busy}。"
+      blame_saw: "你看见了，也没停下来。不怪你，{busy}。"
+      busy: { alone: "你忙着算题", me: "你忙着跟我比", friend: "你忙着跟朋友比" }
+      numbers: "一共练了 {n} 题，这八道一道都没练过。两位数加两位数一共 {all} 道，它现在全对。"
+      wait: "你算完了，它还没练完，等它一下。"
+      first: "这一回你比它快。它从一题都不会，到全会，用了 {t} 秒。没人告诉它加号是什么意思，它写一位，只听到一声对，或者不对。"
+      again: "再来一遍"
+      send: "发给朋友"
+      copied: "链接已复制"
+      brag: "八道加法，我心算用了 {s} 秒。你来？"
   line:
     aria: 一条蜡笔画的地面线，一个蓝点在上面学着翻过山坡，走到旗子那里
     over: 从头学
@@ -512,6 +584,40 @@ ja:
       wrong: "はずれ。いちばん楽なのは「{act}」でした。"
       yours: "今度はあなたが決める"
       brag: "決まりを作りました。点はどうするでしょう？"
+    sums:
+      door: "つついてみる"
+      close: "片づける"
+      go: "始める"
+      start:
+        alone: "足し算を八問、頭の中で解いてください。一問正解するごとに、旗へ一歩進みます。"
+        me: "私と暗算で競争しましょう。足し算が八問、一問正解するごとに一歩。先に旗に着くのはどちらでしょう？"
+        friend: "友だちは、この八問を {m} 秒で解きました。一問正解するごとに一歩。追いつけますか？"
+      how_keys: "答えはキーボードの数字で。"
+      how_pads: "答えは下の数字で。"
+      nth: "{k} 問目（全 8 問）：{a} + {b}"
+      clock: "{s} 秒"
+      done:
+        alone: "八問とも正解、{s} 秒でした。"
+        won: "あなたは {s} 秒、私は {m} 秒。あなたの勝ちです。"
+        lost: "あなたは {s} 秒、私は {m} 秒。私が先に着きました。"
+        won_friend: "あなたは {s} 秒、友だちは {m} 秒。あなたの勝ちです。"
+        lost_friend: "あなたは {s} 秒、友だちは {m} 秒。友だちが先に着きました。"
+      q: "さっき、あなたの横をだれかが通り過ぎました。気づきましたか？"
+      saw: "気づいた"
+      missed: "気づかなかった"
+      back: "巻き戻して、見てみましょう。"
+      tape: "{t} 秒：練習 {n} 問、直近 500 問の正解は {p}%"
+      how: "はじめは一問も解けませんでした。{t} 秒後には全部解けるようになり、そのとき、あなたは {k} 問目でした。足し算の記号の意味は、だれも教えていません。数字を一つ書くたびに、合っているかどうかだけを聞かされました。"
+      blame_missed: "気づかなくても、あなたのせいではありません。{busy}"
+      blame_saw: "気づいても、あなたは手を止めませんでした。あなたのせいではありません。{busy}"
+      busy: { alone: "問題を解くのに忙しかったのですから。", me: "私との競争で忙しかったのですから。", friend: "友だちとの競争で忙しかったのですから。" }
+      numbers: "練習は全部で {n} 問。この八問は一度も練習していません。二けた同士の足し算は {all} 通りあり、今はすべて正解します。"
+      wait: "あなたは終わりましたが、点はまだ練習中です。少し待ちましょう。"
+      first: "今回は、あなたのほうが先でした。点は、一問も解けないところから全部解けるようになるまで {t} 秒。足し算の記号の意味は、だれも教えていません。数字を一つ書くたびに、合っているかどうかだけを聞かされました。"
+      again: "もう一度"
+      send: "友だちに送る"
+      copied: "リンクをコピーしました"
+      brag: "暗算で足し算八問、{s} 秒でした。あなたは？"
   line:
     aria: クレヨンで描いた地面の線。青い点が坂を越えて旗まで行くことを学んでいる
     over: 最初から

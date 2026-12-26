@@ -183,6 +183,7 @@ made the environment what it is ("Don't blame the dot. You put that coin there."
 | `teachers` Three teachers | the same line, three of them, and in the end a hill | "Try It" on the card of The Accuracy Paradox (`try: teachers`) | `/#teachers` |
 | `treat` Treat | the head of Is Credit Assignment Outdated? | the character beside the title | `<essay>#treat` |
 | `rules` Set the rules | the head of Crooked Environments, Crooked Agents | the character beside the title | `<essay>#rules` |
+| `sums` Eight sums | the head of Is Being Smart Still Worth Anything? | the character beside the title | `<essay>#sums` |
 
 - Two tests before one is added: it must not work on anybody else's home page, and it must be possible to say what the
   reader believes on entering and which action of their own overturns it. No scores are kept and nothing is staged: every
@@ -194,7 +195,7 @@ made the environment what it is ("Don't blame the dot. You put that coin there."
 - A game on the line is `play({ root, cv, s, w, geo, T, lang, link, leave })`, one at the head of an essay is
   `play({ head, T, lang, link, leave })`. Both return `{ close, peek }`: Escape closes, `peek()` is for the checks. What
   a reader sends to a friend travels in the address: `#turn=` a ground, a coin and points, `#whose=` a tower, `#treat=` a
-  trained pupil, `#rules=` a room and its rules.
+  trained pupil, `#rules=` a room and its rules, `#sums=` eight times (the owner's own go into `MINE` in `sums.js`).
 - Counted as GoatCounter events, once per page view: `play-<game>`, and a few more per game (`tell(` in its file). Nothing
   about the player is recorded.
 - A browser with "reduce motion" plays them too: the hops go, the moves stay.

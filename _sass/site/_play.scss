@@ -76,7 +76,8 @@
   @media (pointer: coarse) {
     .turn__pads { display: grid; gap: 12px; grid-column: 1 / -1; }
     .env__bar:has([data-turn="again"], [data-turn="send"]:not(.stand__bar *), [data-turn="g0"], [data-turn="teach"]) > .turn__pads { display: none; }
-    .turn__pads:empty { display: none; }
+    .turn__pads:empty, .turn__pads.is-away { display: none; }
+    .turn__pads.is-low { gap: 8px; button { height: 56px; } }
     .stand__bar .stand__rules button { padding: 9px 0; }
     .turn__side .env__acts { flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     :is(.env, .stand__bar) .turn__side button { padding: 9px 15px; border: 1.5px solid var(--rule-strong); border-radius: 9px; text-decoration: none; }

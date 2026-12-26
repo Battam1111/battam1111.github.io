@@ -37,9 +37,8 @@
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.GameKit) return;
-  const { clamp, lerp, seg, io, still, tell } = window.LineKit, { write, fmt, fill, panel, send } = window.GameKit, { FAR, FIRST, BATCH, KINDS, TRIED, CLASS, LESSON, right, soft, Student } = window.TEACHERS;
+  const { clamp, lerp, seg, io, still, tell } = window.LineKit, { write, cross, tick, fmt, fill, panel, send } = window.GameKit, { FAR, FIRST, BATCH, KINDS, TRIED, CLASS, LESSON, right, soft, Student } = window.TEACHERS;
   const FLAT = .04, ENOUGH = 24, LONGEST = 120, SHARES = KINDS.map(right), LOW = SHARES[2], pct = a => Math.round(a * 100) + '%'; // the race goes on for so many rounds at least, and until the second student is there
-  const cross = (p, x, y, z, w, col) => { p.bar([x - z, y - z], [x + z, y + z], w, col, { on: p.B, seed: 3 }); p.bar([x + z, y - z], [x - z, y + z], w, col, { on: p.B, seed: 6 }); }, tick = (p, x, y, z, w, col) => p.path([[x - z, y], [x - z * .25, y + z * .8], [x + z * 1.1, y - z]], w, col, p.B);
 
   function teachers({ root, cv, s, w, geo, T, lang, leave }) {
     const bar = root.querySelector('.env__bar'), keys = !matchMedia('(pointer: coarse)').matches;
