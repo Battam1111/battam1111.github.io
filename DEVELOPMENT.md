@@ -123,7 +123,7 @@ keep their own look.
 - jekyll-minifier's CSS compression is off (`_config.yml`): cssminify2 strips the spaces `calc()` and `clamp()` need
   around `+`; Sass's `style: compressed` already minifies.
 - The home page's one-paragraph thesis is the `thesis` field of the front matter of `_pages/about.md` (three
-  languages in one string): set in the display face, its two bold words in `--hot`. Its Chinese and Japanese characters come
+  languages in one string): set in the display face, its bold words in `--hot`, its pieces (`thesis-line`) kept whole where the line wraps. Its Chinese and Japanese characters come
   from the heading subset, so `thesis` is in the class list of `tools/fonts/subset_cjk.py`.
 - Lines are few on purpose: a hairline opens each section of the home page and each year of the Publications
   page; rows and entries inside are separated by space alone.
