@@ -53,7 +53,7 @@
     best(f) { let b = 0, m = -1e9; for (let a = 0; a < A; a++) { const v = this.q(f, a) + this.r() * 1e-4; if (v > m) { m = v; b = a; } } return b; }
     spawn() { return { x: START, v: 0, act: -1, n: 0, got: 0, fresh: true, done: false, f: new Int32Array(TIL), g: new Int32Array(TIL), z: new Float32Array(FE * A), on: new Int32Array(FE * A), m: 0 }; }
     move(st, a) {
-      const s = this.at(this.s, st.x), h = Math.hypot(1, s), v = clamp(st.v + ((a - 1) * F - G * s / h - DRAG * st.v) * DT, -VMAX, VMAX); let x = st.x + v / h * DT; st.v = v;
+      const s = this.at(this.s, st.x), h = Math.sqrt(1 + s * s), v = clamp(st.v + ((a - 1) * F - G * s / h - DRAG * st.v) * DT, -VMAX, VMAX); let x = st.x + v / h * DT; st.v = v;
       if (x < .12) { x = .12; st.v = 0; } else if (x > LEN - .05) { x = LEN - .05; st.v = 0; }
       st.x = x; st.n++; st.done = x >= FLAG; st.hit = false; let r = -1;
       if (this.coin != null) { const d = Math.abs(x - this.coin); if (d < .22 && st.fresh) { r += COIN; st.fresh = false; st.hit = true; st.got++; } else if (d > .42) st.fresh = true; }
@@ -245,6 +245,9 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   // One event per page view in the visit counter: was the line redrawn, was the coin dropped, which film was opened.
   const told = new Set(), tell = name => { if (told.has(name)) return; told.add(name); try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) { /* no counter on this page */ } };
 
+  // The games (assets/js/games) are fetched when somebody asks for one: `src` names what they share and then the game itself.
+  const fetchGame = async (name, src) => { if (!window.LineGames?.[name]) await Promise.all(src.split(' ').filter(u => !window.GameKit || !u.includes('/kit.js')).map(u => new Promise((ok, no) => { const c = document.createElement('script'); c.async = false; c.src = u; c.onload = ok; c.onerror = no; document.head.append(c); }))); return window.LineGames[name]; };
+
   // ---------- Canvases ----------
   const NAMES = ['line', 'faint', 'body', 'eye', 'hot', 'agent', 'dark', 'paper', 'moss', 'leaf', 'shell', 'sun'], sheets = new Set(), todo = new Set(); let raf = 0;
   const next = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -260,13 +263,13 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   function tick(now) {
     raf = 0; if (!studio.ready()) { next(); return; } let any = false; const from = performance.now(); for (const s of todo) { todo.delete(s); if (!s.done) s.paint(); if (performance.now() - from > 6) break; } // the first drawing of each, a few per frame
     // A slow device draws fewer frames: drawing never takes more than a quarter of the time.
-    for (const s of sheets) if (s.live) { any = true; if (!s.t0) s.t0 = now; if (now - s.last >= Math.max(s.gap || 60, s.cost * 4)) { s.last = now; s.paint((now - s.t0) / 1000); } }
+    for (const s of sheets) if (s.live) { any = true; if (!s.t0) s.t0 = now; if (now - s.last >= Math.max(s.gap || 60, s.cost * (s.keen ? 1.6 : 4))) { s.last = now; s.paint((now - s.t0) / 1000); } } // keen: somebody is steering, so every frame counts
     if (todo.size || any && !document.hidden) next();
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) next(); });
   const redo = () => { for (const s of sheets) { s.tint(); s.paint(s.live ? (performance.now() - s.t0) / 1000 : 0); } };
   new MutationObserver(redo).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  window.LineKit.Sheet = Sheet; // figs.js draws the figures of an essay on these
+  Object.assign(window.LineKit, { Sheet, scene, puff, tell }); // figs.js draws the figures of an essay on these, and assets/js/games the games
 
   // ---------- A character on its stretch of the line: <canvas data-who="crowd">. Without a name, the line alone ----------
   const ACT = 2.2;
@@ -280,28 +283,42 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
     if (!('quiet' in cv.dataset)) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(go, 200 + 160 * (+cv.dataset.turn || 0)); } }, { threshold: .9 }).observe(cv);
   }
 
+  // ---------- The line as a world: the ground, the flag, the one who waits beside it, and the coin ----------
+  // lean(x) says which way somebody pushes from there: the strokes under the line lean that way.
+  function scene(p, S, G, w, t, o) {
+    const { LINE } = window, C = p.C, g = x => w.at(w.y, x), n = 160, P = [[-20, G.Y(g(0))]]; for (let i = 0; i <= n; i++) P.push([G.X(i / n * LINE.LEN), G.Y(g(i / n * LINE.LEN))]); P.push([S.W + 20, G.Y(g(LINE.LEN))]); p.path(P, G.small ? 4 : 5, C.line);
+    const m = G.small ? 24 : Math.round(G.cw / 23.6), L = G.low ? 9 : 12, D = G.low ? 10 : 13; for (let i = 0; i < m; i++) { const x = (i + .5) / m * 9.7 + .1, a = o.lean(x) * .85, X = G.X(x), Y = G.Y(g(x)) + D; p.bar([X - Math.sin(a) * L * .5, Y + (1 - Math.cos(a)) * L], [X + Math.sin(a) * L * .5, Y + L], 2.4, C.faint, { seed: i }); }
+    for (const [x0, d, y] of [[G.X(LINE.LEN) + 24, 34, g(LINE.LEN)], [G.X(0) - 24, -34, g(0)]]) for (let x = x0; x > 0 && x < S.W; x += d) p.bar([x + 4, G.Y(y) + D], [x - 4, G.Y(y) + D + 9], 2.4, C.faint, { seed: x });
+    const fx = G.X(LINE.FLAG), fy = G.Y(g(LINE.FLAG)), fh = G.small ? 40 : G.low ? 48 : 58, z = fh / 58, wv = Math.sin(t * 5) * 2; p.bar([fx, fy], [fx, fy - fh], 3.6, C.body, { seed: 4 }); p.fill([[fx + 1, fy - fh], [fx - 25 * z, fy - fh + 9 * z + wv], [fx + 1, fy - fh + 19 * z]], C.hot);
+    const hx = G.small ? 9.95 : 9.62; p.ren({ x: G.X(hx), y: G.Y(g(hx)), hop: o.hop || 0, h: G.small ? 44 : 62 * z, dir: -1, arms: o.glad ? .8 : 0, up: .95, look: [-1, o.glad ? .2 : .6], blink: (t % 3.4) < .1 && S.live, sq: o.sq || 1 });
+    if (w.coin != null) { const u = o.bounce < .45 ? Math.sin(o.bounce / .45 * Math.PI) : 0, cx = G.X(w.coin), cy = G.Y(g(w.coin)) - G.R - 20 - u * 16; p.dot(cx, cy, 12, C.sun); p.fill([[cx - 4, cy - 4], [cx + 4, cy - 4], [cx + 4, cy + 4], [cx - 4, cy + 4]], C.dark, p.B); }
+  }
+  // The breath of somebody who pushes.
+  function puff(p, x, y, R, push, t) { for (let i = 0; i < 3; i++) { const d = R + 5 + i * 6 + 3 * hash(Math.floor(t * 15) + i); p.bar([x - push * d, y + R * .5 - i * 4], [x - push * (d + 7), y + R * .5 - i * 4 + 2], 2.2, p.C.faint, { seed: i + 1 }); } }
+
   // ---------- The line as an environment: <… data-env> with a canvas, the words beside it and their strings ----------
   function env(root) {
-    const { LineWorld: World, LINE } = window, q = s => root.querySelector(s), cv = q('canvas'), box = q('[data-width]') || root, T = JSON.parse(q('script').textContent), say = q('[data-say]'), send = q('[data-do=share]');
+    const { LineWorld: World, LINE } = window, q = s => root.querySelector(s), cv = q('canvas'), box = q('[data-width]') || root, T = JSON.parse(q('script').textContent), say = q('[data-say]'), send = q('[data-do=share]'), door = q('[data-do=turn]');
     const w = new World(11), link = /[#&]ground=([\w-]{65})/.exec(location.hash); let given = !!link && 'shared' in root.dataset && w.unpack(link[1]), mine = false, ever = false, kind = 0;
     let st = w.spawn(), mode = 'try', since = 0, clock = 0, wins = 0, calm = 0, beat = 0, bounce = 9, hand = null, drew = false, hover = null, ghost = null, shown = '';
-    const geo = S => { const b = box.getBoundingClientRect(), c = cv.getBoundingClientRect(), cw = b.width, x0 = b.left - c.left, small = cw < 600, low = small || S.H < 230, foot = low ? 42 : 56, k = Math.min(cw / LINE.LEN * (small ? 1.62 : 1), (S.H - foot - (low ? 62 : 82)) / 1.22), base = S.H - foot; return { x0, cw, k, base, small, low, X: x => x0 + x / LINE.LEN * cw, Y: y => base - y * k }; };
+    let guest = null, met = false, me = [0, 0], eye = null; // guest: a game is on; met: the reader has seen the dot reach the flag; me: where the dot is drawn; eye: the pointer, when it is on the dot
+    const geo = S => { const b = box.getBoundingClientRect(), c = cv.getBoundingClientRect(), cw = b.width, x0 = b.left - c.left, small = cw < 600, low = small || S.H < 230, foot = low ? 42 : 56, k = Math.min(cw / LINE.LEN * (small ? 1.62 : 1), (S.H - foot - (low ? 62 : 82)) / 1.22), base = S.H - foot; return { x0, cw, k, base, small, low, R: small ? 11 : low ? 13 : 15, X: x => x0 + x / LINE.LEN * cw, Y: y => base - y * k }; };
     // What the paragraph says: the coin is there; and, once it really has gone astray, that it has.
     let said = 'plain'; const words = k => { if (k === said) return; said = k; const had = root.contains(document.activeElement) && document.activeElement.closest('[data-when]'); for (const p of root.querySelectorAll('[data-when]')) p.hidden = p.dataset.when !== k; if (had) q('[data-when]:not([hidden]) button').focus({ preventScroll: true }); };
     const text = () => {
-      const r = w.record(), good = r.n >= 10 && r.won >= .9 * r.n; if (r.won) ever = true; if (w.coin == null) words('plain'); else if (r.n >= 10 && r.coins >= 3 && r.won < .2 * r.n) words('bent'); else if (said !== 'bent') words('coin');
+      const r = w.record(), good = r.n >= 10 && r.won >= .9 * r.n; if (r.won) ever = true; if (w.coin == null) words('plain'); else if (r.n >= 10 && r.coins >= 3 && r.won < .2 * r.n) words('bent'); else if (said !== 'bent') words('coin'); if (said === 'bent') met = true;
       const key = !r.n ? given ? 'given' : 'first' : w.coin != null && r.coins >= 2 && r.won < .2 * r.n ? 'coin' : good && mine ? 'mine' : r.won ? 'some' : ever ? 'none' : 'never', s = T[key].replace('{n}', w.tries.toLocaleString()).replace('{k}', key === 'coin' ? Math.round(r.coins) : r.won).replace('{m}', r.n);
-      if (s !== shown) say.textContent = shown = s; if (send) send.hidden = !(good && mine);
+      if (s !== shown) say.textContent = shown = s; if (send) send.hidden = !(good && mine); if (door) door.hidden = !met;
     };
     const wake = () => { if (mode === 'rest') { mode = 'back'; since = 0; } wins = calm = 0; s.play(); };
     // Without motion: it has learned, and stands where that got it.
-    const settle = () => { w.practise(90000); st = w.spawn(); while (!w.step(st)); mode = 'rest'; text(); s.paint(); };
+    const settle = () => { w.practise(90000); st = w.spawn(); while (!w.step(st)); if (st.done) met = true; mode = 'rest'; text(); s.paint(); };
 
     function live(dt) { // the dot in sight lives at sixty steps a second; it practises out of sight, slowly at first
       clock += dt; since += dt; bounce += dt;
       if (ghost) { const x = Math.min(LINE.LEN, ghost.x + dt * LINE.LEN / .9); w.draw(ghost.x, w.at(ghost.y, ghost.x), x, w.at(ghost.y, x)); ghost.x = x; if (x >= LINE.LEN) ghost = null; }
       if (mode !== 'rest' && clock > 2) w.practise((60 + 520 * Math.min(1, clock / 6)) * dt * 30 | 0);
-      if (mode === 'try') for (let i = clamp(Math.round(dt * 60), 1, 5); i > 0; i--) { const over = w.step(st); if (st.hit) bounce = 0; if (over) { since = 0; if (st.done) { wins++; mode = 'cheer'; } else { if (w.coin != null) calm++; mode = calm >= 2 ? 'rest' : 'back'; } break; } }
+      if (mode === 'try') for (let i = clamp(Math.round(dt * 60), 1, 5); i > 0; i--) { const over = w.step(st); if (st.hit) bounce = 0; if (over) { since = 0; if (st.done) { wins++; met = true; mode = 'cheer'; } else { if (w.coin != null) calm++; mode = calm >= 2 ? 'rest' : 'back'; } break; } }
       else if (mode === 'cheer' && since > .9) { mode = wins >= 3 ? 'rest' : 'back'; since = 0; }
       else if (mode === 'back' && since > .55) { st = w.spawn(); mode = 'try'; since = 0; }
       if (++beat % 6 === 0) text(); if (mode === 'rest' && !hand && !ghost && since > .3) s.stop();
@@ -309,28 +326,24 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
 
     const s = new Sheet(cv, (p, t, S) => {
       const q = S.live ? Math.min(.08, t - (S.prev ?? t)) : 0; S.prev = t; if (S.live) live(q || 1 / 30);
-      const C = p.C, G = geo(S), g = x => w.at(w.y, x), R = G.small ? 11 : G.low ? 13 : 15, n = 160, P = [[-20, G.Y(g(0))]]; for (let i = 0; i <= n; i++) P.push([G.X(i / n * LINE.LEN), G.Y(g(i / n * LINE.LEN))]); P.push([S.W + 20, G.Y(g(LINE.LEN))]); p.path(P, G.small ? 4 : 5, C.line);
-      // The strokes under the line lean the way it has learned to push from there.
-      const m = G.small ? 24 : Math.round(G.cw / 23.6), L = G.low ? 9 : 12, D = G.low ? 10 : 13; for (let i = 0; i < m; i++) { const x = (i + .5) / m * 9.7 + .1, a = w.lean(x) * .85, X = G.X(x), Y = G.Y(g(x)) + D; p.bar([X - Math.sin(a) * L * .5, Y + (1 - Math.cos(a)) * L], [X + Math.sin(a) * L * .5, Y + L], 2.4, C.faint, { seed: i }); }
-      for (const [x0, d, y] of [[G.X(LINE.LEN) + 24, 34, g(LINE.LEN)], [G.X(0) - 24, -34, g(0)]]) for (let x = x0; x > 0 && x < S.W; x += d) p.bar([x + 4, G.Y(y) + D], [x - 4, G.Y(y) + D + 9], 2.4, C.faint, { seed: x });
-      // The flag, and someone waiting beside it.
-      const fx = G.X(LINE.FLAG), fy = G.Y(g(LINE.FLAG)), fh = G.small ? 40 : G.low ? 48 : 58, z = fh / 58, wv = Math.sin(t * 5) * 2; p.bar([fx, fy], [fx, fy - fh], 3.6, C.body, { seed: 4 }); p.fill([[fx + 1, fy - fh], [fx - 25 * z, fy - fh + 9 * z + wv], [fx + 1, fy - fh + 19 * z]], C.hot);
-      const hx = Math.min(LINE.LEN - .1, 9.62), glad = mode === 'cheer' || mode === 'rest' && st.done, hop = mode === 'cheer' ? Math.abs(Math.sin(since * 9)) * 8 : 0; p.ren({ x: G.X(hx), y: G.Y(g(hx)), hop, h: G.small ? 44 : 62 * z, dir: -1, arms: glad ? .8 : 0, up: .95, look: [-1, glad ? .2 : .6], blink: (t % 3.4) < .1 && S.live, sq: calm && !st.done ? .9 : 1 });
-      if (w.coin != null) { const u = bounce < .45 ? Math.sin(bounce / .45 * Math.PI) : 0, cx = G.X(w.coin), cy = G.Y(g(w.coin)) - R - 20 - u * 16; p.dot(cx, cy, 12, C.sun); p.fill([[cx - 4, cy - 4], [cx + 4, cy - 4], [cx + 4, cy + 4], [cx - 4, cy + 4]], C.dark, p.B); }
+      const G = geo(S), g = x => w.at(w.y, x), R = G.R, glad = mode === 'cheer' || mode === 'rest' && st.done;
+      scene(p, S, G, w, t, { lean: x => w.lean(x), glad, hop: mode === 'cheer' ? Math.abs(Math.sin(since * 9)) * 8 : 0, sq: calm && !st.done ? .9 : 1, bounce });
       // The agent. Its breath shows which way it pushes.
       let x = st.x, y = g(x), lift = 0; if (mode === 'back') { const u = io(seg(since, .08, .55)); x = lerp(st.x, LINE.START, u); y = lerp(g(st.x), g(LINE.START), u); lift = 70 * Math.sin(Math.PI * u); } if (mode === 'cheer') lift = Math.abs(Math.sin(since * 9 + .6)) * 12;
       const an = Math.atan(w.at(w.s, x) * G.k / (G.cw / LINE.LEN)), ax = G.X(x) - Math.sin(an) * R * (mode === 'try' ? 1 : .4), ay = G.Y(y) - Math.cos(an) * R - 1 - lift, push = mode === 'try' && st.act >= 0 ? st.act - 1 : 0;
-      if (push && S.live) for (let i = 0; i < 3; i++) { const d = R + 5 + i * 6 + 3 * hash(Math.floor(t * 15) + i); p.bar([ax - push * d, ay + R * .5 - i * 4], [ax - push * (d + 7), ay + R * .5 - i * 4 + 2], 2.2, C.faint, { seed: i + 1 }); }
-      p.agent(ax, ay, R, { look: mode === 'try' ? [push || clamp(st.v, -1, 1), -.15] : glad ? [.7, -.2] : [0, 0], blink: (t % 2.9) < .1 && S.live });
+      if (push && S.live) puff(p, ax, ay, R, push, t); me = [ax, ay];
+      p.agent(ax, ay, R, { look: eye ? [clamp((eye[0] - ax) / R, -1, 1), clamp((eye[1] - ay) / R, -1, 1)] : mode === 'try' ? [push || clamp(st.v, -1, 1), -.15] : glad ? [.7, -.2] : [0, 0], blink: (t % 2.9) < .1 && S.live });
       // The crayon: in the reader's hand, in ours when it redraws by itself, or resting on the line under the pointer.
       if (hand) p.stick(hand[2], hand[3]); else if (ghost) p.stick(G.X(ghost.x), G.Y(w.at(ghost.y, ghost.x))); else if (hover != null) { const v = clamp((hover - G.x0) / G.cw * LINE.LEN, 0, LINE.LEN); p.stick(G.X(v), G.Y(g(v)) - 3); }
     }); s.gap = 30;
 
     // Drawing with a mouse, a pen or a finger (sideways; up and down still scrolls the page).
     const at = e => { const b = cv.getBoundingClientRect(), G = geo(s), X = e.clientX - b.left, Y = clamp(e.clientY - b.top, 8, s.H - 14); return [clamp((X - G.x0) / G.cw * LINE.LEN, 0, LINE.LEN), (G.base - Y) / G.k, clamp(X, G.x0, G.x0 + G.cw), Y]; }, look = () => { if (!s.live) s.paint((performance.now() - s.t0) / 1000); };
-    cv.addEventListener('pointerdown', e => { if (e.button) return; cv.setPointerCapture(e.pointerId); hand = at(e); drew = false; ghost = null; if (still.matches) look(); else wake(); });
-    cv.addEventListener('pointermove', e => { hover = e.pointerType === 'mouse' ? e.clientX - cv.getBoundingClientRect().left : null; if (hand) { const n = at(e); if (Math.abs(n[0] - hand[0]) > .02 || Math.abs(n[1] - hand[1]) > .02) { w.draw(hand[0], hand[1], n[0], n[1]); hand = n; if (!drew) { drew = mine = true; given = ever = false; tell('line-draw'); } } if (!still.matches) wake(); } look(); });
-    for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { hand = null; if (still.matches && drew) settle(); else look(); }); cv.addEventListener('pointerleave', () => { hover = null; look(); });
+    // Is the pointer on the dot itself? A press there, without drawing, takes its place (the game "your turn").
+    let tap = false; const on = e => { const b = cv.getBoundingClientRect(), P = [e.clientX - b.left, e.clientY - b.top]; return door && door.isConnected && Math.hypot(P[0] - me[0], P[1] - me[1]) < geo(s).R + (e.pointerType === 'mouse' ? 7 : 14) ? P : null; };
+    cv.addEventListener('pointerdown', e => { if (guest || e.button) return; tap = !!on(e); cv.setPointerCapture(e.pointerId); hand = at(e); drew = false; ghost = null; if (still.matches) look(); else wake(); });
+    cv.addEventListener('pointermove', e => { if (guest) return; eye = !hand && e.pointerType === 'mouse' ? on(e) : null; cv.style.cursor = eye ? 'pointer' : ''; hover = !eye && e.pointerType === 'mouse' ? e.clientX - cv.getBoundingClientRect().left : null; if (hand) { const n = at(e); if (Math.abs(n[0] - hand[0]) > .02 || Math.abs(n[1] - hand[1]) > .02) { w.draw(hand[0], hand[1], n[0], n[1]); hand = n; if (!drew) { drew = mine = true; given = ever = false; tell('line-draw'); } } if (!still.matches) wake(); } look(); });
+    for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { if (guest) return; hand = null; if (n === 'pointerup' && tap && !drew) DO.turn(); else if (still.matches && drew) settle(); else look(); }); cv.addEventListener('pointerleave', () => { if (guest) return; hover = eye = null; look(); });
 
     // The words are the controls.
     const DO = {
@@ -340,13 +353,33 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
       over() { w.forget(); st = w.spawn(); mode = 'try'; clock = 0; ever = false; },
       how(b) { const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); q('[data-how]').hidden = !on; },
       async share(b) { const u = new URL(location.href); u.hash = 'ground=' + w.pack(); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: document.title, url: u.href }); else { await navigator.clipboard.writeText(u.href); b.textContent = T.copied; setTimeout(() => { b.textContent = T.share; }, 2400); } tell('line-share'); } catch (e) { /* the reader closed the sheet */ } },
+      // The reader takes the dot's place. The game arrives when it is asked for, and draws on this canvas until it is put away.
+      turn() { if (door && door.isConnected) enter('turn', door); },
     };
+    // A game takes the line over: it arrives when it is asked for, and draws on this canvas until it is put away. `way` is the
+    // button or the link that leads to it and knows where it is; a game that shuts takes that away too.
+    async function enter(name, way, link) {
+      if (guest || !way) return; guest = {}; hand = ghost = hover = eye = null; cv.style.cursor = ''; let play; try { play = await fetchGame(name, way.dataset.src); } catch (e) { guest = null; return; }
+      const paint = s.draw, gap = s.gap; tell('play-' + name); guest = root.game = play({ root, cv, s, w, geo, T: T[name], lang: document.documentElement.lang, link, leave(shut) { guest = null; s.draw = paint; s.gap = gap; s.keen = false; s.prev = undefined; if (still.matches) { s.stop(); s.paint(); } else wake(); if (shut) way.remove(); else if (root.contains(way)) way.focus({ preventScroll: true }); } });
+    }
     root.addEventListener('click', e => {
-      const b = e.target.closest('button[data-do]'); if (!b) return; const d = b.dataset.do; DO[d](b); if (d === 'how' || d === 'share') return; if (still.matches) settle(); else { text(); wake(); }
+      const b = e.target.closest('button[data-do]'); if (!b) return; const d = b.dataset.do; DO[d](b); if (d === 'how' || d === 'share' || d === 'turn') return; if (still.matches) settle(); else { text(); wake(); }
     });
-    root.world = w; if (still.matches) { settle(); return; } text();
+    root.world = w; if (still.matches) settle(); else text();
+    // On the home page the paper cards lead here too (<a data-try="whose">), and an address that ends in #turn or #whose, with or without something in it.
+    if ('shared' in root.dataset) {
+      document.addEventListener('click', e => { const a = e.target.closest('a[data-try]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); guest?.close?.(); enter(a.dataset.try, a); });
+      const ask = /[#&](turn|whose)(?:=([\w-]+))?/.exec(location.hash); if (ask) enter(ask[1], ask[1] === 'turn' ? door : document.querySelector(`a[data-try="${ask[1]}"]`), ask[2]);
+    }
     // It lives while it is in view; back in view after a rest, it has another go.
-    let seen = false; new IntersectionObserver(e => { if (!e[0].isIntersecting) { s.stop(); return; } if (seen && mode === 'rest') { mode = 'back'; since = 0; wins = calm = 0; } seen = true; s.prev = undefined; s.play(); }, { threshold: .35 }).observe(cv);
+    let seen = false; new IntersectionObserver(e => { if (!e[0].isIntersecting) { s.stop(); return; } if (still.matches && !guest) return; if (seen && mode === 'rest') { mode = 'back'; since = 0; wins = calm = 0; } seen = true; s.prev = undefined; s.play(); }, { threshold: .35 }).observe(cv);
+  }
+
+  // ---------- The character at the head of an essay may be the way into a game (_data/games.yml): <button data-game="treat"> over it ----------
+  function door(b) {
+    const head = b.closest('.stand'), name = b.dataset.game, T = JSON.parse(head.querySelector('script').textContent); let on = false;
+    const open = async link => { if (on) return; on = true; try { const play = await fetchGame(name, b.dataset.src); tell('play-' + name); head.game = play({ head, T, lang: document.documentElement.lang, link, leave(shut) { on = false; if (shut) b.remove(); else b.focus({ preventScroll: true }); } }); } catch (e) { on = false; } };
+    b.addEventListener('click', () => open()); const ask = new RegExp(`[#&]${name}(?:=([\\w-]+))?(?![\\w=-])`).exec(location.hash); if (ask) open(ask[1]);
   }
 
   // ---------- Films: <a data-film="c3" href="….mp4"> opens it here, with the whole cast underneath to pick another ----------
@@ -381,7 +414,7 @@ void main(){ vec2 px=gl_FragCoord.xy; px.y=uRes.y-px.y; vec4 a=cray(uA,px,2.6,.9
   addEventListener('pageswap', e => { if (e.activation) carry(cell(essay(e.activation.entry.url)) || stand(), e.viewTransition); });
   addEventListener('pagereveal', e => { const from = window.navigation?.activation?.from; carry(stand() || from && cell(essay(from.url)), e.viewTransition); });
 
-  const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); cinema(); };
+  const start = () => { beside(); addEventListener('load', beside); addEventListener('resize', beside); document.querySelectorAll('canvas[data-who], canvas[data-line]').forEach(cast); document.querySelectorAll('[data-env]').forEach(env); document.querySelectorAll('[data-game]').forEach(door); cinema(); };
   // On the first page of a visit the words come first and the drawings after them; from page to page the character has
   // to be there at once. A busy machine may never be idle, so the wait has an end.
   if (document.readyState === 'complete' || document.referrer.startsWith(location.origin + '/')) start(); else addEventListener('load', () => window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start));
