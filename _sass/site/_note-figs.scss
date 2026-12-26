@@ -5,7 +5,7 @@
 /* A chart, laid out by the browser. The page says a place in the units of the chart (--x of --of along, --y of --high up),
    and here it becomes a percentage of the plot, so the chart fits any width with no script. These are its plain shapes, in
    the colours of the drawing that goes over them. */
-.ch { display:grid; grid-template-columns:auto auto minmax(0,1fr); font-size:11px; line-height:14px; color:var(--ink-3); }
+.ch { display:grid; grid-template-columns:auto auto minmax(0,1fr); padding-right:6px; font-size:11px; line-height:14px; color:var(--ink-3); }
 .ch b { font-size:12px; font-weight:500; color:var(--ink-2); }
 .ch-key, .ch-plot, .ch-xs, .ch-foot { grid-column:-2; }
 .ch-key { margin:0 0 12px; padding:0; list-style:none; font-size:12px; line-height:15px; color:var(--ink-2); }

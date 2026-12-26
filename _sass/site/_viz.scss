@@ -162,6 +162,11 @@
       width: 10.5rem;
       pointer-events: none;
 
+      // Its place, under the line at the head of the essay, is measured (beside() in line.js); until then it is not shown.
+      &:not([style]) {
+        visibility: hidden;
+      }
+
       ol {
         position: sticky;
         top: calc(var(--header-h) + var(--space-7));

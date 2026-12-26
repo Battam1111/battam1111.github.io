@@ -22,9 +22,10 @@
   FIG[9] = FIG[6].map(k => k.map(([x, y]) => [.58 - x, 1 - y]));
   const WIDE = { 1: .5, ',': .24, '.': .34, '−': .68, '+': .74, '=': .74, '%': .94 }, soft = new Map();
   const round = k => { if (k.length < 4) return k; if (!soft.has(k)) { let P = k; for (let n = 0; n < 2; n++) P = [P[0], ...P.slice(1).flatMap((b, i) => { const a = P[i]; return [[a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]]; }), P[P.length - 1]]; soft.set(k, P); } return soft.get(k); };
-  // The string s, centred at x, its foot at y, h high; and how wide that is.
-  const step = c => WIDE[c] || .76, wide = (s, h) => ([...s].reduce((n, c) => n + step(c), 0) - .18) * h;
-  const write = (p, s, x, y, h, col, on = h < 24 ? p.B : p.A) => { x -= wide(s, h) / 2; for (const c of s) { for (const k of FIG[c] || []) p.path(round(k).map(q => [x + q[0] * h, y + (q[1] - 1) * h]), h * .14, col, on); x += step(c) * h; } };
+  // The string s, centred at x, its foot at y, h high; and how wide that is. A number that runs is written `even`, every
+  // figure as wide as the others, or it would jump from side to side at each 1.
+  const step = (c, even) => even && c === '1' ? .76 : WIDE[c] || .76, wide = (s, h, even) => ([...s].reduce((n, c) => n + step(c, even), 0) - .18) * h;
+  const write = (p, s, x, y, h, col, on = h < 24 ? p.B : p.A, even = false) => { x -= wide(s, h, even) / 2; for (const c of s) { const o = even && c === '1' ? .13 : 0; for (const k of FIG[c] || []) p.path(round(k).map(q => [x + (q[0] + o) * h, y + (q[1] - 1) * h]), h * .14, col, on); x += step(c, even) * h; } };
   // Wrong and right, z from the middle to the edge.
   const cross = (p, x, y, z, w, col) => { p.bar([x - z, y - z], [x + z, y + z], w, col, { on: p.B, seed: 3 }); p.bar([x + z, y - z], [x - z, y + z], w, col, { on: p.B, seed: 6 }); }, tick = (p, x, y, z, w, col) => p.path([[x - z, y], [x - z * .25, y + z * .8], [x + z * 1.1, y - z]], w, col, p.B);
   const arrow = (p, x, y, d, z, w, col) => { p.bar([x - d * z, y], [x + d * z * .8, y], w, col, { on: p.B, seed: 3 }); for (const k of [-1, 1]) p.bar([x + d * z * .16, y + k * z * .72], [x + d * z, y], w, col, { on: p.B, seed: k + 5 }); };
