@@ -1,6 +1,7 @@
-"""Stops a build whose pages carry one of six faults: a link with nothing in it, an opening quotation mark turned the
+"""Stops a build whose pages carry one of seven faults: a link with nothing in it, an opening quotation mark turned the
 wrong way (both have been live before), a share card that is not there, a film whose length is not the one shown, a
-Japanese title that Safari would break inside a word, and what makes a page slow.
+Japanese title that Safari would break inside a word, what makes a page slow, and a page that does not tell search
+engines whose it is.
 
 1. Empty links. A template reads a handle or an address from _config.yml or _data. When the key is not there the link still
 renders, as "mailto:", "https://github.com/", "https://x.com/" or "https://scholar.google.com/citations?user=".
@@ -35,9 +36,14 @@ libraries); an animation without an end in a stylesheet (it wakes the page at ev
 stylesheet that holds up the first screen (tools/finish.py writes it into the page); a film without its small covers
 (tools/finish.py makes them of its cover); a home page that needs more than HOME_KB for its first screens.
 
+7. Whose page it is. Search engines and assistants read it from the application/ld+json block of _includes/metadata.liquid;
+nobody sees it on the page, so a broken one would stay. What counts: no block, one that is not JSON, one of the wrong
+kind for its page (KINDS), or a value with nothing in it (a key of _config.yml that went away).
+
 Usage: python tools/check_site.py <built site dir>     (one line per finding; exit 1 if there is any)
 """
 import gzip
+import json
 import pathlib
 import re
 import struct
@@ -128,6 +134,31 @@ def unbroken_title(html: str) -> str:
 
 
 HOME_KB = 200
+HOMES = ("index.html", "zh/index.html", "ja/index.html")
+KINDS = ((r"(zh/|ja/)?index\.html", ["WebSite", "ProfilePage"]), (r"(zh/|ja/)?blog/\d{4}/[^/]+/index\.html", ["BlogPosting"]),
+         (r".*", ["WebPage"]))
+
+
+def empty_values(x, at: str = ""):
+    if x in (None, "", [], {}):
+        yield at
+    elif isinstance(x, (dict, list)):
+        for key, value in x.items() if isinstance(x, dict) else enumerate(x):
+            yield from empty_values(value, f"{at}.{key}".lstrip("."))
+
+
+def unnamed(name: str, html: str) -> str:
+    """What is wrong with the block that says whose page this is (the seventh fault); empty when it is right."""
+    block = re.search(r'<script type="?application/ld\+json"?>(.*?)</script>', html, re.S)
+    if not block:
+        return "nothing tells search engines whose page this is"
+    try:
+        says = json.loads(block[1])
+    except ValueError as e:
+        return f"what search engines read about this page is broken: {e}"
+    kinds, due = [part["@type"] for part in says.get("@graph", [says])], next(k for p, k in KINDS if re.fullmatch(p, name))
+    empty = ", ".join(empty_values(says))
+    return f"search engines read {kinds} here, not {due}" if kinds != due else f"search engines read nothing for {empty}" if empty else ""
 
 
 def slow(root: pathlib.Path, name: str, html: str):
@@ -143,7 +174,7 @@ def slow(root: pathlib.Path, name: str, html: str):
     for cover in set(re.findall(r'"?(/assets/video/[^"\s>]+-(?:180|540)\.webp)', html)):
         if not (root / cover[1:]).is_file():
             yield f"no small cover {cover}: is the cover it is made of there, {re.sub(r'-[0-9]+[.]webp$', '.jpg', cover)}?"
-    if name in ("index.html", "zh/index.html", "ja/index.html"):
+    if name in HOMES:
         faces = re.findall(r"@font-face\{[^}]*?(/assets/fonts/[\w.-]+)", html)
         scripts = re.findall(r'<script[^>]*\ssrc="?(/assets/js/[^"?\s>]+)', html)
         kb = sum(len(gzip.compress(data)) for data in [html.encode(), *((root / f[1:]).read_bytes() for f in scripts + faces)]) / 1024
@@ -160,7 +191,7 @@ def main() -> int:
     if not pages:
         print(f"no pages under {root}", file=sys.stderr)
         return 2
-    links = quotes = cards = lengths = titles = slows = 0
+    links = quotes = cards = lengths = titles = slows = nameless = 0
     films = {}
     for page in pages:
         html = page.read_text(encoding="utf-8", errors="replace")
@@ -191,8 +222,12 @@ def main() -> int:
         for why in slow(root, name, html):
             print(f"{name}: {why}")
             slows += 1
-    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} Japanese titles without their breaks, {slows} things that make a page slow")
-    return 1 if links or quotes or cards or lengths or titles or slows else 0
+        why = unnamed(name, html)
+        if why:
+            print(f"{name}: {why}")
+            nameless += 1
+    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} Japanese titles without their breaks, {slows} things that make a page slow, {nameless} that do not say whose they are")
+    return 1 if links or quotes or cards or lengths or titles or slows or nameless else 0
 
 
 if __name__ == "__main__":

@@ -101,7 +101,8 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `_includes/metadata.liquid` | SEO: absolute-URL OpenGraph, `summary_large_image` Twitter card, a share card found by the page's name (`assets/og/<slug>.<lang>.jpg`), homepage **Person** JSON-LD (affiliation/alumniOf/jobTitle/knowsAbout/sameAs), per-page and per-language titles and descriptions. |
 | `_plugins/read-time.rb` | The minutes an essay takes to read, counted before anything is rendered, so every page shows the same number. |
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
-| `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). |
+| `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). The build also serves it as `pages.xml`, and as the plain list `pages.txt`: Google never managed to read `/sitemap.xml` here (`tools/addresses.py`). |
+| `tools/moved.tsv` | The addresses this site once had and where their content is now, one per line; the build makes a page at each that leads there (`tools/addresses.py`). Give a page another address, or take one away: add a line. |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
 | `_data/socials.yml` | Email, ORCID, Scholar, GitHub, X. |
 | `_bibliography/papers.bib` | Real publications. |
@@ -416,8 +417,9 @@ Most names in this repo are not ours to choose. What fixes each of them:
   it finds at the top, so the MIT text of al-folio is in `LICENSES/` (until 2026-12-27 it stood at the top, and
   everything here passed for MIT); `LICENSE.md` says which files are under which license. Whatever is added from somebody
   else goes into `assets/LICENSES.md`; the notice at the head of our scripts is put there by `tools/finish.py`.
-- **Crawlers**: `robots.txt`, `sitemap.xml`, and `b7d3bf4ebb505c273f1876f024b317a2.txt` (the IndexNow key: the file
-  has to carry the key as its name).
+- **Crawlers**: `robots.txt`, `sitemap.xml`, its copies `pages.xml` and `pages.txt` (the names given to Google), and
+  `b7d3bf4ebb505c273f1876f024b317a2.txt` (the IndexNow key: the file has to carry the key as its name).
+- **Old addresses**: every address in `tools/moved.tsv`. Search engines and assistants keep old copies for months.
 - **Readers' links**: everything under `assets/` is served at that path, and other sites link to some of it
   (`assets/pdf/cv.pdf`, `assets/img/og-card.png`, the films under `assets/video/`). A file there keeps its name once
   it has been live: `og-card.png` was the share card of every page until 2026-12-26 and now holds the home page's card. The figures of a note live in `_includes/figs/<the note's slug>/`, named after the note.

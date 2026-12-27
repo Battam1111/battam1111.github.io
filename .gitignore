@@ -12,6 +12,7 @@ assets/libs/
 assets/rendercv/rendercv_output/*.typ
 _version.yml
 node_modules/
+__pycache__/
 vendor
 # tools/ holds the CV->PDF pipeline SOURCE (tools/cv/{cv.html,cv.css,build_cv.py}), which IS tracked.
 # Everything else under tools/ is local dev scratch (version screenshots, verify logs, snapshot

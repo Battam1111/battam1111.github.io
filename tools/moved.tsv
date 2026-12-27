@@ -1,0 +1,35 @@
+# Addresses this site once had (old, tab, where its content is now). tools/addresses.py makes the pages that lead there.
+# Left out: the sample pages of the template the site began with, which never said anything of ours.
+/tools/cv/cv.html	/
+/projects/	/
+/blog/2026/the-helpers-a-model-trains-with/	/blog/2026/making-the-environment-trainable/
+/blog/2026/why-environment-centric-ai/	/blog/2026/why-measurement-comes-first/
+/blog/rlhf-philosophy/	/blog/
+/blog/cot-distillation/	/blog/
+/blog/embodied-cognition/	/blog/
+/blog/2026/	/blog/
+/blog/page/2/	/blog/
+/zh/blog/page/2/	/zh/blog/
+/ja/blog/page/2/	/ja/blog/
+/blog/category/research/	/blog/
+/blog/tag/credit/	/blog/
+/blog/tag/environment-centric-ai/	/blog/
+/blog/tag/framing/	/blog/
+/blog/tag/measurement/	/blog/
+/blog/tag/research/	/blog/
+/blog/tag/roadmap/	/blog/
+/blog/tag/training-environments/	/blog/
+/news/2024-10-09-emnlp/	/news/
+/news/2025-01-15-naacl/	/news/
+/news/2025-05-15-acl-findings/	/news/
+/news/2025-05-22-latent-cot-survey/	/news/
+/news/2026-03-06-c3-v1/	/news/
+/news/2026-03-06-c3/	/news/
+/news/2026-05-08-c3-v2/	/news/
+/news/2026-05-22-micro-fund-shortlist/	/news/
+/news/2026-06-24-confirmation/	/news/
+/news/2026-08-20-emnlp-findings-survey/	/news/
+/news/2026-09-24-neurips-fastdsac/	/news/
+/news/2026-09-26-action-shaping-c3-v3/	/news/
+/news/2026-09-26-action-shaping/	/news/
+/news/2026-09-28-msra-internship/	/news/

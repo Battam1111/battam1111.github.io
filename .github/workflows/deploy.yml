@@ -71,6 +71,11 @@ jobs:
           fail: true
           args: --offline --root-dir ${{ github.workspace }}/_site --index-files index.html --no-progress '_site/**/*.html'
 
+      # Pages that lead from addresses this site once had to where their content is now, and the list of pages under the
+      # name Google reads (tools/addresses.py says why). Last, so the checks above judge the pages of the site alone.
+      - name: Old addresses and the list of pages 🧾
+        run: python tools/addresses.py _site
+
       # In the private preview repo the built site only goes to the branch "built", from where the preview script fetches
       # it: git sends what has changed since the last preview, so it is there in seconds (an artifact of the whole site
       # took a minute and a half to come down). The two steps after this one run in the public repo alone.
