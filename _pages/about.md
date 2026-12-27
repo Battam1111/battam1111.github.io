@@ -131,10 +131,12 @@ open_source:
 
 social: true
 
-# News on the home page: milestones only (essays have their own block), the latest five.
+# News on the home page: milestones only (essays have their own block), the latest first. `limit` is how many there are to
+# choose from: beside Open Source the column shows as many whole items as that list is tall, and with nothing beside it
+# (a narrow screen) the first five. _sass/site/_pages.scss does the fitting; there is no number to keep in step.
 announcements:
   enabled: true
-  limit: 5
+  limit: 12
 ---
 
 <div lang="en" markdown="1">

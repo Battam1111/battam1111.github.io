@@ -258,6 +258,24 @@
   );
   onScroll();
 
+  // Beside Open Source the news shows as many items as that list is tall (_sass/site/_pages.scss does it, without a script).
+  // The ones that do not fit stand outside the box, out of sight; here they are put out of reach of the keyboard and of a
+  // screen reader as well.
+  var news = document.querySelector(".home-two .timeline");
+  if (news && window.IntersectionObserver) {
+    var fits = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          e.target.inert = e.intersectionRatio < 0.5;
+        });
+      },
+      { root: news, threshold: 0.5 }
+    );
+    [].forEach.call(news.children, function (item) {
+      fits.observe(item);
+    });
+  }
+
   // Footer visit counter: GoatCounter's public total as plain text, asked for when the reader comes near the footer; it
   // stays hidden if the fetch fails.
   var counter = document.querySelector(".visit-counter[data-vc-source]");

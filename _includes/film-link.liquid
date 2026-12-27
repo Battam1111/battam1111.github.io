@@ -3,4 +3,4 @@
   Without the script it is a plain link to the file.
 {%- endcomment -%}
 {%- assign film_words = site.data.words[site.active_lang] -%}
-<a data-film="{{ include.slug }}" href="{% include film-href.liquid film=include.slug %}">{{ film_words.film }} {% include film-length.liquid slug=include.slug %}</a>
+<a class="film-link" data-film="{{ include.slug }}" href="{% include film-href.liquid film=include.slug %}">{{ film_words.film }} {% include film-length.liquid slug=include.slug %}</a>

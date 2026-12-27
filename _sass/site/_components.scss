@@ -48,6 +48,11 @@
     }
   }
 
+  // The link that opens a film from a line of text: the word and the length stay on one line.
+  .film-link {
+    white-space: nowrap;
+  }
+
   // ---------- Dated rows: news, teaching, reviewing ----------
   .timeline {
     padding: 0;

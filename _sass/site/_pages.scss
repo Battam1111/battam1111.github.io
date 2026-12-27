@@ -279,9 +279,12 @@
   }
 
   .label-rows--code {
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-4);
+
     li {
       display: block;
-      margin-bottom: var(--space-4);
       padding: 0;
     }
 
@@ -464,17 +467,15 @@
     margin-bottom: var(--space-3);
   }
 
-  // ---------- Home: news and open source, side by side ----------
-  // News is a date rail and, at the right, text a step smaller than the body; a repository is its name and, under it,
-  // what it is.
-  .home-two {
+  // ---------- Home: news beside open source, teaching beside reviewing ----------
+  // Each pair is two lists that have nothing to do with each other, so which of them is longer must not show. The columns
+  // are those of the paper cards above. Where there is room for two, the headings share one row and the lists the next, and
+  // both lists end on the same line, whatever the language, the width and the number of items.
+  .home-two,
+  .teaching-service {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    column-gap: var(--space-8);
-
-    .section-title {
-      margin-bottom: var(--space-5);
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
 
     .timeline__item {
       grid-template-columns: 7.5rem minmax(0, 1fr);
@@ -484,6 +485,74 @@
     .timeline__body {
       font-size: 0.9375rem;
       line-height: 1.55;
+    }
+  }
+
+  .home-two .section-title {
+    margin-bottom: var(--space-5);
+  }
+
+  .teaching-service .timeline__item {
+    padding-block: 6px;
+  }
+
+  @media (min-width: 880px) {
+    // The dates take the room the language needs for them; the two pairs share it, so their text starts on the same lines.
+    :root:lang(zh) :is(.home-two, .teaching-service),
+    :root:lang(ja) :is(.home-two, .teaching-service) {
+      --date: 7.25rem;
+    }
+
+    .home-two,
+    .teaching-service {
+      grid-template-rows: auto 1fr;
+
+      > * {
+        display: grid;
+        grid-row: 1 / 3;
+        grid-template-rows: auto 1fr;
+        grid-template-rows: subgrid;
+      }
+
+      // The shorter list shares out the room it has left between its items.
+      .timeline,
+      .label-rows {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .timeline {
+        row-gap: var(--space-3);
+      }
+
+      .timeline__item {
+        grid-template-columns: var(--date, 5.5rem) minmax(0, 1fr);
+        padding: 0;
+      }
+    }
+
+    // News shows as many items as the list beside it is tall, whole ones only. Its list is out of the flow, so it never
+    // makes the row taller; an item that does not fit goes on to a second column, beside the box, and is cut off there
+    // (assets/js/site.js puts it out of reach too). The gap is the least there may be, a little under that of the other list,
+    // so that an item which nearly fits still gets in. How many there are to choose from: `announcements` in _pages/about.md.
+    .home-two .news {
+      position: relative;
+      min-height: 20rem;
+    }
+
+    .home-two .timeline {
+      position: absolute;
+      inset: 0;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 0.625rem var(--space-7);
+      overflow: clip;
+    }
+
+    .home-two .timeline__item {
+      flex: none;
+      width: 100%;
     }
   }
 
@@ -556,24 +625,8 @@
     border-top: 0;
   }
 
-  // Teaching at the left, reviewing at the right: the least read section takes one row of the page, not a screen.
-  .teaching-service {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    column-gap: var(--space-8);
-
-    .timeline__item {
-      grid-template-columns: 7.5rem minmax(0, 1fr);
-      column-gap: var(--space-4);
-      padding-block: 6px;
-    }
-
-    .timeline__body {
-      font-size: 0.9375rem;
-      line-height: 1.55;
-    }
-  }
-
+  // Teaching beside reviewing (the columns are above, with those of news): the least read section takes one row of the page,
+  // not a screen.
   .teaching-service .ts-sub {
     margin: 0 0 var(--space-3);
     font-size: var(--step-1);
@@ -686,6 +739,11 @@
     .teaching-service {
       grid-template-columns: minmax(0, 1fr);
       row-gap: var(--space-7);
+    }
+
+    // With nothing beside it, news keeps to the latest five.
+    .home-two .timeline__item:nth-child(n + 6) {
+      display: none;
     }
   }
 
