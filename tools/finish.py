@@ -89,6 +89,14 @@ def cut(source, chars, features, axes=None):
         font.flavor, whole = None, io.BytesIO()
         font.save(whole)
         font = TTFont(io.BytesIO(whole.getvalue()))
+    # Figures of one width are for the figures. The feature of Inter also widens the space, the hyphen and the brackets, and
+    # a sentence with a number in it falls apart ("two - digit"): only the ten figures keep it.
+    figures = {name for code, name in font.getBestCmap().items() if 48 <= code <= 57}
+    for record in font["GSUB"].table.FeatureList.FeatureRecord if "GSUB" in font else []:
+        for i in record.Feature.LookupListIndex if record.FeatureTag == "tnum" else []:
+            for table in font["GSUB"].table.LookupList.Lookup[i].SubTable:
+                table = getattr(table, "ExtSubTable", table)
+                table.mapping = {a: b for a, b in table.mapping.items() if a in figures}
     options = subset.Options(layout_features=features, hinting=False, name_IDs=[0, 1, 2, 3, 4, 5, 6])
     s = subset.Subsetter(options)
     s.populate(text="".join(sorted(chars)))

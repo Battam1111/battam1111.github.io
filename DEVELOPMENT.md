@@ -126,8 +126,8 @@ figures of the essays keep their own look.
 - Chinese and Japanese pages (`:root:lang(zh|ja)`) get a narrower measure (38em), more leading (1.85), their own
   system sans stack after Inter, strict line breaking, and are never slanted (`font-synthesis-style: none` on
   `em`/`i`/`cite`: Latin titles inside keep Inter's real italic, CJK glyphs stay upright).
-- `font-variant-numeric: tabular-nums` only on elements that hold numbers alone (dates, years, counts): on running
-  text Inter's tabular figures also widen the hyphen.
+- `font-variant-numeric: tabular-nums` is safe on a sentence with a number in it: as Inter comes, that feature also widens
+  the space, the hyphen and the brackets ("two - digit"), so `tools/finish.py` leaves it to the ten figures.
 - jekyll-minifier's CSS compression is off (`_config.yml`): cssminify2 strips the spaces `calc()` and `clamp()` need
   around `+`; Sass's `style: compressed` already minifies.
 - The home page's one-paragraph thesis is the `thesis` field of the front matter of `_pages/about.md` (three
@@ -214,7 +214,8 @@ made the environment what it is ("Don't blame the dot. You put that coin there."
 - A game on the line is `play({ root, cv, s, w, geo, T, lang, link, leave })`, one at the head of an essay is
   `play({ head, T, lang, link, leave })`. Both return `{ close, peek }`: Escape closes, `peek()` is for the checks. What
   a reader sends to a friend travels in the address: `#turn=` a ground, a coin and points, `#whose=` a tower, `#treat=` a
-  trained pupil, `#rules=` a room and its rules, `#sums=` eight times (the owner's own go into `MINE` in `sums.js`).
+  trained pupil, `#rules=` a room and its rules, `#sums=` eight times (the owner's own, whom every other reader
+  races, are `MINE` in `sums.js`).
 - Counted as GoatCounter events, once per page view: `play-<game>`, and a few more per game (`tell(` in its file). Nothing
   about the player is recorded.
 - A browser with "reduce motion" plays them too: the hops go, the moves stay.

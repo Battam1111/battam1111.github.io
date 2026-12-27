@@ -39,7 +39,7 @@
   'use strict';
   if (typeof window === 'undefined' || !window.GameKit) return;
   const { clamp, lerp, seg, io, still, tell } = window.LineKit, { write, wide, cross, tick, fmt, fill, panel, send, stage } = window.GameKit, { LIST, EVERY, PACE, SURE, Adder } = window.SUMS, N = LIST.length;
-  const MINE = null; // the eight times of the site's owner, as they stand in the link he sends when he has played: '0o0r...'
+  const MINE = '101c0o1b111m0v25'; // the eight times of the site's owner, 35.8 seconds, as they stood in the link he sent when he had played (2026-12-27)
   const WALK = 1.05, BACK = 5.5; // how long the dot walks; how long the look back takes at most
   const sec = () => performance.now() / 1000, sum = ts => ts.reduce((a, b) => a + b, 0), one = t => t.toFixed(1);
   // Eight times in a link: tenths of a second, two letters each. It is the moments that are rounded, so the eight add up to the total.

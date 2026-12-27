@@ -33,7 +33,7 @@
 #               says what it did; far and tie why it still does not use the bin; acts the five things it can do. A key here
 #               must not be called no, yes, on or off: YAML reads those as true or false
 #   games.sums    the game behind the character of Is Being Smart Still Worth Anything? (assets/js/games/sums.js). start, done
-#               and busy have one line for each opponent: alone, me (the site's owner, once his eight times are in MINE), a
+#               and busy have one line for each opponent: alone, me (the site's owner, whose eight times are MINE there), a
 #               friend; {s} the reader's seconds, {m} theirs. tape runs in the look back: {t} seconds, {n} sums practised, {p}
 #               per cent of the last 500 right (tape_new: before there have been 500); how: when it could do them all, and on
 #               which sum {k} the reader was then
