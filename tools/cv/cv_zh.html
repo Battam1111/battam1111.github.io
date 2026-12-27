@@ -65,32 +65,32 @@
   <ol class="pubs">
     <li>
       <span class="self">Yanjun&nbsp;Chen</span>, Yirong&nbsp;Sun, Hanlin&nbsp;Wang, Jinghan&nbsp;Wang, Xinming&nbsp;Zhang, Wenjie&nbsp;Li, Wei&nbsp;Zhang.
-      <span class="title">The Trace Is the State: Unbiased Credit Assignment for LLM Agent Teams.</span>
+      <a href="https://arxiv.org/abs/2603.06859" class="title">The Trace Is the State: Unbiased Credit Assignment for LLM Agent Teams.</a>
       <span class="venue">ICLR 2027</span>. <a href="https://github.com/EIT-EAST-Lab/C3">[code]</a>
     </li>
     <li>
       <span class="self">Yanjun&nbsp;Chen</span>, Jinghan&nbsp;Wang, Xiaoyu&nbsp;Shen, Wenjie&nbsp;Li, Wei&nbsp;Zhang.
-      <span class="title">Action Shaping: Policies Absorb What They Can Express.</span>
+      <a href="https://arxiv.org/abs/2609.32752" class="title">Action Shaping: Policies Absorb What They Can Express.</a>
       预印本，2026。<a href="https://arxiv.org/abs/2609.32752">[arXiv]</a>
     </li>
     <li>
       Jun&nbsp;Xue, Junze&nbsp;Wang, Shanze&nbsp;Wang, Xinming&nbsp;Zhang, <span class="self">Yanjun&nbsp;Chen</span>, Wei&nbsp;Zhang.
-      <span class="title">FastDSAC: Unlocking the Potential of Maximum Entropy RL in High&#8209;Dimensional Humanoid Control.</span>
+      <a href="https://arxiv.org/abs/2603.12612" class="title">FastDSAC: Unlocking the Potential of Maximum Entropy RL in High&#8209;Dimensional Humanoid Control.</a>
       <span class="venue">NeurIPS 2026</span>.
     </li>
     <li>
       Xinghao&nbsp;Chen, Anhao&nbsp;Zhao, Heming&nbsp;Xia, Xuan&nbsp;Lu, Hanlin&nbsp;Wang, <span class="self">Yanjun&nbsp;Chen</span>, et&nbsp;al.
-      <span class="title">Reasoning Beyond Language: A Comprehensive Survey on Latent Chain&#8209;of&#8209;Thought Reasoning.</span>
+      <a href="https://arxiv.org/abs/2505.16782" class="title">Reasoning Beyond Language: A Comprehensive Survey on Latent Chain&#8209;of&#8209;Thought Reasoning.</a>
       <span class="venue">Findings of EMNLP 2026</span>.
     </li>
     <li>
       Xinghao&nbsp;Chen, Zhijing&nbsp;Sun, Wenjin&nbsp;Guo, Miaoran&nbsp;Zhang, <span class="self">Yanjun&nbsp;Chen</span>, et&nbsp;al.
-      <span class="title">Unveiling the Key Factors for Distilling Chain&#8209;of&#8209;Thought Reasoning.</span>
+      <a href="https://arxiv.org/abs/2502.18001" class="title">Unveiling the Key Factors for Distilling Chain&#8209;of&#8209;Thought Reasoning.</a>
       <span class="venue">Findings of ACL 2025</span>.
     </li>
     <li>
       <span class="self">Yanjun&nbsp;Chen</span>, Dawei&nbsp;Zhu, Yirong&nbsp;Sun, Xinghao&nbsp;Chen, Wei&nbsp;Zhang, Xiaoyu&nbsp;Shen.
-      <span class="title">The Accuracy Paradox in RLHF: When Better Reward Models Don&rsquo;t Yield Better Language Models.</span>
+      <a href="https://arxiv.org/abs/2410.06554" class="title">The Accuracy Paradox in RLHF: When Better Reward Models Don&rsquo;t Yield Better Language Models.</a>
       <span class="venue">EMNLP 2024</span>. <a href="https://github.com/EIT-NLP/AccuracyParadox-RLHF">[code]</a>
       <span class="note">其发现被 Princeton 的 <em>What Makes a Reward Model a Good Teacher?</em>（NeurIPS 2025）用作开篇，并在 ACL 2025 tutorial <em>Synthetic Data in the Era of LLMs</em> 中占一整页幻灯片。</span>
     </li>
@@ -104,7 +104,7 @@
     <dt><a href="https://github.com/EIT-EAST-Lab/C3">C3</a></dt>
     <dd><em>The Trace Is the State</em> 的官方代码：基于 OpenRLHF 与 vLLM 的多 agent RL 训练。</dd>
     <dt><a href="https://github.com/Battam1111/VmaxRL">VmaxRL</a></dt>
-    <dd>JAX 引擎：把多组 RL 种子与超参数编进同一个 GPU 程序运行，彼此逐位隔离。</dd>
+    <dd>JAX 引擎：在一张显卡上一起训八组 RL 种子，吞吐是八个 Brax 进程的 9.34 倍。</dd>
     <dt><a href="https://github.com/Battam1111/omniseek">OmniSeek</a></dt>
     <dd>面向 AI agent 的自托管深度检索引擎。</dd>
     <dt><a href="https://github.com/Battam1111/Myco">Myco</a></dt>
@@ -117,7 +117,7 @@
   <dl class="kv">
     <dt>RL 后训练</dt><dd>PPO、GRPO、DPO；RLHF 与 RLVR 流程；奖励建模；off&#8209;policy RL（SAC）。</dd>
     <dt>训练栈</dt><dd>Miles, slime, SkyRL, verl, rLLM; Megatron&#8209;LM, vLLM, SGLang.</dd>
-    <dt>编程</dt><dd>Python, PyTorch, C/C++, Bash; Git, Linux.</dd>
+    <dt>编程</dt><dd>Python, PyTorch, JAX, C/C++, Bash; Git, Linux.</dd>
   </dl>
 </section>
 

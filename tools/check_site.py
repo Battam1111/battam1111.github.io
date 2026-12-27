@@ -1,7 +1,7 @@
 """Stops a build whose pages carry one of seven faults: a link with nothing in it, an opening quotation mark turned the
 wrong way (both have been live before), a share card that is not there, a film whose length is not the one shown, a
-Japanese title that Safari would break inside a word, what makes a page slow, and a page that does not tell search
-engines whose it is.
+title that a phone would break in the wrong place, what makes a page slow, and a page that does not tell search engines
+whose it is.
 
 1. Empty links. A template reads a handle or an address from _config.yml or _data. When the key is not there the link still
 renders, as "mailto:", "https://github.com/", "https://x.com/" or "https://scholar.google.com/citations?user=".
@@ -18,8 +18,9 @@ What counts as empty:
 2. Wrong-way quotes. kramdown turns a straight double quote into a curly one by looking at what stands before
 it, and after Chinese or Japanese text it picks the closing mark. A note that writes `，"When ...` therefore
 shows `，”When ...`. The Chinese and Japanese versions of one note were live like that from 2026-11-04 to
-2026-12-10. The fix in the source is to type the curly marks themselves. What counts: a closing double quote
-that directly follows a CJK character or CJK punctuation and is directly followed by a Latin letter.
+2026-12-10, and two older essays until 2026-12-28 (Chinese inside the marks, which the first version of this check did not
+look at). The fix in the source is to type the curly marks themselves. What counts: a closing double quote with no
+opening one before it in the same paragraph.
 
 3. Share cards. A page names its card (og:image) by its own name, assets/og/<name>.<language>.jpg, so a new essay needs
 its card with it: without one, a link to the essay is shared with no picture and nothing here would say so.
@@ -27,8 +28,10 @@ its card with it: without one, a link to the essay is shared with no picture and
 4. Lengths of films. A link to a film says how long it is (0:57), from _data/films.yml. A film that was replaced by a
 longer or shorter one shows here. The preview build has empty stand-ins for the films; those are passed over.
 
-5. Japanese titles. The title at the head of a Japanese essay has its places to break from _data/ja_titles.yml. A new
-essay without a line there, or a title that was changed in one of the two places only, shows here.
+5. Titles. The title at the head of an essay has its places to break from _data/title_breaks.yml: every Japanese one, and a
+Chinese one with more than eight characters in a row (nine fill a column of a phone, and the last one stood alone on its
+line until 2026-12-28). A new essay without the line it needs, or a title that was changed in one of the two places
+only, shows here.
 
 6. What makes pages slow. Each of these was live until 2026-12-27, added a little at a time: a script from somebody else's
 server (the counter's does not answer in mainland China, and the drawings waited for it; two charts took 835 KB of
@@ -65,8 +68,8 @@ PROFILE_FRONTS = (
     "https://www.xiaohongshu.com/user/profile",
 )
 HANDLE_METAS = ("twitter:site", "twitter:creator")
-NOT_TEXT = re.compile(r"<script.*?</script>|<style.*?</style>", re.S)
-WRONG_WAY_QUOTE = re.compile(r"[　-〿＀-￯一-鿿぀-ヿ]”[A-Za-z]")
+NOT_TEXT = re.compile(r"<script.*?</script>|<style.*?</style>|<pre.*?</pre>|<code.*?</code>", re.S)
+PARAGRAPH = re.compile(r"</?(?:p|li|h[1-6]|td|th|div|figcaption|blockquote|dd|dt|section|ul|ol|table|tr)\b[^>]*>")
 
 
 def empty_link(href: str) -> bool:
@@ -121,16 +124,20 @@ def seconds(film: pathlib.Path):
     return length / scale
 
 
-def unbroken_title(html: str) -> str:
-    """What is wrong with the title at the head of a Japanese essay; empty when it is right."""
+def unbroken_title(html: str, language: str) -> str:
+    """What is wrong with the title at the head of a Chinese or Japanese essay; empty when it is right."""
     head = re.search(r'<h1 class="?post-title"?>(.*?)</h1>', html, re.S)
     title = re.search(r"<title>(.*?)</title>", html, re.S)
     if not head or not title:
         return "no title at the head of the essay"
-    if "<wbr" not in head[1]:
-        return f"no places to break in {head[1].strip()!r}: give it a line in _data/ja_titles.yml"
     shown, plain = (unescape(re.sub(r"<[^>]+>", "", t)).replace("\u00a0", " ").strip() for t in (head[1], title[1]))
-    return "" if plain.startswith(shown) else f"_data/ja_titles.yml says {shown!r}, the post says {plain!r}"
+    if "<wbr" not in head[1]:
+        # In a row: up to a space or the punctuation, that included. A Latin letter is half as wide.
+        rows = re.findall(r"[^\s\u3001\u3002\uff01\uff0c\uff1a\uff1b\uff1f]+[\u3001\u3002\uff01\uff0c\uff1a\uff1b\uff1f]*", shown)
+        longest = max(sum(1 if ord(c) > 0x2E80 else 0.5 for c in row) for row in rows)
+        needs_it = language == "ja" or longest > 8
+        return f"no places to break in {shown!r}: give it a line in _data/title_breaks.yml" if needs_it else ""
+    return "" if plain.startswith(shown) else f"_data/title_breaks.yml says {shown!r}, the post says {plain!r}"
 
 
 HOME_KB = 200
@@ -195,6 +202,8 @@ def main() -> int:
     films = {}
     for page in pages:
         html = page.read_text(encoding="utf-8", errors="replace")
+        if '<meta http-equiv="refresh"' in html:  # an old address that leads on (tools/addresses.py), made after this check
+            continue
         name = page.relative_to(root).as_posix()
         finder = Finder()
         finder.feed(html)
@@ -211,11 +220,15 @@ def main() -> int:
             if films[src] is not None and round(films[src]) != shown:
                 print(f"{name}: {src} is {films[src]:.1f} seconds long, the page says {shown}")
                 lengths += 1
-        text = NOT_TEXT.sub(" ", html)
-        for m in WRONG_WAY_QUOTE.finditer(text):
-            print(f"{name}: wrong-way quote in {text[max(0, m.start() - 10):m.end() + 20]!r}")
-            quotes += 1
-        wrong = unbroken_title(html) if re.match(r"ja/blog/\d{4}/[^/]+/", name) else ""
+        for block in PARAGRAPH.split(NOT_TEXT.sub(" ", html)):
+            text, unclosed = unescape(re.sub(r"<[^>]+>", "", block)), 0
+            for m in re.finditer("[\u201c\u201d]", text):
+                unclosed += 1 if m[0] == "\u201c" else -1
+                if unclosed < 0:
+                    print(f"{name}: wrong-way quote in {text[max(0, m.start() - 10):m.end() + 20]!r}")
+                    quotes, unclosed = quotes + 1, 0
+        essay = re.match(r"(zh|ja)/blog/\d{4}/[^/]+/", name)
+        wrong = unbroken_title(html, essay[1]) if essay else ""
         if wrong:
             print(f"{name}: {wrong}")
             titles += 1
@@ -226,7 +239,7 @@ def main() -> int:
         if why:
             print(f"{name}: {why}")
             nameless += 1
-    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} Japanese titles without their breaks, {slows} things that make a page slow, {nameless} that do not say whose they are")
+    print(f"{len(pages)} pages, {links} empty links, {quotes} wrong-way quotes, {cards} missing share cards, {lengths} wrong film lengths, {titles} titles without their breaks, {slows} things that make a page slow, {nameless} that do not say whose they are")
     return 1 if links or quotes or cards or lengths or titles or slows or nameless else 0
 
 

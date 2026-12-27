@@ -3,11 +3,11 @@ layout: default
 ---
 {% comment %}
   The home page. All the words come from _pages/about.md (front matter and body); this file only lays them out.
-  First screen: the words at the left (name, role, thesis, now), the portrait at the right; under both, the links
-  and the affiliation as small print. On a phone the portrait stands beside the name and the rest runs under them.
+  First screen: the words at the left (name, role, thesis, now, the links, the affiliation as small print), the portrait at
+  the right, as tall as they are. On a phone the portrait stands beside the name and the rest runs under them.
   Under it the crayon line: the page's own small environment, which the reader can redraw (line.liquid). Then selected
-  papers (first-author papers with the paper's own figure), the essays that have a film, each by its character, news
-  beside open source (as many items as that list is tall), teaching beside reviewing, contact.
+  papers (first-author papers with the paper's own figure), news beside open source (as many items as that list is tall),
+  the essays that have a film, each by its character, teaching beside reviewing, contact.
 {% endcomment %}
 {% assign featured = site.posts | where: 'home_feature', true | first %}
 {% assign w = site.data.words[site.active_lang] %}
@@ -94,7 +94,7 @@ layout: default
                   sizes="(min-width: 760px) 488px, 92vw" alt=paper.alt
                 %}
               </a>
-              <p class="paper-card__venue">{{ paper.venue }}</p>
+              <p class="paper-card__venue">{{ paper.venue }} · <span lang="en">First author</span><span lang="zh">第一作者</span><span lang="ja">筆頭著者</span></p>
               <h3 class="paper-card__title">
                 <a href="{{ paper_url }}" rel="external noopener" target="_blank">{{ paper.title }}</a>
               </h3>
@@ -132,29 +132,16 @@ layout: default
       </section>
     {% endif %}
 
-    {% comment %} The one marked home_feature first, then the others with a film, the newest first. {% endcomment %}
-    <section class="home-section">
-      <h2 class="section-title section-title--more">
-        <span>{{ w.essays }}</span>
-        <a class="section-more" href="{{ '/blog/' | relative_url }}">{{ w.all_essays }} →</a>
-      </h2>
-      <ul class="cast">
-        {% assign turn = 0 %}
-        {% if featured %}{% include cast-cell.liquid post=featured turn=turn %}{% assign turn = 1 %}{% endif %}
-        {% for post in site.posts %}
-          {% if post.home_feature %}{% continue %}{% endif %}
-          {% assign film = site.data.films | where: 'slug', post.slug | first %}
-          {% if film %}{% include cast-cell.liquid post=post turn=turn %}{% assign turn = turn | plus: 1 %}{% endif %}
-        {% endfor %}
-      </ul>
-      <p class="cast-note">{{ w.drawn }}</p>
-    </section>
-
+    {% comment %}
+      News and code come right after the papers: who comes to size him up in a minute gets no further than that (until
+      2026-12-28 they stood under the eight essays, 4.3 screens down on a laptop and 6.2 on a phone).
+    {% endcomment %}
     <div class="home-section home-two">
       {% if page.announcements and page.announcements.enabled %}
         <section>
-          <h2 class="section-title">
-            <a href="{{ '/news/' | relative_url }}"><span lang="en">News</span><span lang="zh">近况</span><span lang="ja">お知らせ</span></a>
+          <h2 class="section-title section-title--more">
+            <span><span lang="en">News</span><span lang="zh">近况</span><span lang="ja">お知らせ</span></span>
+            <a class="section-more" href="{{ '/news/' | relative_url }}"><span lang="en">All News</span><span lang="zh">全部近况</span><span lang="ja">すべてのお知らせ</span> →</a>
           </h2>
           {% include news.liquid limit=true %}
         </section>
@@ -174,6 +161,24 @@ layout: default
         </section>
       {% endif %}
     </div>
+
+    {% comment %} The one marked home_feature first, then the others with a film, the newest first. {% endcomment %}
+    <section class="home-section">
+      <h2 class="section-title section-title--more">
+        <span>{{ w.essays }}</span>
+        <a class="section-more" href="{{ '/blog/' | relative_url }}">{{ w.all_essays }} →</a>
+      </h2>
+      <ul class="cast">
+        {% assign turn = 0 %}
+        {% if featured %}{% include cast-cell.liquid post=featured turn=turn %}{% assign turn = 1 %}{% endif %}
+        {% for post in site.posts %}
+          {% if post.home_feature %}{% continue %}{% endif %}
+          {% assign film = site.data.films | where: 'slug', post.slug | first %}
+          {% if film %}{% include cast-cell.liquid post=post turn=turn %}{% assign turn = turn | plus: 1 %}{% endif %}
+        {% endfor %}
+      </ul>
+      <p class="cast-note">{{ w.drawn }}</p>
+    </section>
 
     <section class="home-section">
       <h2 class="section-title"><span lang="en">Teaching &amp; Service</span><span lang="zh">教学与服务</span><span lang="ja">教育・学会活動</span></h2>

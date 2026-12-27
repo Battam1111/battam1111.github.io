@@ -153,16 +153,6 @@
     });
   });
 
-  // "N more authors" swaps to the full names and back.
-  document.querySelectorAll("button.more-authors").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var showing = button.hasAttribute("data-showing");
-      button.innerHTML = showing ? button.dataset.less : button.dataset.more;
-      button.toggleAttribute("data-showing", !showing);
-      button.removeAttribute("title");
-    });
-  });
-
   // Copy buttons on code blocks and on a post's citation; the charts' JSON and the figures of a post are left alone.
   var addCopy = function (box, source) {
     var b = document.createElement("button");

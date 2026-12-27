@@ -182,14 +182,11 @@
       gap: var(--space-3);
     }
 
+    // At this size the whole name fits beside the buttons on a screen 360px wide; at the size of a wide screen it lost its last
+    // letter there, on every page but the first, until 2026-12-28. Narrower than that the mark stands alone.
     .site-title {
       min-width: 0;
       margin-right: auto;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .site-title--home {
       font-size: 1.0625rem;
     }
 
@@ -265,6 +262,12 @@
 
     :root.js[data-menu-open] {
       overflow: hidden;
+    }
+  }
+
+  @media (max-width: 357.98px) {
+    .site-title__text {
+      display: none;
     }
   }
 }

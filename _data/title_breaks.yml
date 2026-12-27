@@ -1,0 +1,26 @@
+# Where the title of an essay may break, a line per essay (its slug): `|` between phrases, `_` for a space that never
+# breaks. _includes/essay-title.liquid turns the marks into <wbr> and a no-break space, on the page only: the <title> and
+# the feed keep the plain title of the post. tools/check_site.py stops a build in which a title that needs a line has none,
+# or has one that no longer says what the title says.
+
+# Every Japanese one. Chrome finds the phrases itself (word-break: auto-phrase); Safari, which is every browser on an
+# iPhone, does not, and broke titles inside a word.
+ja:
+  why-measurement-comes-first: "なぜ|測定が|最初なのか"
+  making-the-environment-trainable: "環境を|訓練できる|ものにする"
+  shortcut-never-touches-grader: "環境が|歪めば、|エージェントも|歪む"
+  chinese-llms-and-rl: "中国の|大規模モデルは、|なぜ_RL_が|うまく|いかないのか"
+  llm-input-coding-output: "LLM_は|入力を|統一し、|コーディングは|出力を|統一した"
+  credit-assignment-outdated: "Credit Assignment_は|時代遅れなのか"
+  big-bench-world-compression: "Big Bench_を|突き詰めると、|世界を|逆向きに|圧縮している"
+  do-humans-need-to-learn: "人間は|まだ|学ぶ必要が|あるのか？"
+  being-above-others: "人の上の人に|なることに、|まだ|意味は|あるのか？"
+  is-smart-still-worth-it: "賢さには|まだ|値打ちが|あるのか？"
+
+# The Chinese ones with more than eight characters in a row. The others break after their punctuation and at their
+# spaces, and need no help; these broke wherever a phone's column ended, with the last character alone on its line.
+zh:
+  why-measurement-comes-first: "为什么|测量必须先行"
+  chinese-llms-and-rl: "为何|国产大模型|训不好_RL？"
+  big-bench-world-compression: "大 bench 走到尽头，|其实是在|反向压缩世界"
+  do-humans-need-to-learn: "人类还需要|学习吗？"

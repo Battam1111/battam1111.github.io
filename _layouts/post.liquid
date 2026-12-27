@@ -26,7 +26,8 @@ layout: default
         <button type="button" class="stand__door" data-game="{{ game }}" data-src="{{ '/assets/js/games/kit.js' | relative_url | bust_file_cache }} {{ game_script | relative_url | bust_file_cache }}" aria-label="{{ w.games[game].door }}"></button><script type="application/json">{{ w.games[game] | jsonify }}</script>
       {%- endif -%}
     </div>
-    <p class="stand__meta">{% include essay-date.liquid date=page.date %} · {% include essay-meta.liquid post=page %}</p>
+    {% comment %} A no-break space before each dot: a line that wraps ends with it, never starts with it. {% endcomment %}
+    <p class="stand__meta"><a href="{{ '/' | relative_url }}" rel="author">{{ w.name }}</a>&nbsp;· {% include essay-date.liquid date=page.date %}&nbsp;· {% include essay-meta.liquid post=page %}</p>
   </header>
 
   <article class="post-content">
@@ -52,11 +53,15 @@ layout: default
     </div>
   {% endif %}
 
-  {% comment %} Read next: the two essays with a film that came before this one; at the oldest ones, the newest two. {% endcomment %}
+  {% comment %}
+    Read next: the two essays with a film that came before this one; at the oldest ones, the newest two. An essay that ends
+    by naming the one it goes on in says so in its front matter (read_next: <slug>), and that one comes first.
+  {% endcomment %}
   {% assign after_this = false %}
   {% assign newer = '' | split: '' %}
-  {% assign older = '' | split: '' %}
+  {% assign older = site.posts | where: 'slug', page.read_next %}
   {% for post in site.posts %}
+    {% if post.slug == page.read_next %}{% continue %}{% endif %}
     {% if post.slug == page.slug %}{% assign after_this = true %}{% continue %}{% endif %}
     {% assign post_film = site.data.films | where: 'slug', post.slug | first %}
     {% unless post_film %}{% continue %}{% endunless %}
@@ -72,11 +77,11 @@ layout: default
     {% comment %} With the platforms that readers of this language use. {% endcomment %}
     <div class="after__who">
       <img src="/assets/img/prof_pic-480.webp" alt="" width="78" height="104" loading="lazy">
-      <p><strong>{{ w.name }}</strong><br>{{ w.about }}<br><a href="{{ '/' | relative_url }}">{{ w.home }}</a> · <a href="https://x.com/{{ site.data.socials.x_username }}">X</a>
+      <p><strong>{{ w.name }}</strong><br>{{ w.about }}<br><a href="{{ '/' | relative_url }}">{{ w.home }}</a>&nbsp;· <a href="https://x.com/{{ site.data.socials.x_username }}">X</a>
         {%- case site.active_lang -%}
-          {%- when 'zh' %} · <a href="https://space.bilibili.com/8378592">B站</a> · 公众号 BattamLab
-          {%- when 'ja' %} · <a href="https://www.youtube.com/@battam">YouTube</a>
-          {%- else %} · <a href="https://www.youtube.com/@battam">YouTube</a> · <a href="{{ site.linkedin_url }}">LinkedIn</a>
+          {%- when 'zh' %}&nbsp;· <a href="https://www.zhihu.com/people/yanjunchen1111">知乎</a>&nbsp;· <a href="https://www.xiaohongshu.com/user/profile/640ae5a5000000000f011e55">小红书</a>&nbsp;· <a href="https://space.bilibili.com/8378592">B站</a>&nbsp;· <span class="nw">公众号 BattamLab</span>
+          {%- when 'ja' %}&nbsp;· <a href="https://www.youtube.com/@battam">YouTube</a>
+          {%- else %}&nbsp;· <a href="https://www.youtube.com/@battam">YouTube</a>&nbsp;· <a href="{{ site.linkedin_url }}">LinkedIn</a>
         {%- endcase -%}
       </p>
     </div>

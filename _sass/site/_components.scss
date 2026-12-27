@@ -179,19 +179,6 @@
     }
   }
 
-  .more-authors {
-    padding: 0;
-    text-align: start;
-    color: var(--ink-2);
-    text-decoration: underline dotted var(--rule-strong);
-    text-underline-offset: 0.2em;
-
-    &:hover {
-      color: var(--ink);
-      text-decoration-color: currentColor;
-    }
-  }
-
   .pub__links {
     display: flex;
     flex-wrap: wrap;

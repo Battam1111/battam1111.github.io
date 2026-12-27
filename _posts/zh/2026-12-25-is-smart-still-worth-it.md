@@ -6,6 +6,7 @@ date: 2026-12-25 11:00:00 +0800
 description: "AI 动得最早、也最狠的，偏偏是最靠智力的那批工作。聪明本身还是有用的，只是等它不再稀缺，也就很难再拿来换过去那么多东西了。"
 tags: [agents, work, meritocracy]
 categories: [essays]
+read_next: being-above-others
 ---
 
 我不知道大家有没有看，前几天 Anthropic 自己发了[一份报告](https://www.anthropic.com/institute/scaling-agents)，讲他们公司内部现在是怎么用 Agent 干活的。翻完之后我最大的感觉就是，聪明这件事，可能真的很快就不值钱了。
@@ -14,13 +15,13 @@ categories: [essays]
 
 ## 一个下午顶一个月
 
-先看看报告里披露的几个数。到今年 10 月，Anthropic 内部用得最多的那个平台上，同一时刻大约有 4.3 万个 Agent 在同时跑，而全公司一共也就 5300 名员工左右，平均下来一个人背后跟着八个 Agent。往前退两个月，8 月份这个数还是 3 万。如果按周算总量，外面有研究者估算，大概每周能跑到两百万个。
+先看看报告里披露的几个数。到今年 10 月，Anthropic 内部用得最多的那个平台上，同一时刻大约有 4.3 万个 Agent 在同时跑，而全公司一共也就 5300 名员工左右，平均下来一个人背后跟着八个 Agent。往前退两个月，8 月份这个数还是 3 万。如果按周算总量，外面有研究者[估算](https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/)，大概每周能跑到两百万个。
 
 数量之外，更让人坐不住的是它们已经在干什么活了。今年 3 月，Agent 的产出里只有 4% 是那种「一个人要干一周以上」的复杂任务，到了 10 月，这个比例已经涨到 70% 左右。按他们自己估算，10 月里这些 Agent 一个下午干完的活，差不多顶得上 3 月份整整一个月。
 
 {% include figs/is-smart-still-worth-it/share.zh.html %}
 
-Anthropic 内部负责监督 AI 的人提到，自己已经好几个月没见过同事亲手读代码或者写代码了。另一位做 AI 安全的研究者看完审计结果后说得更直白，这看起来已经像一家由 Agent 组成的大公司，上面坐着一些人。
+Anthropic 内部负责监督 AI 的人提到，自己已经[好几个月没见过同事亲手读代码或者写代码了](https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/)。另一位做 AI 安全的研究者看完审计结果后说得更直白，这看起来已经像[一家由 Agent 组成的大公司，上面坐着一些人](https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/)。
 
 ## 最先轮到的，反而是最聪明的人
 
@@ -30,7 +31,7 @@ Anthropic 内部负责监督 AI 的人提到，自己已经好几个月没见过
 
 再加上我平时就是做强化学习环境的，对这一点体感更深。想把一个模型训强，最顺手的任务就是边界清楚、对错能判出来的题。只要满足这两条，模型就能一遍一遍自己练，直到比人强。回头想想，做题家从小到大花十几年死磕出来的，很大程度上也是在给定规则里又快又准地把题解出来。我们最引以为傲的这套本事，刚好和 AI 最容易规模化练出来的能力撞在了一起。
 
-这几天 OpenAI 接连放出了黎曼猜想和 BSD 猜想的证明，虽然数学界还没完成同行评审，但连千禧年难题都快被 AI 当成小测来刷了，靠做题攒下的那点优势还能撑多久，其实已经很清楚了。
+这几天 OpenAI 接连[放出了](https://github.com/openai/math)黎曼猜想和 BSD 猜想的证明，虽然数学界还没完成同行评审，但连千禧年难题都快被 AI 当成小测来刷了，靠做题攒下的那点优势还能撑多久，其实已经很清楚了。
 
 ## 进场的门正在变窄
 

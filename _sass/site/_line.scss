@@ -26,6 +26,11 @@
     }
   }
 
+  // Words that stay on one line: a button or a link and the punctuation after it, a name.
+  .nw {
+    white-space: nowrap;
+  }
+
   // ---------- The line as an environment: the canvas from edge to edge, the words that drive it underneath ----------
   .env {
     position: relative;
@@ -40,9 +45,18 @@
       cursor: crosshair;
     }
 
-    // A button or a link and the punctuation after it.
-    .nw {
-      white-space: nowrap;
+    // Beside a portrait that is as tall as the words, it starts right under both, and is as high as the window lets it be
+    // with its sentence still on the first screen.
+    @media (min-width: 880px) {
+      margin-top: 6px;
+
+      > canvas {
+        height: clamp(190px, 100svh - 480px, 268px);
+      }
+    }
+
+    @media (min-width: 880px) and (max-height: 860px) {
+      margin-top: 0;
     }
 
     button {
@@ -504,9 +518,9 @@
     }
   }
 
-  // Chinese titles break after punctuation or at a space, not inside a phrase. Japanese ones between phrases: the titles
-  // of essays carry their places to break (_data/ja_titles.yml), so they are kept whole everywhere else, in Safari too,
-  // which cannot find phrases itself; the other titles leave it to the browser.
+  // Chinese titles break after punctuation or at a space, not inside a phrase. Japanese ones between phrases. The titles of
+  // essays that need more than that carry their places to break (_data/title_breaks.yml), so they are kept whole
+  // everywhere else, in Safari too, which cannot find phrases itself; the other titles leave it to the browser.
   :root:lang(zh) :is(.cast__title, .shelf__title, .stand h1, .cinema h2, .paper-card__film strong),
   :root:lang(ja) :is(.cast__title, .stand h1) {
     word-break: keep-all;
@@ -553,9 +567,6 @@
     .cast__title,
     .after .cast__title {
       margin-right: 12px;
-    }
-
-    .cast__title {
       font-size: 0.9688rem;
     }
 

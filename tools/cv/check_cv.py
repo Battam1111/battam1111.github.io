@@ -126,11 +126,12 @@ def audit(path: pathlib.Path, lang: str, expect_phone: bool) -> dict:
         # Papers, every expectation worked out from papers.bib (paper_expectations), so an
         # acceptance is one bib edit and this gate follows by itself (until 12-20 the venues
         # were typed here and edited by hand on each acceptance, 9c4155f and bd6d029):
-        # one "[arXiv]" tag, a live arxiv.org link, per preprint the CV lists; each listed
-        # paper's title; each listed peer-reviewed paper's venue as the CV writes it; and the
-        # one line that names every other peer-reviewed paper.
-        "arxiv_tags": text.count("[arXiv]") == exp["arxiv"]
-        and sum("arxiv.org/abs/" in (ln.get("uri") or "") for pg in doc for ln in pg.get_links()) == exp["arxiv"],
+        # one "[arXiv]" tag per preprint the CV lists; each listed paper's title, and a live link
+        # from it to that paper on arXiv and to no other; each listed peer-reviewed paper's venue
+        # as the CV writes it; and the one line that names every other peer-reviewed paper.
+        "arxiv_tags": text.count("[arXiv]") == exp["arxiv"],
+        "titles_linked": {m[1] for pg in doc for ln in pg.get_links()
+                          if (m := re.search(r"arxiv\.org/abs/([\d.]+)", ln.get("uri") or ""))} == exp["ids"],
         "titles_listed": all(k in one_line for k in exp["titles"]),
         "venues_listed": all(k in one_line for k in exp["venues"]),
         "coauth_line": all(k in one_line for k in exp["line"] + ["Google Scholar"]),
@@ -214,9 +215,9 @@ def _title_key(title: str) -> str:
 
 
 def paper_expectations(cv_html: str, bib_text: str) -> dict:
-    """What the CV must show of the papers, from papers.bib and the CV's own title spans.
+    """What the CV must show of the papers, from papers.bib and the CV's own title links.
 
-    A paper is listed when its title is one of the CV's title spans. Listed preprints carry an
+    A paper is listed when its title is one of the CV's title links. Listed preprints carry an
     [arXiv] tag; listed peer-reviewed papers carry their venue as the CV writes it ("ICLR 2027",
     "Findings of EMNLP 2026"); every peer-reviewed paper not listed is named in the co-authored
     line, a conference as venue and year ("ROBIO 2026", "NAACL 2025"), a journal by its abbr
@@ -233,13 +234,14 @@ def paper_expectations(cv_html: str, bib_text: str) -> dict:
         fields["title"] = fields.get("title", "").replace("{", "").replace("}", "")
         entries.append(fields)
     listed = {_title_key(_plain(t).rstrip(".")) for t in re.findall(r'class="title">([^<]*)<', cv_html)}
-    out = {"arxiv": 0, "titles": [], "venues": [], "line": []}
+    out = {"arxiv": 0, "ids": set(), "titles": [], "venues": [], "line": []}
     for e in entries:
         abbr, year = e.get("abbr", ""), e.get("year", "")
         conf = re.sub(r"\s+(Findings|SRW)$", "", abbr)
         reviewed = e.get("pub_type") == "peer_reviewed"
         if _title_key(e["title"]) in listed:
             out["titles"].append(re.split(r":", e["title"], maxsplit=1)[0])
+            out["ids"].add(e.get("arxiv", ""))
             if reviewed:
                 out["venues"].append(f"Findings of {conf} {year}" if abbr.endswith("Findings") else f"{abbr} {year}")
             else:
@@ -252,30 +254,30 @@ def paper_expectations(cv_html: str, bib_text: str) -> dict:
 def check_cv_authors(cv_html: str, bib_text: str) -> tuple:
     """Every author name a CV prints must match papers.bib, in order, up to "et al.".
 
-    Each non-plain <li> in an <ol class="pubs"> is matched to a bib entry by its
-    arXiv id, else by title. Returns (problems, papers_checked, names_checked).
+    Each non-plain <li> in an <ol class="pubs"> is matched to a bib entry by its title,
+    and the arXiv id its title links to must be that entry's. Returns (problems,
+    papers_checked, names_checked).
     An entry that prints no author names (the Chinese CV lists titles only) is
     still matched, so a paper missing from the bib is reported either way.
     """
     bib = parse_bib(bib_text)
-    by_arxiv = {e["arxiv"]: e for e in bib if e["arxiv"]}
     by_title = {_title_key(e["title"]): e for e in bib}
     problems, papers, names_checked = [], 0, 0
     for block in re.findall(r'<ol class="pubs">(.*?)</ol>', cv_html, re.S):
         for attrs, li in re.findall(r"<li([^>]*)>(.*?)</li>", block, re.S):
             if 'class="plain"' in attrs:
                 continue
-            head, sep, rest = li.partition('<span class="title">')
-            if not sep:
-                problems.append(f"no title span: {_plain(li)[:60]!r}")
+            link = re.search(r'<a href="https://arxiv\.org/abs/(\d{4}\.\d{4,5})" class="title">(.*?)</a>', li, re.S)
+            if not link:
+                problems.append(f"no title that links to arXiv: {_plain(li)[:60]!r}")
                 continue
-            title = _plain(rest.split("</span>", 1)[0]).rstrip(".")
-            arxiv = re.search(r"(?:arXiv:|arxiv\.org/abs/)(\d{4}\.\d{4,5})", li)
-            entry = by_arxiv.get(arxiv.group(1)) if arxiv else None
-            entry = entry or by_title.get(_title_key(title))
+            head, title = li[: link.start()], _plain(link[2]).rstrip(".")
+            entry = by_title.get(_title_key(title))
             if entry is None:
                 problems.append(f"no bib entry for {title[:60]!r}")
                 continue
+            if entry["arxiv"] != link[1]:
+                problems.append(f"{entry['key']}: the title links to {link[1]}, the bib says {entry['arxiv']}")
             papers += 1
             names = [n.strip() for n in _plain(head).rstrip(".").split(",") if n.strip()]
             truncated = bool(names) and names[-1].startswith("et al")

@@ -6,6 +6,7 @@ date: 2026-12-25 11:00:00 +0800
 description: "The work AI is hitting first, and hardest, is the work that depends most on brainpower. Being smart is still useful. It is just no longer scarce, so it buys less than it used to."
 tags: [agents, work, meritocracy]
 categories: [essays]
+read_next: being-above-others
 ---
 
 I don't know if you saw it, but a few days ago Anthropic published [a report](https://www.anthropic.com/institute/scaling-agents) on how its own company now runs on agents. My main feeling after reading it was that being smart may really stop being worth much, and soon.
@@ -14,13 +15,13 @@ Growing up, many of us bet almost everything on being smart. Solve problems well
 
 ## One afternoon for a whole month
 
-Start with a few numbers from the report. By October this year, about 43,000 agents were running at any one time on the platform Anthropic uses most internally, while the whole company has only about 5,300 employees. That is roughly eight agents behind every person. Two months earlier, in August, the number was still 30,000. Counted by the week, one outside researcher estimates the total at around two million.
+Start with a few numbers from the report. By October this year, about 43,000 agents were running at any one time on the platform Anthropic uses most internally, while the whole company has only about 5,300 employees. That is roughly eight agents behind every person. Two months earlier, in August, the number was still 30,000. Counted by the week, one outside researcher [estimates](https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/) the total at around two million.
 
 What is harder to sit still with is the kind of work they already do. In March, only 4% of agent output went to complex work, the kind that would take a person a week or more. By October that share had risen to about 70%. By Anthropic's own estimate, what these agents got through in one afternoon in October was about as much as they did in the entire month of March.
 
 {% include figs/is-smart-still-worth-it/share.en.html %}
 
-Someone at Anthropic who leads work on overseeing AI mentioned not having seen a coworker read or write code by hand in months. Another AI safety researcher, after going through the audit results, put it more bluntly: Anthropic already looks like ["a large company of agents with some humans on top."](https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/)
+Someone at Anthropic who leads work on overseeing AI mentioned [not having seen a coworker read or write code by hand in months](https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/). Another AI safety researcher, after going through the audit results, put it more bluntly: Anthropic already looks like ["a large company of agents with some humans on top."](https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/)
 
 ## The smartest people are first in line
 
@@ -30,7 +31,7 @@ The reason is simple enough. Writing code, reading papers, deriving formulas and
 
 I build reinforcement learning environments for a living, so I feel this more than most. If you want to train a model to be strong, the easiest tasks to work with are the ones with clear boundaries and answers that can be checked. Meet those two conditions, and the model can practice by itself again and again until it is better than people. Looking back, what exam-trained students grind away at for more than ten years is, to a large extent, also solving problems quickly and accurately within given rules. The skill we are proudest of runs straight into the ability that AI can most easily train at scale.
 
-In the past couple of weeks OpenAI released claimed proofs of the Riemann hypothesis and of the rank part of the Birch and Swinnerton-Dyer conjecture, one after the other. Peer review is not finished. But when even the Millennium Problems are close to becoming quizzes for AI, it is fairly clear how long an edge built on solving problems can last.
+In the past couple of weeks OpenAI [released](https://github.com/openai/math) claimed proofs of the Riemann hypothesis and of the rank part of the Birch and Swinnerton-Dyer conjecture, one after the other. Peer review is not finished. But when even the Millennium Problems are close to becoming quizzes for AI, it is fairly clear how long an edge built on solving problems can last.
 
 ## The way in is getting narrower
 

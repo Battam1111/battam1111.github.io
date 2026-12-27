@@ -9,7 +9,7 @@ permalink: /
 #   the body of this file: the acknowledgement only. No paragraph ties the papers together: the owner chose on
 #   2026-11-25 to let the two cards stand on their own (a thread there reads as a fixed route from the papers to
 #   the next step, and the route is his to settle);
-#   essays (from the posts), news (from _news) beside open source, teaching and service, contact.
+#   news (from _news) beside open source, essays (from the posts), teaching and service, contact.
 #   Under the first screen runs the crayon line; its words are in _data/words.yml.
 # How the words are written (2026-12-26): each one says what a visitor gets out of it, in plain words, not only what
 # there is; no maxims about himself; the three languages are written each on its own, not translated.
@@ -76,7 +76,7 @@ papers:
     try: whose
     film: c3
     finding: >
-      <span lang="en">In the physical world a past step is gone, so a critic guesses what another move would have brought. When everything an agent team reads is in the trace, the trace is the state: go back to any message, change it, and run on to the end. What a message was worth no longer has to be guessed.</span><span lang="zh">现实里走过的一步回不去，换个做法会怎样，只能训 critic 去猜。可一队 Agent 只要读到的都写在 trace 里，trace 就是 state，想回到哪一步都行，换句话，真跑到底。每句话值多少，不用再猜。</span><span lang="ja">現実では過ぎた一手に戻れず、別の手ならどうなったかは critic に推測させるしかありません。けれどエージェントのチームなら、読むものがすべて trace に書かれていれば、trace がそのまま state です。どの発言にも戻れて、言葉を替えて最後まで本当に走らせられます。一言ごとの価値を、もう推測しなくて済みます。</span>
+      <span lang="en">In the physical world a past step is gone, so a critic guesses what another move would have brought. When everything an agent team reads is in the trace, the trace is the state: go back to any message, change it, and run on to the end. What a message was worth no longer has to be guessed.</span><span lang="zh">现实里走过的一步回不去，换个做法会怎样，只能训 critic 去猜。可一队 Agent 只要读到的都写在 trace 里，trace 就是 state，想回到哪一步都行，把那句话换掉，再真跑到底。每句话值多少，不用再猜。</span><span lang="ja">現実では過ぎた一手に戻れず、別の手ならどうなったかは critic に推測させるしかありません。けれどエージェントのチームなら、読むものがすべて trace に書かれていれば、trace がそのまま state です。どの発言にも戻れて、言葉を替えて最後まで本当に走らせられます。一言ごとの価値を、もう推測しなくて済みます。</span>
     note: >
       <span lang="en">Trained on credit found this way, a two-agent team reaches 82.8% on MATH500. The stronger baseline, MAGRPO, reaches 74.5%.</span><span lang="zh">用这样跑出来的功劳去训练，双 Agent 团队在 MATH500 上做到 82.8%，两个 baseline 里更强的 MAGRPO 是 74.5%。</span><span lang="ja">こうして求めた貢献度で訓練した二体のチームは MATH500 で 82.8%。比較した中で強いほうのベースライン MAGRPO は 74.5% です。</span>
   - title: "The Accuracy Paradox in RLHF: When Better Reward Models Don't Yield Better Language Models"
