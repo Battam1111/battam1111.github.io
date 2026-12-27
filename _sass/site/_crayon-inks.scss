@@ -1,0 +1,29 @@
+/* From INKS in src/crayon.js of Wonky Crayon, by its bundle.py: change them there. */
+:root {
+  --ck-line: #8f877a;
+  --ck-faint: #b9b1a4;
+  --ck-body: #2b2723;
+  --ck-eye: #fdfdfb;
+  --ck-hot: #cf6a3b;
+  --ck-agent: #5b9ab3;
+  --ck-dark: #23201c;
+  --ck-paper: #efe6d3;
+  --ck-moss: #6f8a6c;
+  --ck-leaf: #93a888;
+  --ck-shell: #4f6250;
+  --ck-sun: #dba545;
+}
+:root[data-theme="dark"], .cinema {
+  --ck-line: #7a7164;
+  --ck-faint: #514a41;
+  --ck-body: #f3ecdf;
+  --ck-eye: #23201c;
+  --ck-hot: #e08a5e;
+  --ck-agent: #8fbccb;
+  --ck-dark: #23201c;
+  --ck-paper: #f3ecdf;
+  --ck-moss: #7f8f7a;
+  --ck-leaf: #a9b89f;
+  --ck-shell: #4c5a48;
+  --ck-sun: #dba545;
+}

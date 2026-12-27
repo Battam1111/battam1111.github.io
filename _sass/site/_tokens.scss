@@ -25,19 +25,7 @@
     // The second colour, the orange of the films: the two bold words of the thesis, the warm parts of the figures.
     --hot: #b04e27;
     --shadow-photo: 0 1px 2px oklch(21% 0.012 255 / 0.06), 0 4px 12px -6px oklch(21% 0.012 255 / 0.12);
-    // The crayons of the drawings (assets/js/crayon.js); the same twelve as in the films, INKS in the WonkyCrayon repo.
-    --ck-line: #8f877a;
-    --ck-faint: #b9b1a4;
-    --ck-body: #2b2723;
-    --ck-eye: #fdfdfb;
-    --ck-hot: #cf6a3b;
-    --ck-agent: #5b9ab3;
-    --ck-dark: #23201c;
-    --ck-paper: #efe6d3;
-    --ck-moss: #6f8a6c;
-    --ck-leaf: #93a888;
-    --ck-shell: #4f6250;
-    --ck-sun: #dba545;
+    // The crayons of the drawings, --ck-*, are in _crayon-inks.scss, which comes from the WonkyCrayon repo.
 
     // What stands behind our own faces is seen for a moment, until they have come. On Windows it is the face the text is
     // set in anyway: a second Chinese one, or the third that `monospace` ends in, has to be opened and read first, 12 to
@@ -112,17 +100,5 @@
     --focus: #9fcbdb;
     --hot: #e89a70;
     --shadow-photo: 0 1px 2px oklch(0% 0 0 / 0.3);
-    --ck-line: #7a7164;
-    --ck-faint: #514a41;
-    --ck-body: #f3ecdf;
-    --ck-eye: #23201c;
-    --ck-hot: #e08a5e;
-    --ck-agent: #8fbccb;
-    --ck-dark: #23201c;
-    --ck-paper: #f3ecdf;
-    --ck-moss: #7f8f7a;
-    --ck-leaf: #a9b89f;
-    --ck-shell: #4c5a48;
-    --ck-sun: #dba545;
   }
 }

@@ -278,7 +278,7 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
     // The ground itself has eyes: the environment that learns along.
     ground(p, u) { const C = p.C, k = u ? there(u, .3, .7) : 0, h = 34 + 26 * k, P = []; for (let i = 0; i <= 24; i++) { const x = -44 + i * 3.4; P.push([x, 1.5 - h * Math.exp(-(((x + 4) / 20) ** 2))]); } p.fill([...P, [38, 6], [-44, 6]], C.line); for (const s of [-1, 1]) u > .84 && u < .9 ? p.bar([-4 + s * 6 - 3, 14 - h], [-4 + s * 6 + 3, 14 - h], 2, C.eye, { on: p.B }) : p.dot(-4 + s * 6 + 1.5, 14 - h, 2.6, C.eye, p.B); p.agent(50 + 3 * k, -14, 14, { look: [-.9, -.3 * k] }); },
     // Measured before anything else.
-    ruler(p, u) { const C = p.C, k = u ? there(u, .3, .72) : 0, r = 20 + 9 * k; p.fill([[-34, -108], [-16, -108], [-16, 0], [-34, 0]], C.paper); for (let i = 1; i < 11; i++) p.bar([-16, -i * 10], [i % 5 ? -22 : -28, -i * 10], 2, C.dark, { on: p.B, seed: i }); p.bar([-14, -2 * r], [26, -2 * r], 2.6, C.hot); p.agent(12, -r, r, { look: [-.8, -.5] }); p.ren({ x: 58, y: 0, h: 56, dir: -1, look: [-1, .1], seed: 6 }); },
+    ruler(p, u) { const C = p.C, k = u ? there(u, .3, .72) : 0, r = 20 + 9 * k; p.fill([[-34, -108], [-16, -108], [-16, 0], [-34, 0]], C.paper); for (let i = 1; i < 11; i++) p.bar([-15, -i * 10], [i % 5 ? -23.5 : -29.5, -i * 10], 3.6, C.dark, { on: p.B, seed: i }); p.bar([-14, -2 * r], [26, -2 * r], 2.6, C.hot); p.agent(12, -r, r, { look: [-.8, -.5] }); p.ren({ x: 58, y: 0, h: 56, dir: -1, look: [-1, .1], seed: 6 }); },
     // Eight runs of one experiment inside a single program: one frame, eight legs hopping at once.
     eight(p, u, t) {
       const C = p.C, k = Math.sin(Math.PI * u), X = 62, T = -112, B = -20; for (const s of [-1, 1]) p.bar([s * 40, B], [s * 44, 0], 4.5, C.line, { seed: s + 5 });
