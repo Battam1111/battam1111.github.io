@@ -29,7 +29,7 @@ layout: default
       {% if page.photo %}
         <div class="home-photo">
           {% assign photo_path = page.photo | prepend: 'assets/img/' %}
-          {% capture photo_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+          {% capture photo_alt %}{% case site.active_lang %}{% when 'zh' %}{{ site.name_zh }} {% when 'ja' %}{{ site.name_ja }} {% endcase %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
           {%
             include figure.liquid loading="eager" priority="high" path=photo_path width="484" height="482"
             sizes="(min-width: 880px) 375px, 51vw" alt=photo_alt cache_bust=true
@@ -52,18 +52,19 @@ layout: default
           {%- comment -%} The handles live in _data/socials.yml (also the source of the sameAs list), not in _config.yml: read them from there. {%- endcomment -%}
           {%- assign socials = site.data.socials %}
           <a href="mailto:{{ socials.email }}"><span lang="en">Email</span><span lang="zh">邮箱</span><span lang="ja">メール</span></a>
-          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" rel="external nofollow noopener" target="_blank">Google Scholar</a>
-          <a href="https://github.com/{{ socials.github_username }}" rel="external nofollow noopener" target="_blank">GitHub</a>
-          <a href="{{ site.huggingface_url }}" rel="external nofollow noopener" target="_blank">Hugging Face</a>
-          <a href="https://x.com/{{ socials.x_username }}" rel="external nofollow noopener" target="_blank">X</a>
-          <a href="{{ site.linkedin_url }}" rel="external nofollow noopener" target="_blank">LinkedIn</a>
+          {%- comment -%} rel="me": this is me too. Until 2026-12-27 these said nofollow, which asks Google not to connect the two pages. {%- endcomment %}
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" rel="me noopener" target="_blank">Google Scholar</a>
+          <a href="https://github.com/{{ socials.github_username }}" rel="me noopener" target="_blank">GitHub</a>
+          <a href="{{ site.huggingface_url }}" rel="me noopener" target="_blank">Hugging Face</a>
+          <a href="https://x.com/{{ socials.x_username }}" rel="me noopener" target="_blank">X</a>
+          <a href="{{ site.linkedin_url }}" rel="me noopener" target="_blank">LinkedIn</a>
           <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}" target="_blank"><span lang="en">CV</span><span lang="zh">简历</span><span lang="ja">履歴書</span></a>
           </span>
           {% if page.platforms %}
             <span class="home-links__group home-links__group--quiet">
             {% for platform in page.platforms %}
               {% if platform.href %}
-                <a href="{{ platform.href }}" rel="external nofollow noopener" target="_blank">{{ platform.label }}</a>
+                <a href="{{ platform.href }}" rel="me noopener" target="_blank">{{ platform.label }}</a>
               {% else %}
                 <span>{{ platform.label }}</span>
               {% endif %}
@@ -87,7 +88,7 @@ layout: default
             {% assign paper_url = 'https://arxiv.org/abs/' | append: paper.arxiv %}
             {% assign figure_path = paper.image | prepend: 'assets/img/' %}
             <article class="paper-card">
-              <a class="paper-card__figure" href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">
+              <a class="paper-card__figure" href="{{ paper_url }}" rel="external noopener" target="_blank">
                 {%
                   include figure.liquid loading="lazy" path=figure_path width=paper.width height=paper.height
                   sizes="(min-width: 760px) 488px, 92vw" alt=paper.alt
@@ -95,13 +96,13 @@ layout: default
               </a>
               <p class="paper-card__venue">{{ paper.venue }}</p>
               <h3 class="paper-card__title">
-                <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">{{ paper.title }}</a>
+                <a href="{{ paper_url }}" rel="external noopener" target="_blank">{{ paper.title }}</a>
               </h3>
               {% if paper.finding %}<p class="paper-card__finding">{{ paper.finding }}</p>{% endif %}
               {% if paper.note %}<p class="paper-card__note">{{ paper.note }}</p>{% endif %}
               <p class="paper-card__links">
-                <a href="{{ paper_url }}" rel="external nofollow noopener" target="_blank">arXiv</a>
-                {% if paper.code %}<a href="{{ paper.code }}" rel="external nofollow noopener" target="_blank"><span lang="en">Code</span><span lang="zh">代码</span><span lang="ja">コード</span></a>{% endif %}
+                <a href="{{ paper_url }}" rel="external noopener" target="_blank">arXiv</a>
+                {% if paper.code %}<a href="{{ paper.code }}" rel="external noopener" target="_blank"><span lang="en">Code</span><span lang="zh">代码</span><span lang="ja">コード</span></a>{% endif %}
                 {% if paper.try %}{% capture try_script %}/assets/js/games/{{ paper.try }}.js{% endcapture %}<a href="#{{ paper.try }}" data-try="{{ paper.try }}" data-src="{{ '/assets/js/games/kit.js' | relative_url | bust_file_cache }} {{ try_script | relative_url | bust_file_cache }}"><span lang="en">Try It</span><span lang="zh">试一下</span><span lang="ja">試してみる</span></a>{% endif %}
               </p>
               {% if paper.film %}
@@ -120,7 +121,7 @@ layout: default
               {% for paper in page.coauthored %}
                 <li>
                   <span class="label-rows__label">{{ paper.venue }}</span>
-                  <a href="https://arxiv.org/abs/{{ paper.arxiv }}" rel="external nofollow noopener" target="_blank">{{ paper.title }}</a>
+                  <a href="https://arxiv.org/abs/{{ paper.arxiv }}" rel="external noopener" target="_blank">{{ paper.title }}</a>
                 </li>
               {% endfor %}
             </ul>
@@ -165,7 +166,7 @@ layout: default
           <ul class="label-rows label-rows--code">
             {% for item in page.open_source %}
               <li>
-                <a class="label-rows__label" href="{{ item.href }}" rel="external nofollow noopener" target="_blank">{{ item.name }}</a>
+                <a class="label-rows__label" href="{{ item.href }}" rel="external noopener" target="_blank">{{ item.name }}</a>
                 <span>{{ item.text }}{% if item.film %} {% include film-link.liquid slug=item.film %}{% endif %}</span>
               </li>
             {% endfor %}

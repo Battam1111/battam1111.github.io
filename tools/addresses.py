@@ -4,9 +4,10 @@
 #   and people keep links. Each line of moved.tsv (old address, tab, where its content is now) becomes a small page that
 #   names the new one and goes there at once. Give a page another address, or take one away: add a line there.
 #   The list of pages, under a second name. Google never read /sitemap.xml of this site ("Couldn't fetch" from 2026-09-29
-#   to 2026-12-27), as on many github.io sites, while the very same file under another name is read
-#   (https://github.com/orgs/community/discussions/199426). So robots.txt names pages.xml, the same file, and pages.txt
-#   is the plain list. sitemap.xml stays: Bing reads it, and so do our own tools.
+#   to 2026-12-27), as on many sites of GitHub Pages. Some got theirs read once the same file had another name or was a
+#   plain list (https://github.com/orgs/community/discussions/199426); as far as they say, all of those had a domain of
+#   their own, so on github.io this is a try. robots.txt names pages.xml, the same file, and pages.txt is the plain list.
+#   sitemap.xml stays: Bing reads it, and so do our own tools. New pages reach Google by asking for each of them.
 #
 #   python tools/addresses.py _site
 import re

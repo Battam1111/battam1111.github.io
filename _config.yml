@@ -311,10 +311,11 @@ enable_publication_thumbnails: true
 # Jekyll Link Attributes
 # -----------------------------------------------------------------------------
 
-# These are the defaults
+# No nofollow (the plugin's default): it asks Google not to connect the page with what it links to, and what this site
+# links to is mostly his own papers, code and profiles.
 external_links:
   enabled: true
-  rel: external nofollow noopener
+  rel: external noopener
   target: _blank
   exclude:
 
