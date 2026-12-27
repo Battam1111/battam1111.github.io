@@ -38,7 +38,8 @@ preview, commit the lock.
 push to main
   -> .github/workflows/deploy.yml
   -> ubuntu runner: bundle install + ImageMagick + `bundle exec jekyll build` (JEKYLL_ENV=production)
-  -> tools/finish.py cuts the fonts to what the pages use and writes the stylesheet into each page (sections 13 and 16)
+  -> tools/finish.py cuts the fonts to what the pages use, writes the stylesheet into each page and makes the small covers
+     of the films (sections 13 and 16)
   -> tools/check_site.py fails the build on what has been live before: an empty link, a wrong-way opening quote, what
      makes a page slow, and three more (they are listed at its top)
   -> JamesIves/github-pages-deploy-action publishes _site/ to the gh-pages branch
@@ -88,7 +89,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `assets/js/figs.js`, `_includes/figs/` | The figures of the essays. A figure is ordinary HTML with its words and its data in it, laid out by the browser; `figs.js` goes over its shapes in crayon. A chart is no exception (`.ch` in `_note-figs.scss`): places are written in the units of the chart and the stylesheet makes percentages of them, so it needs no library and no redrawing (until 2026-12-27 two charts loaded 835 KB of Vega). |
 | `assets/js/bibsearch.js` | The Publications filter and the year chart built from the entries on the page. |
 | `assets/js/count.js` | GoatCounter's own script, unchanged, served from here (section 8). |
-| `tools/finish.py`, `tools/posters.py` | What is done to the built site so that it opens quickly: the fonts and the styles of each page (sections 13 and 16), at every build; the small covers of the films, by hand after a new film. |
+| `tools/finish.py` | What is done to the built site at every build so that it opens quickly: the fonts and the styles of each page, the small covers of the films (sections 13 and 16). |
 | `_includes/icons/*.svg`, `_plugins/icons.rb` | Inline SVG icons. Templates include them directly; the plugin swaps the `<i class="fa-...">` / `<i class="ai ai-...">` markup that the content files and jekyll-socials still write for the same SVGs. A new icon class needs a line in `SiteIcons::ICONS`. |
 | `tools/fontsrc/` | The fonts, whole; each build cuts its own from them into `assets/fonts/` (section 13). Licences in `assets/LICENSES.md`. |
 | `_layouts/about.liquid` | Custom homepage (v30, the line since v31). First screen: two columns, the words at the left (name, role, thesis, "now") and the portrait at the right (280px on a wide screen, 256px on a low one); under both, across the full width, the links and then the affiliation as small print; under those the crayon line, all of it on one laptop screen. Below 880px the portrait stands beside the name alone (40% of the screen, up to 220px) and the rest runs under them. Then Selected papers (first-author papers only, each with the paper's own Figure 1, never a redrawn one, a plain sentence on what it found and the evidence under it), the co-authored list and the acknowledgement (no paragraph ties the papers together: the owner chose on 2026-11-25 to let the cards stand on their own), Essays (those with a film, each by its character, straight from the posts), News (milestones from `_news`) beside Open source, **Teaching & Service**, contact. Every word comes from `_pages/about.md`. Not the stock al-folio about layout. |
@@ -301,7 +302,7 @@ the crayon line and the films (section 5): GoatCounter adds every path up, event
 | News timeline | `_news/*.md` (one file per item, inline trilingual spans): first what happened (`news__lead`), then which paper (`news__what`). Milestones only (papers, positions, awards); essays are not news |
 | Essays (at `/blog/`, called Notes until 2026-12-26) | `_posts/<date>-<slug>.md` (English), `_posts/zh/` and `_posts/ja/` (same file name); figures `_includes/figs/<slug>/<name>.<lang>.html`, or a single `<name>.html` that picks its words by `page.lang` when the numbers in it are the same in all three (the two charts of Crooked Environments), their styles `_sass/site/_essay-figs.scss`, `_note-figs.scss`; its share cards `assets/og/<slug>.{zh,en}.jpg` (1200x630, made with the film by the self-media window; the build fails without them) |
 | Where a Japanese title may break | `_data/ja_titles.yml`, one line per essay: Safari does not find the phrases of a Japanese title itself. A new essay needs its line; without one `tools/check_site.py` stops the build |
-| Films | `_data/films.yml`: title, character and length of each, and what its four files are; an essay in that list shows its film by itself, a paper or project links it with `film: <slug>`. After adding one: `python tools/posters.py` (section 16); the build stops without its small covers |
+| Films | `_data/films.yml`: title, character and length of each, and what its four files are; an essay in that list shows its film by itself, a paper or project links it with `film: <slug>`. The cover carries the title, as it does wherever the film is posted: a new title means a new cover (`assets/video/<slug>/{zh,en}.jpg`), whose small sizes the build makes (section 16) |
 | Publications list | `_bibliography/papers.bib` (rendered by the scholar `bib.liquid` template) |
 | Nav labels, UI strings | `_includes/header.liquid`, `footer.liquid`; the words of the line, the films and the essay pages, and who wrote an essay, in `_data/words.yml` |
 | CV text | `tools/cv/cv.html` (then rebuild the PDF) |
@@ -384,7 +385,8 @@ other headings), of which a page fetches only those it needs.
   outlines). `tools/` is not published, so without the next step the text is in the reader's own faces (Songti SC on a
   Mac, Microsoft YaHei on Windows...), never in blank boxes; a character missing from a cut falls back the same way.
 - `tools/finish.py _site` cuts them, names each file after its content, and writes the names into the pages. The preview
-  and the deploy both run it after `jekyll build`, with `fonttools==4.56.0` and `brotli==1.1.0` (pinned in `deploy.yml`).
+  and the deploy both run it after `jekyll build`, with `fonttools==4.56.0`, `brotli==1.1.0` and, for the covers of the
+  films (section 16), `pillow==12.2.0` (pinned in `deploy.yml`).
 - A new weight, a heavier italic or a smaller optical size in the stylesheet has to be let through in `LATIN` there: what
   is not kept is shown at the nearest one that is.
 
@@ -420,7 +422,6 @@ job, no version numbers in a name (the history is in git).
 - `tools/fonts/`: the fonts the CV is set in.
 - `tools/fontsrc/`: the whole faces of the site, which `finish.py` cuts (section 13).
 - `tools/finish.py`, `tools/check_site.py`: at the top of `tools/`, because the deploy runs them on the whole built site.
-- `tools/posters.py`: the small covers of the films (section 16).
 
 A new program goes into the folder of the job it does, or into a new folder named for a new job. Dated working
 material, drafts, screenshots and anything with contact details do not come into this repo at all (section 14).
@@ -453,8 +454,8 @@ and every further one takes a tenth of a second or more from far away.
 - What stands behind our own faces until they have come is, on Windows, the one the text is set in anyway: a second and a
   third Chinese face, opened only for a heading and a small label, cost as much again.
 - The two faces of the first screen are asked for with the page; every face is cut to the letters in use (section 13).
-- The portrait goes first (`fetchpriority`); a film shows a cover of its own size (`<name>-180.webp`, `-540.webp`): after
-  adding a film run `python tools/posters.py`.
+- The portrait goes first (`fetchpriority`); a film shows a cover of the size it is shown at (`<name>-180.webp`,
+  `-540.webp`), which `tools/finish.py` makes of the whole one at every build, so the two cannot differ.
 - No script holds up anything, none comes from elsewhere, and the line starts as soon as its first strokes are done.
 - The page behind a link is made ready while the pointer rests on it or the finger goes down (`speculationrules`).
 

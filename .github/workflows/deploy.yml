@@ -41,16 +41,17 @@ jobs:
           bundle exec jekyll build --config _config.yml,_version.yml
 
       # Every font is cut to the characters, weights and sizes the built pages use, and the stylesheet is written into the
-      # pages, so the first screen needs one answer from the server (tools/finish.py, sources of the fonts in tools/fontsrc/).
+      # pages, so the first screen needs one answer from the server; the covers of the films get their small sizes
+      # (tools/finish.py, sources of the fonts in tools/fontsrc/).
       - name: Setup Python 🐍
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Cut the fonts and write the styles into the pages 🔤
+      - name: Cut the fonts, write the styles into the pages, make the small covers 🔤
         run: |
-          # Pinned to the versions the fonts were checked with (DEVELOPMENT.md section 13).
-          pip install --quiet fonttools==4.56.0 brotli==1.1.0
+          # Pinned to the versions the fonts and the covers were checked with (DEVELOPMENT.md section 13).
+          pip install --quiet fonttools==4.56.0 brotli==1.1.0 pillow==12.2.0
           python tools/finish.py _site
 
       # Two faults that have been live before fail the build here, in the preview and in the deploy alike, so they

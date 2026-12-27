@@ -33,7 +33,7 @@ essay without a line there, or a title that was changed in one of the two places
 server (the counter's does not answer in mainland China, and the drawings waited for it; two charts took 835 KB of
 libraries); an animation without an end in a stylesheet (it wakes the page at every frame for as long as it is open); a
 stylesheet that holds up the first screen (tools/finish.py writes it into the page); a film without its small covers
-(tools/posters.py makes them); a home page that needs more than HOME_KB for its first screens.
+(tools/finish.py makes them of its cover); a home page that needs more than HOME_KB for its first screens.
 
 Usage: python tools/check_site.py <built site dir>     (one line per finding; exit 1 if there is any)
 """
@@ -142,7 +142,7 @@ def slow(root: pathlib.Path, name: str, html: str):
             yield "an animation without an end in its styles"
     for cover in set(re.findall(r'"?(/assets/video/[^"\s>]+-(?:180|540)\.webp)', html)):
         if not (root / cover[1:]).is_file():
-            yield f"no small cover {cover}: run tools/posters.py"
+            yield f"no small cover {cover}: is the cover it is made of there, {re.sub(r'-[0-9]+[.]webp$', '.jpg', cover)}?"
     if name in ("index.html", "zh/index.html", "ja/index.html"):
         faces = re.findall(r"@font-face\{[^}]*?(/assets/fonts/[\w.-]+)", html)
         scripts = re.findall(r'<script[^>]*\ssrc="?(/assets/js/[^"?\s>]+)', html)

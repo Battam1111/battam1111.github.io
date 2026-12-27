@@ -14,8 +14,11 @@
 #   put there: an open film, a game, the button back to the top. A rule about a class whose name occurs neither in the
 #   page nor in any script is left out. The styles of the figures (figs.css) are only for the essays that have some:
 #   their link stands right before the first figure, so it holds up nothing above it.
+#   Covers. The cover of a film (assets/video/<film>/<language>.jpg) is 720x1280 and weighs 110 to 175 KB; a page shows it
+#   60 pixels wide on a paper card and 264 to 300 in an essay, so <language>-180.webp and <language>-540.webp are made from
+#   it here. They are in no repo: a cover that is replaced brings its small ones along by itself.
 #
-#   pip install fonttools brotli && python tools/finish.py _site
+#   pip install fonttools brotli pillow && python tools/finish.py _site
 # Sources of the faces: tools/fontsrc/ (assets/LICENSES.md says where each comes from).
 import hashlib
 import io
@@ -28,6 +31,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
+from PIL import Image
 
 SOURCES = Path(__file__).resolve().parent / "fontsrc"
 SHAPING = ["kern", "mark", "mkmk", "ccmp", "locl"]
@@ -223,6 +227,15 @@ def main():
             html = html[:at] + link + html[at:]
         p.write_text(html, encoding="utf-8")
     print(f"{len(pages)} pages finished; the styles at the head of a page: {min(sizes)} to {max(sizes)} characters of the {len(whole)}")
+
+    # ---------- Covers ----------
+    covers = sorted((root / "assets" / "video").glob("*/*.jpg"))
+    for cover in covers:
+        with Image.open(cover) as im:
+            for wide, quality in ((180, 70), (540, 72)):
+                small = im.convert("RGB").resize((wide, round(wide * im.height / im.width)), Image.LANCZOS)
+                small.save(cover.with_name(f"{cover.stem}-{wide}.webp"), quality=quality, method=6)
+    print(f"{len(covers)} covers of films, each in two small sizes")
 
 
 if __name__ == "__main__":

@@ -399,7 +399,8 @@
     font-size: 0.875rem;
   }
 
-  // The film of the paper, under its links: the cover, the title of the film and its length.
+  // The film of the paper, under its links: the cover, the title of the film and its length. The cover stands taller than
+  // the row: it is cut mostly at its foot, where there is only ground, so the title in it keeps some room above.
   .paper-card__film {
     display: grid;
     grid-template-columns: 60px minmax(0, 1fr);
@@ -413,7 +414,7 @@
       width: 60px;
       height: 88px;
       object-fit: cover;
-      object-position: 50% 42%;
+      object-position: 50% 20%;
       border-radius: 8px;
       outline: 1px solid var(--rule);
     }
@@ -430,8 +431,7 @@
     small {
       display: block;
       margin-top: 3px;
-      font-size: 0.8125rem;
-      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem; // no tabular figures: Inter widens the hyphen along with them ("One - minute film")
       color: var(--ink-3);
     }
 
