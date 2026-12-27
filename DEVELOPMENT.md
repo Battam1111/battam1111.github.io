@@ -385,7 +385,8 @@ other headings), of which a page fetches only those it needs.
 - The whole faces are in `tools/fontsrc/` (Noto as static 600 instances of google/fonts' variable files, TrueType
   outlines). `tools/` is not published, so without the next step the text is in the reader's own faces (Songti SC on a
   Mac, Microsoft YaHei on Windows...), never in blank boxes; a character missing from a cut falls back the same way.
-- `tools/finish.py _site` cuts them, names each file after its content, and writes the names into the pages. The preview
+- `tools/finish.py _site` cuts them, names each file after its content, and writes the names into the pages. The files
+  carry no time of the build, so a deploy that changes no letter leaves the names as they are. The preview
   and the deploy both run it after `jekyll build`, with `fonttools==4.56.0`, `brotli==1.1.0` and, for the covers of the
   films (section 16), `pillow==12.2.0` (pinned in `deploy.yml`).
 - A new weight, a heavier italic or a smaller optical size in the stylesheet has to be let through in `LATIN` there: what

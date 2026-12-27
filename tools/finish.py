@@ -83,12 +83,14 @@ def headings(html):
 
 
 def cut(source, chars, features, axes=None):
-    font = TTFont(source)
+    # Not stamped with the time of the build: the same letters give the same file, so its name stays, and whoever has been
+    # here before does not fetch it again after every deploy.
+    font = TTFont(source, recalcTimestamp=False)
     if axes and "fvar" in font:
         font = instancer.instantiateVariableFont(font, axes)
         font.flavor, whole = None, io.BytesIO()
         font.save(whole)
-        font = TTFont(io.BytesIO(whole.getvalue()))
+        font = TTFont(io.BytesIO(whole.getvalue()), recalcTimestamp=False)
     # Figures of one width are for the figures. The feature of Inter also widens the space, the hyphen and the brackets, and
     # a sentence with a number in it falls apart ("two - digit"): only the ten figures keep it.
     figures = {name for code, name in font.getBestCmap().items() if 48 <= code <= 57}
