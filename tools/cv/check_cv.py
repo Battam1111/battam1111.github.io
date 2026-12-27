@@ -75,13 +75,13 @@ EN_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
 L10N = {
     "en": {
         "heads": ("EDUCATION", "EXPERIENCE", "SELECTED PUBLICATIONS", "OPEN SOURCE", "SKILLS"),
-        "date_ok": rf"{EN_MONTH} \d{{4}} – (?:Present|{EN_MONTH} \d{{4}})",
+        "date_ok": rf"{EN_MONTH} \d{{4}} – (?:Present|{EN_MONTH} \d{{4}}|\d{{4}} \(expected\))",
         "date_bad": rf"\d{{4}} (?:to|-) (?:present|Present|{EN_MONTH})",
         "msra": ("Microsoft Research Asia", "Research Intern"),
     },
     "zh": {
         "heads": ("教育背景", "实习经历", "代表论文", "开源项目", "专业技能"),
-        "date_ok": r"\d{4}\.\d{2} – (?:至今|\d{4}\.\d{2})",
+        "date_ok": r"\d{4}\.\d{2} – (?:至今|\d{4}\.\d{2}|\d{4}（预计）)",
         "date_bad": r"\d{4}\.\d{2}\s*(?:至|-|—|~)\s*(?:今|\d{4})",
         "msra": ("微软亚洲研究院", "研究实习生"),
     },
