@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://battam1111.github.io/sitemap.xml
+Sitemap: https://battam1111.github.io/pages.xml
