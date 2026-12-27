@@ -5,7 +5,7 @@ PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/nonco
 // The figures of the essays in Wonky Crayon, the style of the films. A figure is ordinary HTML: its words, its layout and
 // its data are in the page, in three languages, and stay there. This file only draws what is not a word. RULES says what
 // each kind of element looks like (a bar is a block of crayon, an attempt is a small agent with eyes, a step is a cube);
-// it reads where the browser put the element and draws there, on one canvas behind the words, with the pen of line.js.
+// it reads where the browser put the element and draws there, on one canvas behind the words, with the pen of crayon.js.
 // So a figure follows its text on every screen, in every language, light and dark, and when a slider moves it. The
 // stylesheet (_sass/site/_crayon-figs.scss) takes the plain boxes away once a figure is drawn (.ck); without this script,
 // or on paper, the plain figure is all there.

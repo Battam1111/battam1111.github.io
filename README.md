@@ -28,7 +28,7 @@ Source for **[battam1111.github.io](https://battam1111.github.io)**. A heavily c
 | Publications | `_bibliography/papers.bib` |
 | CV (source) | `tools/cv/cv.html` (+ `python tools/cv/build_cv.py` rebuilds `assets/pdf/cv.pdf`) |
 | Site config | `_config.yml` |
-| Stylesheet, drawings | `_sass/site/*.scss`, `assets/js/line.js` |
+| Stylesheet, drawings | `_sass/site/*.scss`, `assets/js/line.js`; `assets/js/crayon.js` comes whole from [WonkyCrayon](https://github.com/Battam1111/WonkyCrayon) |
 
 The full content inventory and the where-each-string-lives table are in DEVELOPMENT.md §9.
 

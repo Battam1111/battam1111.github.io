@@ -23,7 +23,8 @@ Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
 `_posts/`, `_includes/figs/`, `assets/video/`, `assets/og/`, `assets/img/og-card.png`, and the characters that the code
 draws, wherever they appear: © 2026 Yanjun Chen, under
 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Share them whole, with my name and a link to where
-they come from, unchanged, and not for money.
+they come from, unchanged, and not for money. The two parts of `assets/js/crayon.js` that are the characters themselves say
+so at their heads: they are under this license too, not under the one above.
 
 ## What others made
 

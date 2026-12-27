@@ -7,7 +7,7 @@
 #          brings the essay its character in the lists. A film without an essay says where it leads instead: `href`,
 #          `work` (the name there) and `kind` (paper or code); the paper or project links it with `film: <slug>`
 #          (about.md, papers.bib).
-#   who    its character, one of CAST in assets/js/line.js.
+#   who    its character, one of CAST in assets/js/crayon.js.
 #   zh/en  its title, the one it goes by wherever it is posted: when it changes there, it changes here, and so do the
 #          pictures that carry it, its cover and the share cards of its essay (assets/og/). Every film is listed under
 #          the one that is playing, in this order (_includes/films.liquid).
