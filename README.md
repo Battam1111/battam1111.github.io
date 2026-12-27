@@ -1,4 +1,4 @@
-# Yanjun Chen — Academic Homepage
+# Yanjun Chen: Academic Homepage
 
 Source for **[battam1111.github.io](https://battam1111.github.io)**. A heavily customized fork of
 [al-folio](https://github.com/alshedivat/al-folio) (Jekyll), iterated across 20+ versions.
@@ -34,4 +34,14 @@ The full content inventory and the where-each-string-lives table are in DEVELOPM
 
 ## License
 
-The al-folio theme is released under the [MIT License](LICENSE).
+© 2026 Yanjun Chen, except for the theme and what others made. [LICENSE.md](LICENSE.md) says which files are under which
+license; in short:
+
+- **The al-folio theme:** MIT, as it came.
+- **The code written for this site**, the crayon drawing included:
+  [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Read it, learn from it, use it
+  for anything that is not commercial, and keep its notice with it.
+- **The drawings, the characters, the films and the essays:**
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Share them whole, with my name, unchanged, and not
+  for money.
+- **The name** Wonky Crayon (歪蜡笔), my portrait and my CV are not licensed.

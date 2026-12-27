@@ -1,3 +1,7 @@
+/*!
+Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
+*/
 // The line on the home page, as an environment. The ground is whatever the reader draws; the dot is the agent. It knows
 // only where it is and how fast it goes, and it can push left, push right or not push, too weakly to climb a slope in
 // one go. It learns by Sarsa(lambda) with tile coding (the mountain car of Sutton & Barto, chapter 12, on any ground),

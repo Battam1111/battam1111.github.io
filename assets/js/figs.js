@@ -1,3 +1,7 @@
+/*!
+Required Notice: Copyright 2026 Yanjun Chen (https://battam1111.github.io)
+PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
+*/
 // The figures of the essays in Wonky Crayon, the style of the films. A figure is ordinary HTML: its words, its layout and
 // its data are in the page, in three languages, and stay there. This file only draws what is not a word. RULES says what
 // each kind of element looks like (a bar is a block of crayon, an attempt is a small agent with eyes, a step is a cube);

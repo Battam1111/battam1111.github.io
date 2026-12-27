@@ -352,8 +352,8 @@ featured-note card and the dated list of notes on the home page, the byline with
 the per-post `og_image`, `poster` and `kicker` keys, the old share card and its source, the timed redirect of the 404 page.
 
 **v32 (2026-12-27)**: a site that does not stutter and opens at once (section 16). Out went Vega and its three companions
-with `vega-setup.js`, the `third_party_libraries` of `_config.yml` and the CSP exception for them, `tools/fonts/`
-(`tools/finish.py` does its work and more), the entrance of the first screen, the sections that arrived on scroll, and
+with `vega-setup.js`, the `third_party_libraries` of `_config.yml` and the CSP exception for them, the script
+in `tools/fonts/` that cut the headings' fonts (`tools/finish.py` does its work and more), the entrance of the first screen, the sections that arrived on scroll, and
 the frosted glass of the top bar.
 
 ## 12. v24 cleanup (what was removed, what was deliberately kept)
@@ -410,7 +410,10 @@ Most names in this repo are not ours to choose. What fixes each of them:
   carry the same name under `_posts/zh/` and `_posts/ja/` (jekyll-polyglot).
 - **jekyll-scholar**: `_bibliography/papers.bib`.
 - **GitHub**: the repo's own name (`<user>.github.io` is what makes it the user site), `.github/workflows/`,
-  `README.md`, `LICENSE`, `.gitattributes`, `.gitignore`.
+  `README.md`, `LICENSE.md`, `.gitattributes`, `.gitignore`. GitHub labels the whole repo with the license whose bare text
+  it finds at the top, so the MIT text of al-folio is in `LICENSES/` (until 2026-12-27 it stood at the top, and
+  everything here passed for MIT); `LICENSE.md` says which files are under which license. Whatever is added from somebody
+  else goes into `assets/LICENSES.md`; the notice at the head of our scripts is put there by `tools/finish.py`.
 - **Crawlers**: `robots.txt`, `sitemap.xml`, and `b7d3bf4ebb505c273f1876f024b317a2.txt` (the IndexNow key: the file
   has to carry the key as its name).
 - **Readers' links**: everything under `assets/` is served at that path, and other sites link to some of it

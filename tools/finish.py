@@ -17,6 +17,7 @@
 #   Covers. The cover of a film (assets/video/<film>/<language>.jpg) is 720x1280 and weighs 110 to 175 KB; a page shows it
 #   60 pixels wide on a paper card and 264 to 300 in an essay, so <language>-180.webp and <language>-540.webp are made from
 #   it here. They are in no repo: a cover that is replaced brings its small ones along by itself.
+#   Notices. Every script of ours starts with the notice its license asks for (LICENSE.md, where the line is taken from).
 #
 #   pip install fonttools brotli pillow && python tools/finish.py _site
 # Sources of the faces: tools/fontsrc/ (assets/LICENSES.md says where each comes from).
@@ -246,6 +247,14 @@ def main():
                 small = im.convert("RGB").resize((wide, round(wide * im.height / im.width)), Image.LANCZOS)
                 small.save(cover.with_name(f"{cover.stem}-{wide}.webp"), quality=quality, method=6)
     print(f"{len(covers)} covers of films, each in two small sizes")
+
+    # ---------- Notices ----------
+    # Whoever passes our code on has to pass its notice on (LICENSE.md), so every script of ours carries it to the reader.
+    whose = re.search(r"^Required Notice: .+$", (Path(__file__).resolve().parents[1] / "LICENSE.md").read_text(encoding="utf-8"), re.M)[0]
+    for script in sorted((root / "assets" / "js").rglob("*.js")):
+        code = script.read_text(encoding="utf-8")
+        if whose not in code and script.name != "count.js":
+            script.write_text(f"/*!\n{whose}\nPolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0\n*/\n{code}", encoding="utf-8")
 
 
 if __name__ == "__main__":
