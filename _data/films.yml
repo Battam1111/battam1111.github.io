@@ -1,14 +1,16 @@
 # The one-minute films (made by the self-media window, SelfMedia/03_content/<essay>/film/). A film is four files,
-# assets/video/<slug>/{zh,en}.{mp4,jpg}: portrait 720x1280 with the subtitles in the picture, and its cover. Chinese
-# pages play the Chinese one, English and Japanese pages the English one.
+# assets/video/<slug>/{zh,en}.{mp4,jpg}: portrait 720x1280 with the subtitles in the picture, and its cover, the one it
+# has wherever it is posted, title included, moved up a little so that the buttons of the player hide nothing (the
+# self-media window makes it: `web.py poster <essay>`). Chinese pages play the Chinese one, English and Japanese pages
+# the English one.
 #   slug   the address of the essay it belongs to: the essay then shows it by itself (_layouts/post.liquid), and it
 #          brings the essay its character in the lists. A film without an essay says where it leads instead: `href`,
 #          `work` (the name there) and `kind` (paper or code); the paper or project links it with `film: <slug>`
 #          (about.md, papers.bib).
 #   who    its character, one of CAST in assets/js/line.js.
-#   zh/en  its title, the one it goes by wherever it is posted: when it changes there, it changes here, and the share
-#          cards of its essay (assets/og/), which carry it, are cut again. Every film is listed under the one that is
-#          playing, in this order (_includes/films.liquid).
+#   zh/en  its title, the one it goes by wherever it is posted: when it changes there, it changes here, and so do the
+#          pictures that carry it, its cover and the share cards of its essay (assets/og/). Every film is listed under
+#          the one that is playing, in this order (_includes/films.liquid).
 #   line   one picture out of the essay, under its title on the home page: a scene or a quote, never a maxim.
 #   secs   how long each version is; tools/check_site.py holds the numbers on the pages against the files.
 - slug: being-above-others

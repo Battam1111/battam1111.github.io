@@ -1,4 +1,4 @@
-# The small pictures of the films. A poster (assets/video/<film>/<language>.jpg) is 720x1280 and weighs 95 to 170 KB; a
+# The small pictures of the films. A poster (assets/video/<film>/<language>.jpg) is 720x1280 and weighs 110 to 175 KB; a
 # page shows it 60 pixels wide on a paper card and 264 to 300 in an essay. From each this writes <language>-180.webp and
 # <language>-540.webp beside it. Run it after a film has been added and commit what it writes:
 #   pip install pillow && python tools/posters.py
