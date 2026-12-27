@@ -68,6 +68,7 @@ layout: default
     <ul class="cast">
       {% for post in next_two limit: 2 %}{% include cast-cell.liquid post=post turn=forloop.index0 %}{% endfor %}
     </ul>
+    <p class="cast-note">{{ w.drawn }}</p>
     {% comment %} With the platforms that readers of this language use. {% endcomment %}
     <div class="after__who">
       <img src="/assets/img/prof_pic-480.webp" alt="" width="78" height="104" loading="lazy">

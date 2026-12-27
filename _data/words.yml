@@ -37,6 +37,8 @@
 #               friend; {s} the reader's seconds, {m} theirs. tape runs in the look back: {t} seconds, {n} sums practised, {p}
 #               per cent of the last 500 right (tape_new: before there have been 500); how: when it could do them all, and on
 #               which sum {k} the reader was then
+#   drawn      how the pictures are made, under the characters of the home page and at the foot of an essay. That repo can be
+#              read but is not open source: it is never called that, and stays out of the Open Source list of about.md
 #   read, paper, code   where a film leads; TITLE is replaced
 en:
   min: N min read
@@ -49,6 +51,7 @@ en:
   next: Read Next
   essays: Essays
   all_essays: All Essays
+  drawn: 'Drawn by code, crooked on purpose, in <a href="https://github.com/Battam1111/WonkyCrayon" rel="noopener" target="_blank">Wonky Crayon</a>.'
   name: Yanjun Chen
   about: PhD candidate at The Hong Kong Polytechnic University, research intern at Microsoft Research Asia, Singapore. I work on RL environments for long-horizon agents.
   home: Home
@@ -293,6 +296,7 @@ zh:
   next: 接着读
   essays: 文章
   all_essays: 全部文章
+  drawn: '画都是程序画的，故意画歪，画法叫<a href="https://github.com/Battam1111/WonkyCrayon" rel="noopener" target="_blank">歪蜡笔</a>。'
   name: 陈彦筠
   about: 香港理工大学博士生，微软亚洲研究院（新加坡）研究实习生。研究长程 Agent 的 RL 环境。
   home: 首页
@@ -537,6 +541,7 @@ ja:
   next: つづけて読む
   essays: エッセイ
   all_essays: すべてのエッセイ
+  drawn: '絵はプログラムで描き、わざと歪ませています。画風の名前は <a href="https://github.com/Battam1111/WonkyCrayon" rel="noopener" target="_blank">Wonky Crayon</a>。'
   name: Yanjun Chen
   about: 香港理工大学の博士候補者、Microsoft Research Asia（シンガポール）のリサーチインターン。長期タスクに取り組むエージェントのための RL 環境を研究しています。
   home: プロフィール

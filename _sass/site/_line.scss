@@ -1,6 +1,6 @@
 // The crayon line that runs through the site, and everything that stands on it: the small environment under the first
 // screen, the characters of the essays, the line under an essay's title, the screening room of the films, and the page
-// that is not there. The drawings themselves are made by assets/js/line.js, in the colours --ck-* of _tokens.scss.
+// that is not there. The drawings themselves are made by assets/js/crayon.js, in the colours --ck-* of _tokens.scss.
 @layer components {
   // ---------- The site's mark: the agent, at the left end of the bar ----------
   .mark {
@@ -198,6 +198,18 @@
       z-index: 1;
       display: inline-block;
       padding-block: 3px;
+    }
+  }
+
+  // How they are drawn, under them.
+  .cast-note {
+    margin-top: var(--space-6);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+
+    a {
+      color: var(--ink-2);
     }
   }
 

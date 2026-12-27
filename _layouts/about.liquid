@@ -146,6 +146,7 @@ layout: default
           {% if film %}{% include cast-cell.liquid post=post turn=turn %}{% assign turn = turn | plus: 1 %}{% endif %}
         {% endfor %}
       </ul>
+      <p class="cast-note">{{ w.drawn }}</p>
     </section>
 
     <div class="home-section home-two">
