@@ -1,8 +1,0 @@
-# Coauthor -> profile-link map, keyed by lowercase last name. _layouts/bib.liquid (~lines
-# 73-74) turns matching author names on the publications page into hyperlinks.
-# Emptied in v24 (was Einstein's collaborators). Authors render as plain text without this;
-# populate to link real collaborators. Example:
-#
-#   "shen":
-#     - firstname: ["Xiaoyu"]
-#       url: https://shen-xiaoyu.github.io/

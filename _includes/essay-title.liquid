@@ -1,3 +1,0 @@
-{%- comment -%} The title of an essay as it stands on a page, with its places to break where it has some (_data/title_breaks.yml). {%- endcomment -%}
-{%- assign title_breaks = site.data.title_breaks[site.active_lang][include.post.slug] -%}
-{%- if title_breaks -%}{{ title_breaks | replace: '_', '&nbsp;' | replace: '|', '<wbr>' }}{%- else -%}{{ include.post.title }}{%- endif -%}
