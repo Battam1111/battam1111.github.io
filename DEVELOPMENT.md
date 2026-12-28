@@ -103,7 +103,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
 | `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). The build also serves it as `pages.xml`, and as the plain list `pages.txt`: Google never managed to read `/sitemap.xml` here (`tools/addresses.py`). |
 | `tools/moved.tsv` | The addresses this site once had and where their content is now, one per line; the build makes a page at each that leads there (`tools/addresses.py`). Give a page another address, or take one away: add a line. |
-| `tools/short.tsv` | The short addresses, `battam1111.github.io/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`). A film with an essay needs one; the build stops without it. |
+| `tools/short.tsv` | The short addresses, `battam1111.github.io/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`), or a file, or a page elsewhere. A film with an essay needs one, and the build stops without it; a film that leads elsewhere has one under its own name (`/c3`, `/vmaxrl`). |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
 | `_data/socials.yml` | Email, ORCID, Scholar, GitHub, X. |
 | `_bibliography/papers.bib` | Real publications. |

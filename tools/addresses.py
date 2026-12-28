@@ -5,7 +5,8 @@
 #   names the new one and goes there at once. Give a page another address, or take one away: add a line there.
 #   Short addresses. battam1111.github.io/smart opens the essay in the reader's own language, for where a link cannot be
 #   clicked and has to be typed. Each line of short.tsv becomes a small page that carries the title and the share card of
-#   the page it opens, and tells it which short address the reader came by (assets/js/site.js counts that). A shortening
+#   the page it opens, and tells it which short address the reader came by (assets/js/site.js counts that). It may also
+#   lead to a file, or away from this site; a film without an essay has one by itself, under its own name. A shortening
 #   service would do the same from an address that is not ours, and every link given out would end with it.
 #   The list of pages, under a second name. Google never read /sitemap.xml of this site ("Couldn't fetch" from 2026-09-29
 #   to 2026-12-27), as on many sites of GitHub Pages. Some got theirs read once the same file had another name or was a
@@ -46,19 +47,26 @@ SHORT = """<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 {card}
-<link rel="canonical" href="{to}">
+<link rel="canonical" href="{page}">
 <script>
 (function () {{
-  var to = {pages}, mark = "{mark}", q = location.search;
-  if (mark && !/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref=" + mark;
-  location.replace((to[(navigator.language || "").slice(0, 2).toLowerCase()] || to.en) + q + (location.hash || "{part}"));
+{go}
 }})();
 </script>
-<noscript><meta http-equiv="refresh" content="0; url={to}{part}"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url={to}"></noscript>
 </head>
-<body><p><a href="{to}{part}">{to}</a></p></body>
+<body><p><a href="{to}">{to}</a></p></body>
 </html>
 """
+OURS = """  var to = {pages}, q = location.search;
+  if (!/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref={name}";
+  location.replace((to[(navigator.language || "").slice(0, 2).toLowerCase()] || to.en) + q + (location.hash || "{part}"));"""
+# Nobody counts there, so it is counted on the way, by the rules of count.js: not at home, not for a robot, not for who opted out.
+AWAY = """  try {{
+    if (location.origin === "{host}" && !navigator.webdriver && localStorage.getItem("skipgc") !== "t")
+      navigator.sendBeacon("https://battam1111.goatcounter.com/count?p=from-{name}&t=from-{name}&e=true");
+  }} catch (e) {{}}
+  location.replace("{to}");"""
 
 
 def rows(name):
@@ -70,41 +78,45 @@ def built(site, address):
     return site / (address.strip("/") + "/index.html" if address.endswith("/") and address != "/" else address.strip("/") or "index.html")
 
 
-def put(site, table, address, to, html):
-    if not built(site, to).exists():
+def spot(site, table, address, to):
+    """The file for a new address, once it is sure that there is a page to lead to and that the address is free."""
+    if to.startswith("/") and not built(site, to).exists():
         sys.exit(f"{table} sends {address} to {to}, and there is no such page")
     place = built(site, address)
     if place.exists():
         sys.exit(f"{table} gives {address} away, but the site still has a page there")
     place.parent.mkdir(parents=True, exist_ok=True)
-    place.write_text(html, encoding="utf-8", newline="\n")
+    return place
 
 
 def short(site, name, to):
-    """The page behind a short address. A file (the CV) has no other tongues, no card, and nobody there to count."""
-    page, _, part = to.partition("#")
-    pages, card, mark = {"en": page}, "<title>Yanjun Chen 陈彦筠</title>", ""
-    if page.endswith("/") and built(site, page).exists():
-        pages |= {tongue: f"/{tongue}{page}" for tongue in ("zh", "ja") if built(site, f"/{tongue}{page}").exists()}
-        head = built(site, page).read_text(encoding="utf-8").partition("</head>")[0]
-        tags = re.findall(r'<title>[^<]+</title>|<meta (?:name="description"|name="twitter:|property="og:)[^>]*>', head)
-        if sum("og:" in t for t in tags) < 5:
-            sys.exit(f"short.tsv: no share card found on {page} for /{name}")
-        card, mark = "\n".join(tags), name
-    return SHORT.format(card=card, to=escape(HOST + page), pages=json.dumps(pages), mark=mark, part="#" + part if part else "")
+    """The page behind a short address."""
+    page, hash_, part = to.partition("#")
+    if not (page.startswith("/") and page.endswith("/")):  # a file of ours, or somebody else's page
+        full = escape(to if "://" in to else HOST + to)
+        return SHORT.format(card="<title>Yanjun Chen 陈彦筠</title>", page=full, to=full, go=AWAY.format(host=HOST, name=name, to=to))
+    pages = {"en": page} | {tongue: f"/{tongue}{page}" for tongue in ("zh", "ja") if built(site, f"/{tongue}{page}").exists()}
+    head = built(site, page).read_text(encoding="utf-8").partition("</head>")[0]
+    tags = re.findall(r'<title>[^<]+</title>|<meta (?:name="description"|name="twitter:|property="og:)[^>]*>', head)
+    if sum("og:" in t for t in tags) < 5:
+        sys.exit(f"short.tsv: no share card found on {page} for /{name}")
+    return SHORT.format(card="\n".join(tags), page=escape(HOST + page), to=escape(HOST + to),
+                        go=OURS.format(pages=json.dumps(pages), name=name, part=hash_ + part))
 
 
 def main():
     site = Path(sys.argv[1])
     moved, brief = rows("moved.tsv"), rows("short.tsv")
+    for film in re.split(r"^- slug: ", (HERE.parent / "_data" / "films.yml").read_text(encoding="utf-8"), flags=re.M)[1:]:
+        slug, away = film.split()[0], re.search(r"^  href: (\S+)", film, re.M)
+        if away:
+            brief.append([slug, away[1]])
+        elif not any(f"/{slug}/" in to for _, to in brief):
+            sys.exit(f"short.tsv has no short address for the essay of {slug}")
     for old, new in moved:
-        put(site, "moved.tsv", old, new, PAGE.format(to=escape(HOST + new), host=HOST))
+        spot(site, "moved.tsv", old, new).write_text(PAGE.format(to=escape(HOST + new), host=HOST), encoding="utf-8", newline="\n")
     for name, to in brief:
-        put(site, "short.tsv", f"/{name}/", to.partition("#")[0], short(site, name, to))
-    films = re.split(r"^- slug: ", (HERE.parent / "_data" / "films.yml").read_text(encoding="utf-8"), flags=re.M)[1:]
-    unnamed = [f.split()[0] for f in films if "\n  href:" not in f and not any(f"/{f.split()[0]}/" in to for _, to in brief)]
-    if unnamed:
-        sys.exit(f"short.tsv has no short address for the essay of {', '.join(unnamed)}")
+        spot(site, "short.tsv", f"/{name}/", to.partition("#")[0]).write_text(short(site, name, to), encoding="utf-8", newline="\n")
     listed = (site / "sitemap.xml").read_text(encoding="utf-8")
     (site / "pages.xml").write_text(listed, encoding="utf-8", newline="\n")
     urls = re.findall(r"<loc>([^<]+)</loc>", listed)

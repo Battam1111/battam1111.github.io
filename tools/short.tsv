@@ -1,6 +1,8 @@
 # Short addresses, battam1111.github.io/<name>, for where a link cannot be clicked and has to be typed (under a YouTube
-# Short, on a slide) or is said out loud. Name, tab, the page it opens, in the reader's own language (tools/addresses.py).
-# A name that has been given out stays. Every film that has an essay has one here, or the build stops.
+# Short, on a slide) or is said out loud. Name, tab, where it leads (tools/addresses.py): a page of this site, which opens
+# in the reader's own language, a file, or a full address elsewhere. A name that has been given out stays.
+# Every film that has an essay has one here, or the build stops; a film that leads elsewhere (`href` in _data/films.yml)
+# has one by itself, under its own name: /c3, /vmaxrl.
 above	/blog/2026/being-above-others/
 smart	/blog/2026/is-smart-still-worth-it/
 sums	/blog/2026/is-smart-still-worth-it/#sums
