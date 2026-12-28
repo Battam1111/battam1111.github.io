@@ -9,9 +9,11 @@
 <link rel="canonical" href="https://battam1111.github.io/assets/pdf/cv.pdf">
 <script>
 (function () {
-  var to = {"en": "/assets/pdf/cv.pdf"}, mark = "", q = location.search;
-  if (mark && !/[?&]ref=/.test(q)) q += (q ? "&" : "?") + "ref=" + mark;
-  location.replace((to[(navigator.language || "").slice(0, 2).toLowerCase()] || to.en) + q + (location.hash || ""));
+  try {
+    if (location.origin === "https://battam1111.github.io" && !navigator.webdriver && localStorage.getItem("skipgc") !== "t")
+      navigator.sendBeacon("https://battam1111.goatcounter.com/count?p=from-cv&t=from-cv&e=true");
+  } catch (e) {}
+  location.replace("/assets/pdf/cv.pdf");
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=https://battam1111.github.io/assets/pdf/cv.pdf"></noscript>
