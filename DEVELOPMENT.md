@@ -103,6 +103,7 @@ These files are the actual craft. Everything else is largely vanilla al-folio.
 | `_plugins/lang-blocks.rb` | Keeps only the build's own language in each page and in each post body (section 6). |
 | `sitemap.xml` | Every page in every language, each entry naming all versions with hreflang (replaces jekyll-sitemap). The build also serves it as `pages.xml`, and as the plain list `pages.txt`: Google never managed to read `/sitemap.xml` here (`tools/addresses.py`). |
 | `tools/moved.tsv` | The addresses this site once had and where their content is now, one per line; the build makes a page at each that leads there (`tools/addresses.py`). Give a page another address, or take one away: add a line. |
+| `tools/short.tsv` | The short addresses, `battam1111.github.io/<name>`, for where a link has to be typed: each opens its page in the reader's own language (`tools/addresses.py`). A film with an essay needs one; the build stops without it. |
 | `tools/cv/` | The CV->PDF pipeline (see section 7). Source, run manually; not part of the Jekyll build. |
 | `_data/socials.yml` | Email, ORCID, Scholar, GitHub, X. |
 | `_bibliography/papers.bib` | Real publications. |
@@ -293,6 +294,11 @@ plain text (no widget border). Dashboard: https://battam1111.goatcounter.com/ . 
 counts on your website" enabled in GoatCounter site settings. Since 2026-12-26 the total also contains the events of
 the crayon line and the films (section 5): GoatCounter adds every path up, events included.
 
+**Where readers come from.** The apps of most platforms do not say, so the link does: put `?ref=x` behind any address
+of the site (before a `#`), with a word of its own for each platform. `site.js` counts it once, as the event `from-x`, and
+takes it out of the address bar, so that it does not travel on with a link the reader shares. Page counts are not split by
+it (`count.js` counts under the canonical address). Who comes by a short address is counted under its name (`from-smart`).
+
 ## 9. Content inventory (where each user-facing string lives)
 
 | Surface | File(s) |
@@ -421,6 +427,7 @@ Most names in this repo are not ours to choose. What fixes each of them:
 - **Crawlers**: `robots.txt`, `sitemap.xml`, its copies `pages.xml` and `pages.txt` (the names given to Google), and
   `b7d3bf4ebb505c273f1876f024b317a2.txt` (the IndexNow key: the file has to carry the key as its name).
 - **Old addresses**: every address in `tools/moved.tsv`. Search engines and assistants keep old copies for months.
+- **Short addresses**: every name in `tools/short.tsv` that has been given out. People have it in films, posts and notes.
 - **Readers' links**: everything under `assets/` is served at that path, and other sites link to some of it
   (`assets/pdf/cv.pdf`, `assets/img/og-card.png`, the films under `assets/video/`). A file there keeps its name once
   it has been live: `og-card.png` was the share card of every page until 2026-12-26 and now holds the home page's card. The figures of a note live in `_includes/figs/<the note's slug>/`, named after the note.

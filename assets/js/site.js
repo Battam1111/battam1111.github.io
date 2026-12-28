@@ -266,6 +266,23 @@
     });
   }
 
+  // Where a reader came from, when the address says so: "?ref=x" behind a link we posted, or the name of a short address
+  // (tools/short.tsv). The apps of most platforms do not tell. Counted once, as "from-x", after the visit itself; then the
+  // mark leaves the address, so that whoever passes the page on does not pass that on too.
+  var from = /([?&])ref=([a-z][a-z0-9-]{0,15})(&|$)/.exec(location.search);
+  if (from) {
+    var arrived = function () {
+      if (document.visibilityState === "hidden") return;
+      document.removeEventListener("visibilitychange", arrived);
+      try {
+        window.goatcounter.count({ path: "from-" + from[2], title: "from-" + from[2], event: true });
+      } catch (e) {}
+      history.replaceState(history.state, "", location.pathname + location.search.replace(from[0], from[3] && from[1]) + location.hash);
+    };
+    document.addEventListener("visibilitychange", arrived);
+    arrived();
+  }
+
   // Footer visit counter: GoatCounter's public total as plain text, asked for when the reader comes near the footer; it
   // stays hidden if the fetch fails.
   var counter = document.querySelector(".visit-counter[data-vc-source]");
